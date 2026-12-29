@@ -67,6 +67,9 @@ def load_data():
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
     d["origin"] = "https://orbylis.org"
+    d["downloads"] = None  # no downloads.json until a release is published
+    if (ROOT / "downloads.json").exists():
+        d["downloads"] = json.loads((ROOT / "downloads.json").read_text())
     return d
 
 

@@ -5,6 +5,8 @@ h1: 'Releases'
 lead: 'The newest published release.'
 ---
 
+{%- if data.downloads %}
+
 ## {{ data.downloads.version }}
 
 Released {{ data.downloads.date }}. Download it from the [download page](/download/), which also shows how to verify it.
@@ -20,3 +22,9 @@ Released {{ data.downloads.date }}. Download it from the [download page](/downlo
 System image: <code>{{ data.downloads.image }}</code>
 
 All releases and their notes are on [GitHub](https://github.com/orbylis/installer/releases).
+
+{%- else %}
+
+No release has been published yet.
+
+{%- endif %}
