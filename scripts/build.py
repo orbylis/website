@@ -120,7 +120,13 @@ def main():
         elif s.exists():
             shutil.copy2(s, OUT / name)
 
-    data["packages"] = packages.load()
+    try:
+        data["packages"] = packages.load()
+    except Exception as error:
+        if not os.environ.get("FIRST_RELEASE_PENDING"):
+            raise
+        print(f"packages: no OS image ({type(error).__name__})")
+        data["packages"] = None
 
     count = 0
     entries = []
@@ -139,6 +145,9 @@ def main():
             layout = meta.get("layout", "page")
         else:
             layout = meta.get("layout", "raw")
+        if layout == "packages" and not data["packages"]:
+            layout = "page"
+            body += "<p>The package list is coming with the first release.</p>"
         html = env.get_template(f"{layout}.html").render(content=body, **ctx)
         if url == "/404/":
             dest = OUT / "404.html"
@@ -167,9 +176,9 @@ def main():
     try:
         listed = catalog.load(OUT)
     except Exception as error:
-        # Until the app index is first published (CATALOG_OPTIONAL in pages.yml). Without it, a failure stops the
+        # Until the first release (FIRST_RELEASE_PENDING in pages.yml). Without it, a failure stops the
         # build, so the site that is up keeps its catalog.
-        if not os.environ.get("CATALOG_OPTIONAL"):
+        if not os.environ.get("FIRST_RELEASE_PENDING"):
             raise
         print(f"catalog: no app index ({type(error).__name__})")
         listed = []

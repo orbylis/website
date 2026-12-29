@@ -37,7 +37,7 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python scripts/build.py
         env:
-          CATALOG_OPTIONAL: "1"  # remove once flatpak.orbylis.org serves its index
+          FIRST_RELEASE_PENDING: "1"  # remove once the OS image and the app index are published
       - name: Check internal links
         run: python scripts/check.py
       - uses: actions/upload-pages-artifact@v3
