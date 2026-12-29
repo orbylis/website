@@ -1,5 +1,5 @@
 ---
-title: 'Actions and shortcuts guide | Oculus Desktop'
+title: 'Actions and shortcuts guide | Orbylis Desktop'
 description: 'Define commands once as GLib actions and use them from buttons, menus and keyboard shortcuts.'
 section: appdev
 h1: 'Actions and shortcuts'

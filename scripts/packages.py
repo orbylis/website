@@ -1,6 +1,6 @@
-"""What Oculus Desktop is made of, for /open-source/packages/.
+"""What Orbylis Desktop is made of, for /open-source/packages/.
 
-The package lists come from what is published: the OS image's `org.oculus.packages` label (read from the registry,
+The package lists come from what is published: the OS image's `org.orbylis.packages` label (read from the registry,
 without downloading the image) and flatpak-remote's lists for the App Platform and SDK. src/data/packages.yaml holds
 the hand-written reasons and groups. Every name and version is escaped here (the templates don't autoescape).
 
@@ -22,9 +22,9 @@ from catalog import fetch
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = "https://ghcr.io"
-IMAGE = "oculus-desktop/os-image"
+IMAGE = "orbylis/os-image"
 TAG = "27.0"
-FLATPAK_REMOTE = "https://raw.githubusercontent.com/oculus-desktop/flatpak-remote/main"
+FLATPAK_REMOTE = "https://raw.githubusercontent.com/orbylis/flatpak-remote/main"
 UNDESCRIBED = "Not yet described."
 INDEXES = ("application/vnd.oci.image.index.v1+json", "application/vnd.docker.distribution.manifest.list.v2+json")
 MANIFESTS = ("application/vnd.oci.image.manifest.v1+json", "application/vnd.docker.distribution.manifest.v2+json")
@@ -32,7 +32,7 @@ MANIFESTS = ("application/vnd.oci.image.manifest.v1+json", "application/vnd.dock
 
 def registry_json(path, token):
     request = urllib.request.Request(f"{REGISTRY}/v2/{IMAGE}/{path}",
-                                     headers={"User-Agent": "oculus-website-build", "Accept": ", ".join(INDEXES + MANIFESTS)})
+                                     headers={"User-Agent": "orbylis-website-build", "Accept": ", ".join(INDEXES + MANIFESTS)})
     # Blobs redirect to a storage host, which must not get the token
     request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=60) as response:
@@ -83,14 +83,14 @@ def classify_os(installed, origins, data, warn):
             continue
         if name in other_in:
             others.setdefault(other_in[name], []).append(name)
-        elif name.startswith("oculus-"):
+        elif name.startswith("orbylis-"):
             ours.append(name)
         elif name in built_in:
             built.setdefault(built_in[name]["why"], []).append(name)
-        elif name in changed_in or ".oculus" in evr:
+        elif name in changed_in or ".orbylis" in evr:
             item = changed_in.get(name)
             if not item:
-                warn(f"{name} is rebuilt by Oculus and has no entry")
+                warn(f"{name} is rebuilt by Orbylis and has no entry")
             key = item["spec"] if item else name
             changed.setdefault(key, {"why": item["why"] if item else UNDESCRIBED, "spec": item and item["spec"],
                                      "names": [], "version": entry(name, evr)["version"]})["names"].append(name)
@@ -106,12 +106,12 @@ def classify_os(installed, origins, data, warn):
     changed_rows = []
     for key in sorted(changed):
         row = changed[key]
-        first = row["names"][0] if not row["spec"] else row["spec"].removeprefix("oculus-")
+        first = row["names"][0] if not row["spec"] else row["spec"].removeprefix("orbylis-")
         rest = [n for n in row["names"] if n != first]
         changed_rows.append({"name": html.escape(first), "also": names(rest), "why": html.escape(row["why"]),
                              "version": row["version"], "spec": html.escape(row["spec"] or "")})
 
-    left = {n.removeprefix("oculus-") for n in ours}
+    left = {n.removeprefix("orbylis-") for n in ours}
     sections = []
     for section in data["shipped"]:
         groups = []
@@ -124,7 +124,7 @@ def classify_os(installed, origins, data, warn):
             sections.append({"title": section["title"], "note": section.get("note", ""), "groups": groups})
     if left:
         for name in sorted(left):
-            warn(f"oculus-{name} is in no group")
+            warn(f"orbylis-{name} is in no group")
         sections.append({"title": UNDESCRIBED, "note": "", "groups": [{"title": "Other", "names": names(sorted(left))}]})
 
     return {
@@ -141,7 +141,7 @@ def classify_os(installed, origins, data, warn):
 
 
 def classify_runtime(runtimes, data, warn):
-    """runtimes: {"Platform": (versions, names Oculus lists as added from its own repo), "SDK": ...}."""
+    """runtimes: {"Platform": (versions, names Orbylis lists as added from its own repo), "SDK": ...}."""
     def base(name):
         return name.removesuffix("-devel")
 
@@ -156,7 +156,7 @@ def classify_runtime(runtimes, data, warn):
         for name, version in sorted(installed.items(), key=lambda i: i[0].lower()):
             plain = base(name)
             item = changed_in.get(plain)
-            if plain in shipped_in or plain.startswith("oculus-"):
+            if plain in shipped_in or plain.startswith("orbylis-"):
                 counts["shipped"] += 1
                 shipped.setdefault(plain, set()).add(label)
                 if plain not in shipped_in:
@@ -167,7 +167,7 @@ def classify_runtime(runtimes, data, warn):
                 changed[item["spec"]]["names"].add(plain)
                 changed[item["spec"]]["in"].add(label)
             elif plain in listed:
-                warn(f"{plain} is added to the {label} by Oculus and has no entry")
+                warn(f"{plain} is added to the {label} by Orbylis and has no entry")
                 counts["changed"] += 1
                 changed.setdefault(plain, {"item": None, "names": {plain}, "in": set()})["in"].add(label)
             else:
@@ -205,16 +205,16 @@ def load():
 
     config = image_config()
     labels = config["config"]["Labels"]
-    installed = dict(line.split(" ", 1) for line in label_lines(labels, "org.oculus.packages"))
+    installed = dict(line.split(" ", 1) for line in label_lines(labels, "org.orbylis.packages"))
     if not installed:
         raise ValueError("the image has no package list")
-    origins = dict(line.split("\t")[:2] for line in label_lines(labels, "org.oculus.package-origins"))
+    origins = dict(line.split("\t")[:2] for line in label_lines(labels, "org.orbylis.package-origins"))
     runtime = classify_runtime(
-        {"Platform": (versions("state/platform-versions.txt"), runtime_file("runtime/oculus-platform-packages.txt")),
-         "SDK": (versions("state/runtime-versions.txt"), runtime_file("runtime/oculus-sdk-packages.txt"))},
+        {"Platform": (versions("state/platform-versions.txt"), runtime_file("runtime/orbylis-platform-packages.txt")),
+         "SDK": (versions("state/runtime-versions.txt"), runtime_file("runtime/orbylis-sdk-packages.txt"))},
         data, warn)
     # "!name" takes the library without its dependencies
-    added = [n.lstrip("!") for n in runtime_file("runtime/oculus-platform-fedora-packages.txt")]
+    added = [n.lstrip("!") for n in runtime_file("runtime/orbylis-platform-fedora-packages.txt")]
     runtime["added"] = ", ".join(html.escape(n) for n in sorted(added, key=str.lower))
     return {
         "os": classify_os(installed, origins, data, warn),

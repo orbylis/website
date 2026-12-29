@@ -1,6 +1,6 @@
 ---
-title: 'Files guide | Oculus Desktop'
-description: 'Open, save and drop files from a sandboxed Oculus app, including files on cloud drives.'
+title: 'Files guide | Orbylis Desktop'
+description: 'Open, save and drop files from a sandboxed Orbylis app, including files on cloud drives.'
 section: appdev
 h1: 'Files'
 lead: 'Open and save files, including cloud drives, from the sandbox.'

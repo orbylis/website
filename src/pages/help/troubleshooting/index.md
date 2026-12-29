@@ -1,6 +1,6 @@
 ---
-title: 'Troubleshooting | Oculus Desktop'
-description: 'Fixes for common Oculus Desktop problems: installing, updates, apps, video and graphics.'
+title: 'Troubleshooting | Orbylis Desktop'
+description: 'Fixes for common Orbylis Desktop problems: installing, updates, apps, video and graphics.'
 section: help
 h1: 'Troubleshooting'
 lead: 'Find your symptom, then try the steps in order.'
@@ -16,7 +16,7 @@ lead: 'Find your symptom, then try the steps in order.'
 
 **The installer says it can't download.** The installer needs an internet connection. Connect to a network and try again.
 
-**The installer says there is not enough space.** Oculus Desktop needs a disk of at least 42 GB.
+**The installer says there is not enough space.** Orbylis Desktop needs a disk of at least 42 GB.
 
 ## Updates {: #updates }
 
@@ -52,8 +52,8 @@ Restarting applies a staged update. If the new system isn't right, roll back fro
 
 ## Developer tools {: #developers }
 
-**A command isn't found, or a developer feature misbehaves.** Run <code>oculus-dev doctor</code>. It says what is wrong and how to fix it.
+**A command isn't found, or a developer feature misbehaves.** Run <code>orbylis-dev doctor</code>. It says what is wrong and how to fix it.
 
 ## Still stuck?
 
-Ask in [GitHub Discussions](https://github.com/oculus-desktop/os-image/discussions), or see [Report a bug](/help/report-a-bug/).
+Ask in [GitHub Discussions](https://github.com/orbylis/os-image/discussions), or see [Report a bug](/help/report-a-bug/).

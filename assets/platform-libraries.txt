@@ -1,4 +1,4 @@
-Libraries: com.oculusdesktop.Platform 27.0 compared with io.elementary.Platform 9.1
+Libraries: org.orbylis.Platform 27.0 compared with io.elementary.Platform 9.1
 x86_64. Made by tools/platform-diff.py.
 
 Only in elementary (21)
@@ -25,7 +25,7 @@ libtinfow
 libtraceevent
 libunwind-setjmp
 
-Only in Oculus (409)
+Only in Orbylis (409)
 --------------------
 libFcitx5Qt6DBusAddons
 libGLESv1_CM
@@ -437,7 +437,7 @@ libzmq
 libzvbi
 libzvbi-chains
 
-Different soname version, elementary -> Oculus (17)
+Different soname version, elementary -> Orbylis (17)
 ---------------------------------------------------
 libSvtAv1Enc: 4 -> 3
 libassuan: 9 -> 0

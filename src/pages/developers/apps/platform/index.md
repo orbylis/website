@@ -1,21 +1,21 @@
 ---
-title: 'Differences from elementary | Oculus Desktop'
-description: 'How Oculus Platform 27.0 differs from elementary Platform 9.1: libraries, extensions, portals, Wayland protocols, D-Bus names and desktop behavior.'
+title: 'Differences from elementary | Orbylis Desktop'
+description: 'How Orbylis Platform 27.0 differs from elementary Platform 9.1: libraries, extensions, portals, Wayland protocols, D-Bus names and desktop behavior.'
 section: appdev
 h1: 'Differences from elementary'
-lead: 'What changes when your app runs on Oculus.'
+lead: 'What changes when your app runs on Orbylis.'
 ---
 
-[What's in Oculus Desktop](/open-source/packages/#runtime) lists every package in the Platform and SDK.
+[What's in Orbylis Desktop](/open-source/packages/#runtime) lists every package in the Platform and SDK.
 
-Most GTK and Granite apps need no changes: build against `com.oculusdesktop.Platform` 27.0 instead of `io.elementary.Platform`. This page lists what is different, compared with **elementary Platform 9.1**.
+Most GTK and Granite apps need no changes: build against `org.orbylis.Platform` 27.0 instead of `io.elementary.Platform`. This page lists what is different, compared with **elementary Platform 9.1**.
 
 Check these first:
 
 - **You bundle or ship prebuilt binaries:** OpenSSL, FFmpeg and Python have [new major versions](#new-major-versions).
 - **You build Rust or use Clang:** add an [SDK extension](#sdk-extensions).
 - **You use a Freedesktop extension:** use a [Fedora SDK extension](#sdk-extensions) instead.
-- **You use libgamemode, aspell or nuspell:** they're [not in the runtime](#not-in-oculus).
+- **You use libgamemode, aspell or nuspell:** they're [not in the runtime](#not-in-orbylis).
 - **You use Pantheon's own Wayland protocol:** Flatpak apps [don't see it](#hidden-from-flatpak-apps).
 - **You call a `io.elementary.*` D-Bus name:** it may be [renamed](#d-bus).
 
@@ -23,30 +23,30 @@ Check these first:
 
 ## Runtime
 
-| | elementary 9.1 | Oculus 27.0 |
+| | elementary 9.1 | Orbylis 27.0 |
 |---|---|---|
-| Platform and SDK | `io.elementary.Platform`, `io.elementary.Sdk` | `com.oculusdesktop.Platform`, `com.oculusdesktop.Sdk` |
+| Platform and SDK | `io.elementary.Platform`, `io.elementary.Sdk` | `org.orbylis.Platform`, `org.orbylis.Sdk` |
 | Built on | GNOME 51 runtime | Fedora 45 Flatpak runtime |
 | C library | glibc 2.44 | glibc 2.44 |
 | Library folder | `/usr/lib/x86_64-linux-gnu` | `/usr/lib64` |
 | Python | 3.14 | 3.15 |
-| Extensions | Freedesktop's | Fedora's, plus Oculus's own |
+| Extensions | Freedesktop's | Fedora's, plus Orbylis's own |
 
 Don't write `/usr/lib/x86_64-linux-gnu` into scripts or build files. Ask `pkg-config` where a library is.
 
 To switch, change these three lines of your Flatpak manifest:
 
 ```yaml
-runtime: com.oculusdesktop.Platform
+runtime: org.orbylis.Platform
 runtime-version: "27.0"
-sdk: com.oculusdesktop.Sdk
+sdk: org.orbylis.Sdk
 ```
 
 ## Libraries
 
 ### Versions
 
-| Library | elementary 9.1 | Oculus 27.0 |
+| Library | elementary 9.1 | Orbylis 27.0 |
 |---|---|---|
 | Granite 9 (`granite-9`) | Not included | 9.0.0 |
 | Granite 7 (`granite-7`) | 7.8.1 | 7.9.0 |
@@ -64,13 +64,13 @@ sdk: com.oculusdesktop.Sdk
 | libportal | 0.11.0 | 0.11.0 |
 | wayland-protocols | 1.49 | 1.50 |
 
-Granite's API is the same as upstream. Oculus versions are from December 2026 and move forward within 27.0 as Fedora and Oculus update.
+Granite's API is the same as upstream. Orbylis versions are from December 2026 and move forward within 27.0 as Fedora and Orbylis update.
 
 ### New major versions
 
 Anything compiled against the elementary runtime that links to these must be rebuilt.
 
-| Library | elementary 9.1 | Oculus 27.0 |
+| Library | elementary 9.1 | Orbylis 27.0 |
 |---|---|---|
 | OpenSSL (`libssl`, `libcrypto`) | 3 | 4 |
 | FFmpeg `libavcodec`, `libavformat`, `libavdevice` | 62 | 63 |
@@ -81,7 +81,7 @@ Anything compiled against the elementary runtime that links to these must be reb
 
 A few lower-level libraries also differ: `libassuan`, `libnsl`, `libtheora`, `libSvtAv1Enc`, `libverto`, `libwget` and Abseil.
 
-### Added in Oculus
+### Added in Orbylis
 
 | Area | Libraries |
 |---|---|
@@ -94,15 +94,15 @@ A few lower-level libraries also differ: `libassuan`, `libnsl`, `libtheora`, `li
 | GStreamer | About 50 more plug-ins, such as AC-3, DTS, MPEG-2, DVD, AAC, SBC, LDAC, SRT and OpenH264 |
 | System | libcanberra (sounds), libinput, TPM 2.0 (tss2), ONNX Runtime |
 
-### Not in Oculus
+### Not in Orbylis
 
-| elementary library | On Oculus |
+| elementary library | On Orbylis |
 |---|---|
 | `libgamemode`, `libgamemodeauto` | Use the GameMode portal |
 | aspell, nuspell | Use Enchant or libspelling. Hunspell is included. |
 | `libjq`, `libp11`, WildMIDI, ministream | Bundle it if you need it |
 | glslang and SPIRV libraries | Bundle it if you need it |
-| AppArmor, BPF and tracing libraries | No replacement. Oculus uses SELinux. |
+| AppArmor, BPF and tracing libraries | No replacement. Orbylis uses SELinux. |
 
 The GStreamer plug-ins `hlssink3`, `rsrtp`, `spotify`, `wildmidi` and `monoscope` are also missing. JACK is present, through PipeWire, in `/usr/lib64/pipewire-0.3/jack`.
 
@@ -110,19 +110,19 @@ The [full list of libraries that differ](/assets/platform-libraries.txt) has eve
 
 ### SDK tools
 
-Both SDKs have Vala, Meson, Ninja, CMake, GCC, Blueprint, GJS, Python and Git. The Oculus SDK has no Rust, Clang, Node.js or Go; get them from an [SDK extension](#sdk-extensions).
+Both SDKs have Vala, Meson, Ninja, CMake, GCC, Blueprint, GJS, Python and Git. The Orbylis SDK has no Rust, Clang, Node.js or Go; get them from an [SDK extension](#sdk-extensions).
 
 ### Look
 
-Both runtimes carry elementary's GTK stylesheets and icons, in Oculus's case its own version of the icons. Oculus adds Granite's theme, Adwaita Sans and Mono, and more fonts, including Noto, Open Sans and Droid Sans.
+Both runtimes carry elementary's GTK stylesheets and icons, in Orbylis's case its own version of the icons. Orbylis adds Granite's theme, Adwaita Sans and Mono, and more fonts, including Noto, Open Sans and Droid Sans.
 
 ## Extensions
 
-A Freedesktop extension (`org.freedesktop.Platform.*` or `org.freedesktop.Sdk.Extension.*`) doesn't attach to the Oculus runtime. The one exception is the NVIDIA driver, which is handled for you.
+A Freedesktop extension (`org.freedesktop.Platform.*` or `org.freedesktop.Sdk.Extension.*`) doesn't attach to the Orbylis runtime. The one exception is the NVIDIA driver, which is handled for you.
 
 ### SDK extensions
 
-Use Fedora's instead. The Oculus remote has them. See [the list and how to declare one](/developers/apps/sdk/#sdk-extensions).
+Use Fedora's instead. The Orbylis remote has them. See [the list and how to declare one](/developers/apps/sdk/#sdk-extensions).
 
 ### Runtime extensions
 
@@ -132,13 +132,13 @@ Java, Wine, 32-bit libraries and more are [extensions your app can declare](/dev
 
 Portals come from the desktop, not the runtime, so these differences apply to every Flatpak app.
 
-| Portal | elementary | Oculus |
+| Portal | elementary | Orbylis |
 |---|---|---|
 | RemoteDesktop | No | **Added.** Control the pointer and keyboard, with the person's permission. |
 | Clipboard | No | **Added**, for remote desktop sessions |
 | InputCapture | No | **Added.** For sharing a keyboard and mouse with another computer. |
 | GlobalShortcuts | No | **Added.** The person approves your shortcuts. Press and release are both reported. Check which keys were bound. |
-| Print | GTK | Oculus's own, with the GTK print dialog |
+| Print | GTK | Orbylis's own, with the GTK print dialog |
 | Secret | GNOME Keyring | oo7 |
 | FileChooser | Files | Files, which also shows network and cloud drives |
 | ScreenCast | Yes | Yes, and people can choose **Always Allow** |
@@ -147,11 +147,11 @@ Portals come from the desktop, not the runtime, so these differences apply to ev
 
 | `org.freedesktop.portal.` | Version | Provided by |
 |---|---|---|
-| Access, Account, Background, Screenshot, Wallpaper | 1, 1, 2, 2, 1 | Oculus |
-| ScreenCast, RemoteDesktop, Clipboard | 6, 2, 1 | Oculus |
-| GlobalShortcuts, InputCapture, Print | 1, 2, 4 | Oculus |
+| Access, Account, Background, Screenshot, Wallpaper | 1, 1, 2, 2, 1 | Orbylis |
+| ScreenCast, RemoteDesktop, Clipboard | 6, 2, 1 | Orbylis |
+| GlobalShortcuts, InputCapture, Print | 1, 2, 4 | Orbylis |
 | FileChooser | 4 | Files |
-| Settings | 2 | Oculus settings daemon |
+| Settings | 2 | Orbylis settings daemon |
 | Secret | 1 | oo7 |
 | Notification, Inhibit, Email, DynamicLauncher | 1, 3, 4, 1 | GTK backend |
 | Camera, Location, OpenURI, Trash, GameMode, Realtime | 1, 1, 5, 1, 4, 1 | Portal service |
@@ -161,22 +161,22 @@ Versions are from xdg-desktop-portal 1.22. Use libportal to call them.
 
 ## Wayland
 
-Gala and its Mutter libraries on Oculus add protocols, and also limit what a sandboxed app sees.
+Gala and its Mutter libraries on Orbylis add protocols, and also limit what a sandboxed app sees.
 
-### Added in Oculus
+### Added in Orbylis
 
 | Protocol | For | Flatpak apps |
 |---|---|---|
-| `zwlr_layer_shell_v1` (version 5) | Panels, docks, overlays and wallpapers | Oculus asks the person first |
+| `zwlr_layer_shell_v1` (version 5) | Panels, docks, overlays and wallpapers | Orbylis asks the person first |
 | `zxdg_decoration_manager_v1` | Title bars drawn by the desktop | Yes |
 | `ext_idle_notifier_v1` | Knowing when the person is away | Yes |
 | `wp_content_type_manager_v1` | Saying a window shows a photo, video or game | Yes |
 | `xdg_toplevel_icon_manager_v1` | Giving a window its own icon | Yes |
 | `wp_tearing_control_manager_v1` | Lower latency in full-screen games. Off unless turned on. | Yes |
 | `wp_security_context_manager_v1` | Marking sandboxed clients | No |
-| `oculus_desktop_shell_v1`, `oculus_surface_extras_v1` | Oculus's panels and dock | No |
+| `orbylis_desktop_shell_v1`, `orbylis_surface_extras_v1` | Orbylis's panels and dock | No |
 
-GTK apps keep their own header bars. Toolkits that ask for server-side title bars get them from Oculus. The `ext_background_effect_manager_v1` blur is styled to match the desktop.
+GTK apps keep their own header bars. Toolkits that ask for server-side title bars get them from Orbylis. The `ext_background_effect_manager_v1` blur is styled to match the desktop.
 
 `io_elementary_pantheon_shell_v1` is still there for programs installed with the system, but its panel and widget requests are removed. Use `zwlr_layer_shell_v1` for those.
 
@@ -186,11 +186,11 @@ A Flatpak app sees only an approved list of protocols. These are not on it:
 
 - `io_elementary_pantheon_shell_v1`
 - `gtk_shell1`
-- `oculus_desktop_shell_v1`
+- `orbylis_desktop_shell_v1`
 - `wp_drm_lease_device_v1`
 - `wp_security_context_manager_v1`
 
-On elementary, Flatpak apps can use the first two. On Oculus, don't depend on them in a sandboxed app.
+On elementary, Flatpak apps can use the first two. On Orbylis, don't depend on them in a sandboxed app.
 
 ### Available to Flatpak apps
 
@@ -210,8 +210,8 @@ A Flatpak needs the permission in the last column.
 
 | Service | What you can do | Compared with elementary | Permission |
 |---|---|---|---|
-| `com.oculusdesktop.dock` | `AddLauncher(s)`, `RemoveLauncher(s)`, `ListLaunchers() → as`, on `/com/oculusdesktop/dock`, interface `com.oculusdesktop.dock.items` | Renamed from `io.elementary.dock` | `--talk-name=com.oculusdesktop.dock` |
-| `com.oculusdesktop.software` | `GetComponentFromDesktopId(s) → s`, `SearchComponents(s) → as`, `Install(s)`, `Update(s)`, `Uninstall(s)` | Renamed from `io.elementary.appcenter` | `--talk-name=com.oculusdesktop.software` |
+| `org.orbylis.dock` | `AddLauncher(s)`, `RemoveLauncher(s)`, `ListLaunchers() → as`, on `/org/orbylis/dock`, interface `org.orbylis.dock.items` | Renamed from `org.orbylis.dock` | `--talk-name=org.orbylis.dock` |
+| `org.orbylis.software` | `GetComponentFromDesktopId(s) → s`, `SearchComponents(s) → as`, `Install(s)`, `Update(s)`, `Uninstall(s)` | Renamed from `io.elementary.appcenter` | `--talk-name=org.orbylis.software` |
 | `org.gnome.Shell` | `GrabAccelerator`, `UngrabAccelerator`, `ShowOSD`. Prefer the GlobalShortcuts portal. | Adds the `AcceleratorDeactivated` signal, for grabs that ask for it | `--talk-name=org.gnome.Shell` |
 | `org.kde.StatusNotifierWatcher` | Tray icons | New | `--talk-name=org.kde.StatusNotifierWatcher` |
 | `io.elementary.Contractor` | Actions on files | Same | `--talk-name=io.elementary.Contractor` |
@@ -225,30 +225,30 @@ Dock badges and progress work as on elementary.
 
 These belong to the desktop and can change without notice. If your code uses one, this is its new name.
 
-| elementary | Oculus |
+| elementary | Orbylis |
 |---|---|
-| `io.elementary.gala`, `.daemon` | `com.oculusdesktop.gala`, `.daemon` |
-| `io.elementary.gala.DesktopIntegration` | `com.oculusdesktop.gala.DesktopIntegration` |
-| `io.elementary.gala.BrightnessManager` | `com.oculusdesktop.gala.BrightnessManager` |
-| `io.elementary.gala.WindowDragProvider` | `com.oculusdesktop.gala.WindowDragProvider` |
-| `io.elementary.wingpanel.session.EndSessionDialog` | `com.oculusdesktop.wingpanel.session.EndSessionDialog` |
-| `io.elementary.monitor` | `com.oculusdesktop.monitor` |
-| `io.elementary.terminal` | `com.oculusdesktop.terminal` |
-| `io.elementary.InstallerDaemon` | `com.oculusdesktop.InstallerDaemon` |
-| `org.pantheon.ParentalControls` | Replaced by `com.oculusdesktop.Family1` |
+| `io.elementary.gala`, `.daemon` | `org.orbylis.gala`, `.daemon` |
+| `io.elementary.gala.DesktopIntegration` | `org.orbylis.gala.DesktopIntegration` |
+| `io.elementary.gala.BrightnessManager` | `org.orbylis.gala.BrightnessManager` |
+| `io.elementary.gala.WindowDragProvider` | `org.orbylis.gala.WindowDragProvider` |
+| `io.elementary.wingpanel.session.EndSessionDialog` | `org.orbylis.wingpanel.session.EndSessionDialog` |
+| `io.elementary.monitor` | `org.orbylis.monitor` |
+| `io.elementary.terminal` | `org.orbylis.terminal` |
+| `io.elementary.InstallerDaemon` | `org.orbylis.InstallerDaemon` |
+| `org.pantheon.ParentalControls` | Replaced by `org.orbylis.Family1` |
 | `io.elementary.settings_daemon.Drivers` | Removed |
 
-Oculus also has services of its own for activity history, family controls, lighting, Tailscale, window tiling and screen sharing. They're internal too.
+Orbylis also has services of its own for activity history, family controls, lighting, Tailscale, window tiling and screen sharing. They're internal too.
 
 ## Renamed IDs
 
-Oculus's own apps use `com.oculusdesktop.*` instead of `io.elementary.*` for app and desktop file IDs. For example, the dock is `com.oculusdesktop.dock` and Software is `com.oculusdesktop.software`. Update any place where your app names one of them.
+Orbylis's own apps use `org.orbylis.*` instead of `io.elementary.*` for app and desktop file IDs. For example, the dock is `org.orbylis.dock` and Software is `org.orbylis.software`. Update any place where your app names one of them.
 
 **Unchanged:** the settings schemas inherited from elementary, `io.elementary.Contractor` and `XDG_CURRENT_DESKTOP=Pantheon`.
 
 ## Tray icons
 
-Oculus shows StatusNotifierItem tray icons and their menus. Hovering shows the item's title; the `ToolTip` property, overlay icons and labels aren't shown. Still prefer notifications and Dock badges.
+Orbylis shows StatusNotifierItem tray icons and their menus. Hovering shows the item's title; the `ToolTip` property, overlay icons and labels aren't shown. Still prefer notifications and Dock badges.
 
 ## Cloud drives
 
@@ -265,4 +265,4 @@ Google Drive and OneDrive appear through GNOME Online Accounts. Use the file cho
 
 - There are no paid apps or AppCenter payments.
 - WebKitGTK 4.0 isn't in the runtime. Use `webkitgtk-6.0` in GTK 4 apps, or `webkit2gtk-4.1` in GTK 3 apps.
-- Settings and Gala plug-ins are libraries the system loads, not Flatpak apps, so they can't be listed in Oculus Software. A [panel indicator](/developers/apps/guides/indicator/) can come with a Flatpak app.
+- Settings and Gala plug-ins are libraries the system loads, not Flatpak apps, so they can't be listed in Orbylis Software. A [panel indicator](/developers/apps/guides/indicator/) can come with a Flatpak app.

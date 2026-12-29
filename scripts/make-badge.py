@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write assets/badges/install-on-oculus-{dark,light}.svg.
+"""Write assets/badges/install-on-orbylis-{dark,light}.svg.
 
 The lettering is turned into paths, so the badge looks the same everywhere. Needs PyGObject, cairo and the Inter font;
 run it only to change the badge, and commit what it writes.
@@ -59,15 +59,15 @@ def mark(x, y):
 
 def badge(background, ink):
     top, top_width = outline([("Install now on", "Inter Medium 13")])
-    name, name_width = outline([("oculus", "Inter Bold 25"), ("desktop", "Inter Light 25")])
+    name, name_width = outline([("orbylis", "Inter Bold 25"), ("desktop", "Inter Light 25")])
     text_width = max(top_width, name_width)
     left = (WIDTH - MARK - GAP - text_width) / 2
     centre = left + MARK + GAP + text_width / 2
     return "".join([
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" '
-        'aria-label="Install now on Oculus Desktop">',
-        '<title>Install now on Oculus Desktop</title>',
+        'aria-label="Install now on Orbylis Desktop">',
+        '<title>Install now on Orbylis Desktop</title>',
         f'<rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="12" fill="{background}" '
         f'stroke="{BORDER}"/>',
         mark(left, (HEIGHT - MARK) // 2),
@@ -78,4 +78,4 @@ def badge(background, ink):
 
 
 for style, colours in STYLES.items():
-    (ROOT / "assets" / "badges" / f"install-on-oculus-{style}.svg").write_text(badge(*colours))
+    (ROOT / "assets" / "badges" / f"install-on-orbylis-{style}.svg").write_text(badge(*colours))

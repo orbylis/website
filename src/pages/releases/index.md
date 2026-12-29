@@ -1,6 +1,6 @@
 ---
-title: 'Releases | Oculus Desktop'
-description: 'The latest Oculus Desktop release, with its download files and checksums.'
+title: 'Releases | Orbylis Desktop'
+description: 'The latest Orbylis Desktop release, with its download files and checksums.'
 h1: 'Releases'
 lead: 'The newest published release.'
 ---
@@ -19,4 +19,4 @@ Released {{ data.downloads.date }}. Download it from the [download page](/downlo
 
 System image: <code>{{ data.downloads.image }}</code>
 
-All releases and their notes are on [GitHub](https://github.com/oculus-desktop/installer/releases).
+All releases and their notes are on [GitHub](https://github.com/orbylis/installer/releases).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write assets/platform-libraries.txt: how the Oculus Platform's libraries differ from elementary's.
+"""Write assets/platform-libraries.txt: how the Orbylis Platform's libraries differ from elementary's.
 
-usage: tools/platform-diff.py [--elementary 9.1] [--oculus 27.0]
+usage: tools/platform-diff.py [--elementary 9.1] [--orbylis 27.0]
 
 Both runtimes must be installed. To keep elementary's out of your own installation, point
 FLATPAK_USER_DIR at a throwaway folder and install it there with --user.
@@ -38,24 +38,24 @@ def libraries(files):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--elementary", default="9.1")
-    parser.add_argument("--oculus", default="27.0")
+    parser.add_argument("--orbylis", default="27.0")
     args = parser.parse_args()
     theirs, their_names = libraries(files_of(f"io.elementary.Platform//{args.elementary}"))
-    ours, our_names = libraries(files_of(f"com.oculusdesktop.Platform//{args.oculus}"))
+    ours, our_names = libraries(files_of(f"org.orbylis.Platform//{args.orbylis}"))
 
     missing = sorted(name for name in theirs if name not in our_names)
     added = sorted(name for name in ours if name not in their_names)
     changed = [f"{name}: {', '.join(map(str, sorted(theirs[name])))} -> {', '.join(map(str, sorted(ours[name])))}"
                for name in sorted(theirs.keys() & ours.keys()) if not theirs[name] & ours[name]]
 
-    lines = [f"Libraries: com.oculusdesktop.Platform {args.oculus} compared with io.elementary.Platform {args.elementary}",
+    lines = [f"Libraries: org.orbylis.Platform {args.orbylis} compared with io.elementary.Platform {args.elementary}",
              "x86_64. Made by tools/platform-diff.py.", ""]
     for title, items in ((f"Only in elementary ({len(missing)})", missing),
-                         (f"Only in Oculus ({len(added)})", added),
-                         (f"Different soname version, elementary -> Oculus ({len(changed)})", changed)):
+                         (f"Only in Orbylis ({len(added)})", added),
+                         (f"Different soname version, elementary -> Orbylis ({len(changed)})", changed)):
         lines += [title, "-" * len(title), *items, ""]
     OUT.write_text("\n".join(lines))
-    print(f"{OUT}: {len(missing)} only elementary, {len(added)} only Oculus, {len(changed)} changed")
+    print(f"{OUT}: {len(missing)} only elementary, {len(added)} only Orbylis, {len(changed)} changed")
 
 
 if __name__ == "__main__":

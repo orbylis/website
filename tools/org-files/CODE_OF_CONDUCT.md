@@ -1,6 +1,6 @@
 # Code of conduct
 
-Oculus Desktop is for everyone who wants to use it or help build it.
+Orbylis Desktop is for everyone who wants to use it or help build it.
 
 - Be respectful and assume good intent.
 - Welcome people of every background and experience level.

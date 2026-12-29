@@ -2,63 +2,63 @@
 # scripts/packages.py reads the package lists from the published image and runtimes. A package it can't place is
 # shown as "not yet described" and named in the build log: add it here.
 
-# Fedora packages Oculus rebuilds. `spec` is the folder in oculus-desktop/packages.
+# Fedora packages Orbylis rebuilds. `spec` is the folder in orbylis/packages.
 changed:
-  - spec: oculus-accountsservice
+  - spec: orbylis-accountsservice
     packages: [accountsservice, accountsservice-libs]
     why: Saves a child account's screen time limits in one write, and keeps encrypted-home accounts listed on a normal install.
-  - spec: oculus-desktop-file-utils
+  - spec: orbylis-desktop-file-utils
     packages: [desktop-file-utils]
     why: A newer version from Fedora Rawhide, so Settings can list every installed terminal.
-  - spec: oculus-flatpak
+  - spec: orbylis-flatpak
     packages: [flatpak, flatpak-libs, flatpak-selinux, flatpak-session-helper]
     why: Applies parental web filtering in every sandbox and to browsers, tells Screen Time about blocked apps, lets apps add file actions and approved system services, gives game launchers your game drives, and allows VR controllers without opening every device.
-  - spec: oculus-glib2
+  - spec: orbylis-glib2
     packages: [glib2]
     why: A newer version from Fedora Rawhide for XDG Intents, which picks the default terminal.
-  - spec: oculus-gnome-remote-desktop
+  - spec: orbylis-gnome-remote-desktop
     packages: [gnome-remote-desktop]
     why: Remote sessions lock the computer and blank its screens, keep the clipboard back until unlocked, and accept only the local network or Tailscale. Adds remote assistance. VNC is off.
-  - spec: oculus-gnome-settings-daemon
+  - spec: orbylis-gnome-settings-daemon
     packages: [gnome-settings-daemon]
     why: The lid-close setting works with an external monitor. Different power defaults.
-  - spec: oculus-gstreamer1-plugins-base
+  - spec: orbylis-gstreamer1-plugins-base
     packages: [gstreamer1-plugins-base]
     why: Stops video playback crashing NVIDIA's driver.
-  - spec: oculus-gvfs
+  - spec: orbylis-gvfs
     packages: [gvfs, gvfs-client, gvfs-fuse, gvfs-goa]
     why: Google Drive in Files and the file chooser.
-  - spec: oculus-libportal
+  - spec: orbylis-libportal
     packages: [libportal, libportal-gtk3, libportal-gtk4]
     why: Fixes a crash when a window closes before a portal request finishes. The fix is upstream's, not yet released.
-  - spec: oculus-llama-cpp
+  - spec: orbylis-llama-cpp
     packages: [llama-cpp, llama-cpp-cuda]
     why: A newer version, with hardware backends loaded at run time so one build works with and without NVIDIA.
-  - spec: oculus-malcontent
+  - spec: orbylis-malcontent
     packages: [malcontent, malcontent-libs, malcontent-pam]
     why: Blocking a website also blocks its subdomains.
-  - spec: oculus-mutter
+  - spec: orbylis-mutter
     packages: [mutter, mutter-common]
     why: Window title bars drawn by the desktop, layer-shell with permission prompts, window icons, content and tearing hints, a sandbox protocol, clipboard protection from panel plugins, and dark title bars for X11 apps.
-  - spec: oculus-openrgb
+  - spec: orbylis-openrgb
     packages: [openrgb, openrgb-udev-rules]
     why: A newer release that fixes a flaw letting a network client or local user gain root. Served only on a local socket, uses far less idle CPU, and adds keyboard support.
-  - spec: oculus-plymouth
+  - spec: orbylis-plymouth
     packages: [plymouth, plymouth-core-libs, plymouth-graphics-libs, plymouth-plugin-label, plymouth-plugin-two-step, plymouth-scripts]
     why: The boot logo stays the same size and place on large monitors, plus two upstream fixes.
-  - spec: oculus-waydroid
+  - spec: orbylis-waydroid
     packages: [waydroid, waydroid-selinux]
     why: Parental controls apply to Android apps, tighter checks on its root service, and computers with only NVIDIA graphics work.
-  - spec: oculus-xdg-dbus-proxy
+  - spec: orbylis-xdg-dbus-proxy
     packages: [xdg-dbus-proxy]
     why: Lets an app's system service accept calls only from that app.
-  - spec: oculus-xdg-desktop-portal
+  - spec: orbylis-xdg-desktop-portal
     packages: [xdg-desktop-portal]
     why: Adds the passkey portal, which is not yet in a release.
 
-# Our own packages in the OS image, named without their oculus- prefix
+# Our own packages in the OS image, named without their orbylis- prefix
 shipped:
-  - title: Originated at elementary OS, heavily modified and now maintained by Oculus
+  - title: Originated at elementary OS, heavily modified and now maintained by Orbylis
     groups:
       Desktop: [gala, wingpanel, wingpanel-gala, dock, greeter, session-settings, settings-daemon, settings, switchboard, applications-menu, quick-settings, notifications, shortcut-overlay, pantheon-agent-polkit, portals, pantheon-wayland, default-settings]
       Apps and setup: [files, terminal, appcenter, monitor, feedback, sideload, contractor, onboarding, initial-setup]
@@ -66,11 +66,11 @@ shipped:
       Settings pages: [settings-applications, settings-bluetooth, settings-datetime, settings-desktop, settings-display, settings-keyboard, settings-locale, settings-mouse-touchpad, settings-network, settings-notifications, settings-onlineaccounts, settings-power, settings-printers, settings-screentime-limits, settings-security-privacy, settings-sharing, settings-sound, settings-system, settings-useraccounts, settings-wacom]
       Look and libraries: [granite, granite9, stylesheet, icons, sound-theme, wallpapers]
       Other: [bluetooth-daemon]
-  - title: Originated at GNOME, heavily modified and now maintained by Oculus
+  - title: Originated at GNOME, heavily modified and now maintained by Orbylis
     note: These take the place of Fedora's gnome-online-accounts.
     groups:
       Accounts: [online-accounts, online-accounts-libs]
-  - title: Written by Oculus
+  - title: Written by Orbylis
     groups:
       Family and accounts: [family, keyring, home-migrate, pairing, link]
       Devices: [devices, devices-libs, lighting, settings-lighting, audio-network, tailscale, android]
@@ -94,7 +94,7 @@ built:
   - packages: [cuda-cudart, libcublas, nvidia-driver-selinux]
     why: NVIDIA pieces the packages above need, built from negativo17's recipes.
 
-# Packages in the OS image built by neither Fedora nor Oculus
+# Packages in the OS image built by neither Fedora nor Orbylis
 others:
   - source: NVIDIA driver (negativo17, through Universal Blue)
     packages: [nvidia-driver, nvidia-driver-common, nvidia-driver-cuda, nvidia-driver-cuda-libs, nvidia-driver-libs, nvidia-kmod-common, nvidia-modprobe, nvidia-persistenced]
@@ -105,15 +105,15 @@ others:
   - source: AWS
     packages: [session-manager-plugin]
 
-# What Oculus adds to the App Platform and SDK; a -devel package counts as its library
+# What Orbylis adds to the App Platform and SDK; a -devel package counts as its library
 runtime_shipped:
-  - packages: [oculus-granite, oculus-granite6, oculus-granite9]
+  - packages: [orbylis-granite, orbylis-granite6, orbylis-granite9]
     what: Widget libraries. Granite originated at elementary OS and has been heavily modified.
-  - packages: [oculus-icons, oculus-stylesheet]
+  - packages: [orbylis-icons, orbylis-stylesheet]
     what: Icons and styling, originally from elementary OS and heavily modified.
-  - packages: [oculus-marble-core, oculus-marble6, oculus-marble7, oculus-marble9]
+  - packages: [orbylis-marble-core, orbylis-marble6, orbylis-marble7, orbylis-marble9]
     what: Our shared widgets and AI client.
-  - packages: [oculus-wingpanel]
+  - packages: [orbylis-wingpanel]
     what: Panel library for indicator apps, originally from elementary OS and heavily modified.
   - packages: [libghostty-vt, libghostty-gtk]
     what: Terminal engine and widget.

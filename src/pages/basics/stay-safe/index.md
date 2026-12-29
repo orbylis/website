@@ -1,6 +1,6 @@
 ---
-title: 'Stay safe | Oculus Desktop'
-description: 'Passwords, encryption, app permissions and backups on Oculus Desktop.'
+title: 'Stay safe | Orbylis Desktop'
+description: 'Passwords, encryption, app permissions and backups on Orbylis Desktop.'
 section: basics
 h1: 'Stay safe'
 lead: 'The defaults are safe. A few habits make them safer.'
@@ -28,7 +28,7 @@ Install updates when your computer says they are ready. See [Updates](/basics/up
 
 ## Back up your files
 
-Oculus Desktop doesn't include a backup app yet. The simple way to back up is to copy your Documents, Pictures, Music and other folders to an external drive on a regular schedule.
+Orbylis Desktop doesn't include a backup app yet. The simple way to back up is to copy your Documents, Pictures, Music and other folders to an external drive on a regular schedule.
 
 ## Families
 

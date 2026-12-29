@@ -9,13 +9,13 @@ Everything used in screenshots is free to reuse. Credits are repeated on `/credi
   Investigations, Life of Riley, Bossa Antigua. Tags are left as published.
 - **Video:** Big Buck Bunny, (c) Blender Foundation | www.bigbuckbunny.org, licensed CC BY 3.0, 720p Ogg from the Internet Archive.
 - **Calendar, mail, documents:** written for this project, fictional, using example.com addresses.
-- **Project for Code and Terminal:** a clone of the real `oculus-desktop/website` repository.
+- **Project for Code and Terminal:** a clone of the real `orbylis/website` repository.
 - **Passwords, cloud accounts and Tailscale devices:** fictional, from `fixtures/`.
 - **Map:** OpenStreetMap contributors (ODbL), imagery CC BY-SA 2.0, as credited on the map itself.
-- **Software app page:** Minder's own listing in the Oculus Apps source.
+- **Software app page:** Minder's own listing in the Orbylis Apps source.
 - **Marquee:** the "Official Blender Open Movies" playlist: films by the Blender Foundation and Blender Studio
   (studio.blender.org), licensed CC BY. Thumbnails are as published with the playlist.
 - **Child account:** "Sam Rivera", a fictional local account made for the Screen Time shots.
 - **Controller and lighting:** a virtual controller (uinput) and OpenRGB debug devices named Keyboard and Mouse.
-- **Store pages:** our own Oculus Software listings for Steam, Lutris and Nexus Launcher, cropped above their
+- **Store pages:** our own Orbylis Software listings for Steam, Lutris and Nexus Launcher, cropped above their
   pictures, so no game art is shown.

@@ -1,10 +1,10 @@
 ---
-title: 'Download Oculus Desktop'
-description: 'Download the Oculus Desktop network installer ISO or the virtual machine image.'
+title: 'Download Orbylis Desktop'
+description: 'Download the Orbylis Desktop network installer ISO or the virtual machine image.'
 ---
   <main id="main">
     <section class="page dl">
-      <h1>Download Oculus Desktop</h1>
+      <h1>Download Orbylis Desktop</h1>
       <p class="lead" id="status">Loading the latest release…</p>
       <p class="note">Free and open source, with updates that roll back, <a href="/family/">family safety</a> and <a href="/gaming/">gaming</a> ready. No online account needed.</p>
 
@@ -15,10 +15,10 @@ description: 'Download the Oculus Desktop network installer ISO or the virtual m
       <ol class="steps">
         <li><strong>Write the ISO to a USB drive</strong> (4&nbsp;GB or larger) with
           <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (DD mode) or
-          <code>sudo dd if=oculus-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>.</li>
+          <code>sudo dd if=orbylis-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>.</li>
         <li><strong>Boot the USB drive</strong> in UEFI mode (use your firmware's boot menu). The installer opens.</li>
         <li><strong>Run the installer.</strong> Pick a language and keyboard, choose a disk, and keep encryption on to protect your files.
-          Installing erases the chosen disk, which needs to be at least 42&nbsp;GB. The USB drive holds only the installer; Oculus Desktop (about 5&nbsp;GB) is downloaded while it installs, so connect to the internet first (a wired connection works without any setup).</li>
+          Installing erases the chosen disk, which needs to be at least 42&nbsp;GB. The USB drive holds only the installer; Orbylis Desktop (about 5&nbsp;GB) is downloaded while it installs, so connect to the internet first (a wired connection works without any setup).</li>
         <li><strong>Restart, remove the USB drive, and set up your account.</strong> On first boot you create your user name and password;
           there is no default login.</li>
       </ol>
@@ -27,16 +27,16 @@ description: 'Download the Oculus Desktop network installer ISO or the virtual m
         Join the parts if needed and expand the file with <code>unxz</code> first.</p>
 
       <h2>Updates</h2>
-      <p>Oculus Desktop updates itself from <code>ghcr.io/oculus-desktop/os-image</code>, so you only need a new download to install on another machine.</p>
+      <p>Orbylis Desktop updates itself from <code>ghcr.io/orbylis/os-image</code>, so you only need a new download to install on another machine.</p>
 
       <h2>Verify your download</h2>
       <p>Check the checksum before you write or run anything:</p>
       <pre><code id="sumcmd">sha256sum -c SHA256SUMS</code></pre>
-      <p>Each file on the <a id="relink" href="https://github.com/oculus-desktop/installer/releases">release page</a> also has a
+      <p>Each file on the <a id="relink" href="https://github.com/orbylis/installer/releases">release page</a> also has a
         <span id="sigfiles"><code>.sig</code> and <code>.pem</code></span>, made with <a href="https://docs.sigstore.dev/">Sigstore</a>. To check the signature of <code>SHA256SUMS</code>:</p>
       <pre><code id="sigcmd">cosign verify-blob SHA256SUMS \
   --signature SHA256SUMS.sig --certificate SHA256SUMS.pem \
-  --certificate-identity-regexp '^https://github.com/oculus-desktop/installer/' \
+  --certificate-identity-regexp '^https://github.com/orbylis/installer/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
     </section>
   </main>
@@ -44,12 +44,12 @@ description: 'Download the Oculus Desktop network installer ISO or the virtual m
 
 <script>
 const KIND = {
-  iso:   {title: 'Network installer (ISO)', blurb: 'A small installer (about 1\u00a0GB) to boot from a USB drive. It downloads Oculus Desktop while installing, so it needs an internet connection.'},
+  iso:   {title: 'Network installer (ISO)', blurb: 'A small installer (about 1\u00a0GB) to boot from a USB drive. It downloads Orbylis Desktop while installing, so it needs an internet connection.'},
   qcow2: {title: 'Virtual machine disk (QCOW2)', blurb: 'A ready-to-boot disk for virt-manager, GNOME Boxes or QEMU. It is compressed with xz.'}
 };
 fetch('/downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
   document.getElementById('status').textContent = 'Version ' + d.version + ', published ' + d.date + '.';
-  document.getElementById('relink').href = 'https://github.com/oculus-desktop/installer/releases/tag/' + d.version;
+  document.getElementById('relink').href = 'https://github.com/orbylis/installer/releases/tag/' + d.version;
   const partRe = /^(.*)\.part\d+$/;
   const groups = new Map();
   for (const f of d.files) {

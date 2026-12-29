@@ -1,24 +1,24 @@
 ---
-title: 'Credits | Oculus Desktop'
-description: 'Oculus Desktop is based on upstream work by elementary, Inc. and builds on Fedora and many other open-source projects.'
+title: 'Credits | Orbylis Desktop'
+description: 'Orbylis Desktop is based on upstream work by elementary, Inc. and builds on Fedora and many other open-source projects.'
 h1: 'Credits'
-lead: 'Oculus Desktop is based on upstream work by elementary, Inc. We are grateful to everyone who built it.'
+lead: 'Orbylis Desktop is based on upstream work by elementary, Inc. We are grateful to everyone who built it.'
 back: true
 ---
 
 ## elementary, Inc.
 
-The desktop shell and the core apps (Files, Terminal, AppCenter, Settings, the window manager, the panel and dock, the greeter and onboarding, the icon set and stylesheet, and the Granite toolkit) originated in open-source projects created by elementary, Inc. and its contributors. Oculus has heavily modified them and now maintains its versions. The original source and licenses are at [github.com/elementary](https://github.com/elementary). Each package we ship keeps its upstream copyright notices and license text.
+The desktop shell and the core apps (Files, Terminal, AppCenter, Settings, the window manager, the panel and dock, the greeter and onboarding, the icon set and stylesheet, and the Granite toolkit) originated in open-source projects created by elementary, Inc. and its contributors. Orbylis has heavily modified them and now maintains its versions. The original source and licenses are at [github.com/elementary](https://github.com/elementary). Each package we ship keeps its upstream copyright notices and license text.
 
-Oculus Desktop is a separate project. It is not affiliated with, endorsed by or supported by elementary, Inc., and problems with it should be reported to us, not to them.
+Orbylis Desktop is a separate project. It is not affiliated with, endorsed by or supported by elementary, Inc., and problems with it should be reported to us, not to them.
 
 ## Also built on
 
-Code originated as elementary Code and is now heavily modified and maintained by Oculus, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Cellmere calculates with the GridCraft engine and runs macros with tiny-vba. Lectern lays out and plays presentations with the DeckCraft engine and looks up synonyms with MyThes. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Oculus Desktop.
+Code originated as elementary Code and is now heavily modified and maintained by Orbylis, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Cellmere calculates with the GridCraft engine and runs macros with tiny-vba. Lectern lays out and plays presentations with the DeckCraft engine and looks up synonyms with MyThes. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Orbylis Desktop.
 
 ## Fedora
 
-Oculus Desktop includes modified Fedora software. Unmodified Fedora software is available from the [Fedora Project website](https://fedoraproject.org/).
+Orbylis Desktop includes modified Fedora software. Unmodified Fedora software is available from the [Fedora Project website](https://fedoraproject.org/).
 
 ## Everyone else
 

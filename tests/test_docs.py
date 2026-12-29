@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
 
-ORIGIN = "https://oculusdesktop.com"
+ORIGIN = "https://orbylis.org"
 
 
 class Guidelines(unittest.TestCase):
@@ -24,7 +24,7 @@ class Guidelines(unittest.TestCase):
     def test_nothing_web_only_is_left(self):
         for leftover in ("[TOC]", "web-only", "<p", "{{", "{%", "](/"):
             self.assertNotIn(leftover, self.plain)
-        self.assertTrue(self.plain.startswith("# Oculus Desktop Human Interface Guidelines\n"))
+        self.assertTrue(self.plain.startswith("# Orbylis Desktop Human Interface Guidelines\n"))
 
 
 class Examples(unittest.TestCase):

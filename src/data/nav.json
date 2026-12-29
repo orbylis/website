@@ -1,7 +1,7 @@
 {
   "main": [
     {
-      "title": "Why Oculus",
+      "title": "Why Orbylis",
       "href": "/why/"
     },
     {
@@ -39,8 +39,8 @@
   },
   "footer": [
     {
-      "title": "github.com/oculus-desktop",
-      "href": "https://github.com/oculus-desktop"
+      "title": "github.com/orbylis",
+      "href": "https://github.com/orbylis"
     },
     {
       "title": "Features",

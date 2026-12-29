@@ -1,6 +1,6 @@
 ---
-title: 'Dark style and accent guide | Oculus Desktop'
-description: 'Follow the system light or dark style and accent color in an Oculus app.'
+title: 'Dark style and accent guide | Orbylis Desktop'
+description: 'Follow the system light or dark style and accent color in an Orbylis app.'
 section: appdev
 h1: 'Dark style and accent'
 lead: 'Follow the appearance people chose without extra work.'

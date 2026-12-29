@@ -1,6 +1,6 @@
 ---
-title: 'Passwords | Oculus Desktop'
-description: 'Where Oculus Desktop keeps saved passwords, how the Keyring app works, and what can lose them.'
+title: 'Passwords | Orbylis Desktop'
+description: 'Where Orbylis Desktop keeps saved passwords, how the Keyring app works, and what can lose them.'
 section: basics
 h1: 'Passwords'
 lead: 'Saved once, locked to your computer.'

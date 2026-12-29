@@ -1,12 +1,12 @@
 ---
-title: 'What is in the Oculus SDK | Oculus Desktop'
-description: 'The libraries and build tools in com.oculusdesktop.Sdk and com.oculusdesktop.Platform 27.0.'
+title: 'What is in the Orbylis SDK | Orbylis Desktop'
+description: 'The libraries and build tools in org.orbylis.Sdk and org.orbylis.Platform 27.0.'
 section: appdev
 h1: 'What''s in the SDK'
-lead: 'com.oculusdesktop.Sdk and com.oculusdesktop.Platform, version 27.0.'
+lead: 'org.orbylis.Sdk and org.orbylis.Platform, version 27.0.'
 ---
 
-Your app runs on the **Platform** and is built with the **SDK**. Both are based on Fedora's Flatpak runtime, with Oculus's libraries, stylesheet and icons added.
+Your app runs on the **Platform** and is built with the **SDK**. Both are based on Fedora's Flatpak runtime, with Orbylis's libraries, stylesheet and icons added.
 
 ## Libraries
 
@@ -26,11 +26,11 @@ Also: WebKitGTK (6.0 and 4.1), libsoup (3 and 2), GtkSourceView, VTE (GTK 3 only
 
 Vala 0.56, Meson, Ninja, CMake, GCC 16, Blueprint, GJS, Python, Git.
 
-Versions are as of December 2026. The runtime is rebuilt as Fedora and Oculus update, so minor versions move forward within 27.0.
+Versions are as of December 2026. The runtime is rebuilt as Fedora and Orbylis update, so minor versions move forward within 27.0.
 
 ## Extensions
 
-The SDK and Platform leave some tools out to stay small. You can add each of these from the Oculus remote: an **SDK extension** to build your app, or a **runtime extension** for your app to use while it runs. Freedesktop extensions don't work with this SDK.
+The SDK and Platform leave some tools out to stay small. You can add each of these from the Orbylis remote: an **SDK extension** to build your app, or a **runtime extension** for your app to use while it runs. Freedesktop extensions don't work with this SDK.
 
 See how this SDK [differs from elementary's](/developers/apps/platform/).
 
@@ -52,10 +52,10 @@ These are Fedora's, and they're only needed to build.
 | `pandoc` | Pandoc, to convert documents | 215 MB |
 | `texlive` | TeX Live, to typeset documents | 9.3 GB |
 
-`flatpak-builder --install-deps-from=oculus` installs the ones your manifest names. To install one yourself:
+`flatpak-builder --install-deps-from=orbylis` installs the ones your manifest names. To install one yourself:
 
 ```bash
-flatpak install oculus org.fedoraproject.Sdk.Extension.rust-stable//f45
+flatpak install orbylis org.fedoraproject.Sdk.Extension.rust-stable//f45
 ```
 
 For Rust:
@@ -90,16 +90,16 @@ BINDGEN_EXTRA_CLANG_ARGS: -resource-dir=/usr/lib/sdk/llvm22/lib/clang/22
 
 | Extension | What it gives | Installed size |
 |---|---|---|
-| `com.oculusdesktop.Platform.Jre8`, `.Jre17`, `.Jre21`, `.Jre25` | A Java runtime (Eclipse Temurin), one extension per version | 109 to 200 MB each |
-| `com.oculusdesktop.Platform.Jdk8`, `.Jdk17`, `.Jdk21`, `.Jdk25` | The matching Java Development Kit, with everything in the runtime | 204 to 361 MB each |
-| `com.oculusdesktop.Platform.Wine` | Wine 11, with Wine Mono, Gecko and Winetricks | 1.1 GB |
-| `com.oculusdesktop.Platform.Compat.i386` | 32-bit libraries. Needed for Wine. | 784 MB |
+| `org.orbylis.Platform.Jre8`, `.Jre17`, `.Jre21`, `.Jre25` | A Java runtime (Eclipse Temurin), one extension per version | 109 to 200 MB each |
+| `org.orbylis.Platform.Jdk8`, `.Jdk17`, `.Jdk21`, `.Jdk25` | The matching Java Development Kit, with everything in the runtime | 204 to 361 MB each |
+| `org.orbylis.Platform.Wine` | Wine 11, with Wine Mono, Gecko and Winetricks | 1.1 GB |
+| `org.orbylis.Platform.Compat.i386` | 32-bit libraries. Needed for Wine. | 784 MB |
 
 Declare one in your manifest and create its folder. For Java 21:
 
 ```yaml
 add-extensions:
-  com.oculusdesktop.Platform.Jre21:
+  org.orbylis.Platform.Jre21:
     directory: jre
     version: "27.0"
     autodownload: true
@@ -171,7 +171,7 @@ You don't declare these. Flatpak loads them when they're installed.
 Open a shell in the SDK and ask it:
 
 ```bash
-flatpak run --command=bash com.oculusdesktop.Sdk//27.0
+flatpak run --command=bash org.orbylis.Sdk//27.0
 ```
 
 ```bash

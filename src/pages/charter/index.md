@@ -1,7 +1,7 @@
 ---
-title: 'The Oculus Desktop Charter | Oculus Desktop'
-description: 'Why Oculus Desktop exists, and what we hold ourselves to.'
-h1: 'Oculus Desktop Charter'
+title: 'The Orbylis Desktop Charter | Orbylis Desktop'
+description: 'Why Orbylis Desktop exists, and what we hold ourselves to.'
+h1: 'Orbylis Desktop Charter'
 lead: 'Why we exist, and what we hold ourselves to.'
 ---
 
@@ -57,7 +57,7 @@ We enable agentic workflows responsibly, and only when you want them. When you t
 
 ### Private and safe
 
-Oculus respects your privacy and helps keep you safe.
+Orbylis respects your privacy and helps keep you safe.
 
 ### Made for families
 

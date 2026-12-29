@@ -1,5 +1,5 @@
 ---
-title: 'Tailscale | Oculus Desktop'
+title: 'Tailscale | Orbylis Desktop'
 description: 'Connect your own computers with Tailscale: turn it on, send files, share folders and use an exit node.'
 section: basics
 h1: 'Tailscale'

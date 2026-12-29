@@ -1,6 +1,6 @@
 ---
-title: 'Cloud drives | Oculus Desktop'
-description: 'Use Google Drive and OneDrive in Files and in open and save windows on Oculus Desktop.'
+title: 'Cloud drives | Orbylis Desktop'
+description: 'Use Google Drive and OneDrive in Files and in open and save windows on Orbylis Desktop.'
 section: basics
 h1: 'Cloud drives'
 lead: 'Google Drive and OneDrive, next to your own folders.'

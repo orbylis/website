@@ -1,5 +1,5 @@
 ---
-title: 'Agent task guide | Oculus Desktop'
+title: 'Agent task guide | Orbylis Desktop'
 description: "Give the person's AI agent a task in the background from your Flatpak, with their permission."
 section: appdev
 h1: 'Agent tasks'
@@ -15,7 +15,7 @@ Add one line to your manifest. There is no policy file and nothing to approve in
 
 ~~~yaml
 finish-args:
-  - --talk-name=com.oculusdesktop.AgentTasks
+  - --talk-name=org.orbylis.AgentTasks
 ~~~
 
 The first time your app sends a task, the system asks the person whether to allow it this time, always, or not at all. Apps they always allow are listed in AI Settings.

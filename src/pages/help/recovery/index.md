@@ -1,6 +1,6 @@
 ---
-title: 'Recovery | Oculus Desktop'
-description: 'How to roll back an update or reinstall Oculus Desktop.'
+title: 'Recovery | Orbylis Desktop'
+description: 'How to roll back an update or reinstall Orbylis Desktop.'
 section: help
 h1: 'Recovery'
 lead: 'Two ways back, from easiest to most drastic.'
@@ -20,4 +20,4 @@ On a computer with a TPM, [saved passwords](/basics/passwords/) don't survive a 
 
 ## Back up first
 
-Oculus Desktop doesn't include a backup app yet, so copy your folders to an external drive.
+Orbylis Desktop doesn't include a backup app yet, so copy your folders to an external drive.

@@ -1,6 +1,6 @@
 ---
-title: 'First steps | Oculus Desktop'
-description: 'Create your account the first time Oculus Desktop starts, and take the welcome tour.'
+title: 'First steps | Orbylis Desktop'
+description: 'Create your account the first time Orbylis Desktop starts, and take the welcome tour.'
 section: basics
 h1: 'First steps'
 lead: 'Make an account, take the tour, and you are done.'
@@ -8,7 +8,7 @@ lead: 'Make an account, take the tour, and you are done.'
 
 ## Create your account
 
-The first time your computer starts, Oculus Desktop asks for your name, a username, a password, and a name for the device. You don't need an online account.
+The first time your computer starts, Orbylis Desktop asks for your name, a username, a password, and a name for the device. You don't need an online account.
 
 <figure class="inset-row">
 <img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen with name, username, password and device name fields.">

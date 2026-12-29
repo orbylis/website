@@ -1,6 +1,6 @@
 ---
-title: 'Glossary | Oculus Desktop'
-description: 'Plain-language meanings for the few new words on Oculus Desktop.'
+title: 'Glossary | Orbylis Desktop'
+description: 'Plain-language meanings for the few new words on Orbylis Desktop.'
 section: basics
 h1: 'Glossary'
 lead: 'The few new words, one sentence each.'

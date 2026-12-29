@@ -1,11 +1,11 @@
-"""The App Catalog: turn the Oculus Apps Flatpak index into data for the site.
+"""The App Catalog: turn the Orbylis Apps Flatpak index into data for the site.
 
 Everything in the index (names, descriptions, icons, screenshot URLs) comes from app authors, so it is untrusted:
 text is escaped here (the templates don't autoescape), descriptions keep only a few plain tags, and IDs are checked
 before they are used in a path or a link.
 
 Environment:
-    CATALOG_INDEX     index URL or file (default: the public Oculus Apps index)
+    CATALOG_INDEX     index URL or file (default: the public Orbylis Apps index)
     CATALOG_APPS_YML  apps.yml URL or file, for which apps are preinstalled (default: flatpak-remote main)
     CATALOG_SHOTS     "0" skips downloading screenshots
 """
@@ -26,8 +26,8 @@ import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX_URL = "https://flatpakrepo.oculusdesktop.com/index/static"
-APPS_URL = "https://raw.githubusercontent.com/oculus-desktop/flatpak-remote/main/apps/apps.yml"
+INDEX_URL = "https://flatpak.orbylis.org/index/static"
+APPS_URL = "https://raw.githubusercontent.com/orbylis/flatpak-remote/main/apps/apps.yml"
 CACHE = ROOT / ".cache" / "catalog-shots"
 APP_ID = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)+$")
 ALLOWED_TAGS = {"p", "ul", "ol", "li", "em", "code"}
@@ -61,7 +61,7 @@ def fetch(source, limit=60_000_000):
     """Read a local file or an https URL."""
     if not source.startswith("https://"):
         return Path(source).read_bytes()
-    request = urllib.request.Request(source, headers={"User-Agent": "oculus-website-build"})
+    request = urllib.request.Request(source, headers={"User-Agent": "orbylis-website-build"})
     with urllib.request.urlopen(request, timeout=60) as response:
         if not response.geturl().startswith("https://"):
             raise ValueError("redirected away from https")

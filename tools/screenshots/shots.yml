@@ -1,6 +1,6 @@
 # Every screenshot used on the site. Files: assets/shots/<id>-{light,dark}-{1x,2x}.webp (made by process.py).
 # Alt text lives with the page or data file that uses the shot.
-persona: {name: Alex Rivera, user: alex, host: oculus}
+persona: {name: Alex Rivera, user: alex, host: orbylis}
 display: {resolution: 3840x2160, scale: 2}
 shots:
   hero-menu:           {page: /, themes: [light, dark], note: also the source of assets/og.png}

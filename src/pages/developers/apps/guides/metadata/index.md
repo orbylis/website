@@ -1,6 +1,6 @@
 ---
-title: 'Icons and metadata guide | Oculus Desktop'
-description: 'The metadata file, desktop file and icon that describe an Oculus app before it is installed.'
+title: 'Icons and metadata guide | Orbylis Desktop'
+description: 'The metadata file, desktop file and icon that describe an Orbylis app before it is installed.'
 section: appdev
 h1: 'Icons and metadata'
 lead: 'What people see before they install.'

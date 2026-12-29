@@ -1,6 +1,6 @@
 ---
-title: 'The desktop | Oculus Desktop'
-description: 'The panel, the Applications menu, the dock, Quick Settings, windows and workspaces on Oculus Desktop.'
+title: 'The desktop | Orbylis Desktop'
+description: 'The panel, the Applications menu, the dock, Quick Settings, windows and workspaces on Orbylis Desktop.'
 section: basics
 h1: 'The desktop'
 lead: 'Everything is in one of four places.'
@@ -9,7 +9,7 @@ lead: 'Everything is in one of four places.'
 <figure class="inset-row">
 <picture>
 <source srcset="/assets/shots/hero-menu-dark-2x.webp" media="(prefers-color-scheme: dark)">
-<img src="/assets/shots/hero-menu-light-2x.webp" width="1920" height="1080" loading="lazy" alt="The Oculus Desktop with the Applications menu open.">
+<img src="/assets/shots/hero-menu-light-2x.webp" width="1920" height="1080" loading="lazy" alt="The Orbylis Desktop with the Applications menu open.">
 </picture>
 </figure>
 

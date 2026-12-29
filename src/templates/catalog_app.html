@@ -7,7 +7,7 @@
     <h1>{{ app.name }}</h1>
     <p class="lead">{{ app.summary }}</p>
     <p class="badges">
-      {%- if app.included %}<span class="pill">Included with Oculus Desktop</span>{% else %}<span class="pill">Optional</span>{% endif %}
+      {%- if app.included %}<span class="pill">Included with Orbylis Desktop</span>{% else %}<span class="pill">Optional</span>{% endif %}
       {%- if app.proprietary %} <span class="pill warn">Proprietary</span>{% endif %}</p>
     {{ open_in_software(app.component_id) }}
     {%- for s in app.shots %}

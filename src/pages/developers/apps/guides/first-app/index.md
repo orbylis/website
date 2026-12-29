@@ -1,6 +1,6 @@
 ---
-title: 'Your first app | Oculus Desktop'
-description: 'Write, build and run a first Granite 9 app for Oculus Desktop in Vala.'
+title: 'Your first app | Orbylis Desktop'
+description: 'Write, build and run a first Granite 9 app for Orbylis Desktop in Vala.'
 section: appdev
 h1: 'Your first app'
 lead: 'A window, a header bar and a welcome screen.'

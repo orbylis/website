@@ -14,7 +14,7 @@ public class Hello.Application : Gtk.Application {
             return;
         }
 
-        var welcome = new Granite.Placeholder ("Hello, Oculus") {
+        var welcome = new Granite.Placeholder ("Hello, Orbylis") {
             description = "This is your first app.",
             icon = new ThemedIcon ("application-default-icon")
         };

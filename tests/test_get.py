@@ -31,7 +31,7 @@ class GetPages(unittest.TestCase):
 
     def test_it_opens_the_app_in_software_and_says_what_it_needs(self):
         self.assertIn('href="appstream://com.example.App"', self.page)
-        self.assertIn("Requires Oculus Desktop", self.page)
+        self.assertIn("Requires Orbylis Desktop", self.page)
         self.assertIn('href="/apps/catalog/com.example.App/"', self.page)
         self.assertIn("/assets/get.js", self.page)
 
@@ -44,10 +44,10 @@ class GetPages(unittest.TestCase):
 class Badges(unittest.TestCase):
     def test_both_carry_their_words_as_shapes_and_the_purple_border(self):
         for style, background in (("dark", "#0F172A"), ("light", "#FFFFFF")):
-            svg = (ROOT / "assets" / "badges" / f"install-on-oculus-{style}.svg").read_text()
+            svg = (ROOT / "assets" / "badges" / f"install-on-orbylis-{style}.svg").read_text()
             self.assertIn('width="250" height="68"', svg)
             self.assertIn(f'fill="{background}" stroke="#6D5BF0"', svg)
-            self.assertIn('aria-label="Install now on Oculus Desktop"', svg)
+            self.assertIn('aria-label="Install now on Orbylis Desktop"', svg)
             self.assertNotIn("<text", svg)
 
 

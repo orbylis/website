@@ -23,7 +23,7 @@ def event(number, day, hour, title, place=""):
 events = [(day, hour, title, place) for day in range(1, 32) for title, days, hour, place in WEEKLY
           if dt.date(2026, 12, day).weekday() in days]
 events += [(day, hour, title, "") for day, hour, title in SINGLE]
-lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//oculus-desktop//screenshots//EN"]
+lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//orbylis-desktop//screenshots//EN"]
 for number, item in enumerate(events):
     lines += event(number, *item)
 print("\r\n".join(lines + ["END:VCALENDAR"]))

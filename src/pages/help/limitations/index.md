@@ -1,6 +1,6 @@
 ---
-title: 'Known limits | Oculus Desktop'
-description: 'What Oculus Desktop does not do yet, what we have not tested, and where its protections stop.'
+title: 'Known limits | Orbylis Desktop'
+description: 'What Orbylis Desktop does not do yet, what we have not tested, and where its protections stop.'
 section: help
 h1: 'Known limits'
 lead: 'What we have not done, have not tested, or cannot promise.'
@@ -25,7 +25,7 @@ lead: 'What we have not done, have not tested, or cannot promise.'
 
 - Screen Time limits are not a security boundary. Someone with administrator rights, or who can start the computer from other media, can get around them. Give a child a standard account.
 - A child who knows the terminal can get around website blocking.
-- Website blocking doesn't cover browsers installed from outside Oculus.
+- Website blocking doesn't cover browsers installed from outside Orbylis.
 - Games inside Steam, Lutris or Nexus Launcher aren't limited one by one.
 - We have tested these features mainly in virtual machines, not widely on real hardware, and nobody independent has reviewed them.
 - Managing another computer needs both on the same Tailscale or Headscale network, and the child's computer must be on to change its limits.
@@ -40,10 +40,10 @@ lead: 'What we have not done, have not tested, or cannot promise.'
 
 ## Developing {: #developing }
 
-- <code>oculus-vm</code> is a command-line tool. There is no graphical virtual machine manager yet.
+- <code>orbylis-vm</code> is a command-line tool. There is no graphical virtual machine manager yet.
 - ARM64 virtual machines and containers are emulated and slow.
 - Podman is not Docker Engine, so a few features differ.
 
 ## Report a problem
 
-See [Report a bug](/help/report-a-bug/). For a security issue, open a private security advisory at [github.com/oculus-desktop](https://github.com/oculus-desktop).
+See [Report a bug](/help/report-a-bug/). For a security issue, open a private security advisory at [github.com/orbylis](https://github.com/orbylis).

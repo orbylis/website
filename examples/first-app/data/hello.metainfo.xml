@@ -9,7 +9,7 @@
     <name>Your Name</name>
   </developer>
   <description>
-    <p>A first app for Oculus Desktop.</p>
+    <p>A first app for Orbylis Desktop.</p>
   </description>
   <launchable type="desktop-id">io.github.yourname.hello.desktop</launchable>
   <url type="homepage">https://github.com/yourname/hello</url>

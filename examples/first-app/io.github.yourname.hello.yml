@@ -1,7 +1,7 @@
 app-id: io.github.yourname.hello
-runtime: com.oculusdesktop.Platform
+runtime: org.orbylis.Platform
 runtime-version: '27.0'
-sdk: com.oculusdesktop.Sdk
+sdk: org.orbylis.Sdk
 command: io.github.yourname.hello
 
 finish-args:

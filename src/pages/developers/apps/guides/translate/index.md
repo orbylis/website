@@ -1,6 +1,6 @@
 ---
-title: 'Translations guide | Oculus Desktop'
-description: 'Make an Oculus app translatable with gettext and Meson.'
+title: 'Translations guide | Orbylis Desktop'
+description: 'Make an Orbylis app translatable with gettext and Meson.'
 section: appdev
 h1: 'Translations'
 lead: 'Make every string translatable.'

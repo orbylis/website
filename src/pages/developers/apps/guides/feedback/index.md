@@ -1,6 +1,6 @@
 ---
-title: 'Feedback guide | Oculus Desktop'
-description: 'Use toasts, notifications and dialogs to tell people what happened in an Oculus app.'
+title: 'Feedback guide | Orbylis Desktop'
+description: 'Use toasts, notifications and dialogs to tell people what happened in an Orbylis app.'
 section: appdev
 h1: 'Feedback'
 lead: 'Toasts, notifications and dialogs.'

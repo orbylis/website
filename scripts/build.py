@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the Oculus Desktop website into _site/.
+"""Build the Orbylis Desktop website into _site/.
 
 Pages live in src/pages/ as .md or .html files with YAML front matter:
 
     ---
-    title: Page title | Oculus Desktop
+    title: Page title | Orbylis Desktop
     description: One sentence.
     layout: page          # page (default for .md), raw (default for .html)
     ---
@@ -39,8 +39,8 @@ STATIC = ["assets", "CNAME", "downloads.json", "favicon.svg"]
 TAGS = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S)
 FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 HIG = SRC / "pages" / "developers" / "hig" / "index.md"
-HIG_PREAMBLE = ("# Oculus Desktop Human Interface Guidelines\n\n"
-                "Follow these when designing or reviewing GTK 4 and Granite 9 apps for Oculus Desktop. "
+HIG_PREAMBLE = ("# Orbylis Desktop Human Interface Guidelines\n\n"
+                "Follow these when designing or reviewing GTK 4 and Granite 9 apps for Orbylis Desktop. "
                 "This document is complete on its own.\n")
 
 
@@ -65,7 +65,7 @@ def load_data():
     for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js", "get.js", "packages.js"):
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
-    d["origin"] = "https://oculusdesktop.com"
+    d["origin"] = "https://orbylis.org"
     d["downloads"] = json.loads((ROOT / "downloads.json").read_text())
     return d
 
@@ -89,8 +89,8 @@ def get_pages(env, data, listed, out):
     urls = []
     for app in listed:
         url = f"/get/{app['id']}/"
-        page = {"url": url, "title": f"Get {app['name']} ({app['id']}) | Oculus Desktop",
-                "description": html_lib.escape(f"Install {html_lib.unescape(app['name'])} from Software on Oculus Desktop."[:150]),
+        page = {"url": url, "title": f"Get {app['name']} ({app['id']}) | Orbylis Desktop",
+                "description": html_lib.escape(f"Install {html_lib.unescape(app['name'])} from Software on Orbylis Desktop."[:150]),
                 "h1": "", "lead": "", "pill": "", "back": False, "section": ""}
         dest = out / url.lstrip("/") / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +153,7 @@ def main():
     apps = data["apps"]
     for i, app in enumerate(apps):
         url = f"/apps/{app['id']}/"
-        page = {"url": url, "title": f"{app['name']} | Oculus Desktop", "description": app["pitch"],
+        page = {"url": url, "title": f"{app['name']} | Orbylis Desktop", "description": app["pitch"],
                 "h1": "", "lead": "", "pill": "", "back": False, "section": ""}
         ctx = {"page": page, "nav": data["nav"], "data": data, "app": app,
                "prev": apps[i - 1], "next": apps[(i + 1) % len(apps)]}
@@ -167,8 +167,8 @@ def main():
     listed = catalog.load(OUT)
     names = [a["name"] for a in listed]
     blank = {"h1": "", "lead": "", "pill": "", "back": False, "section": ""}
-    page = {**blank, "url": "/apps/catalog/", "title": "App Catalog | Oculus Desktop",
-            "description": "Every app in the Oculus Apps source, with what each one can access."}
+    page = {**blank, "url": "/apps/catalog/", "title": "App Catalog | Orbylis Desktop",
+            "description": "Every app in the Orbylis Apps source, with what each one can access."}
     html = env.get_template("catalog.html").render(page=page, nav=data["nav"], data=data, apps=listed,
                                                    categories=sorted({a["category"] for a in listed}, key=lambda c: (c == "Other", c)))
     (OUT / "apps" / "catalog").mkdir(parents=True, exist_ok=True)
@@ -178,8 +178,8 @@ def main():
     for app in listed:
         url = f"/apps/catalog/{app['id']}/"
         name = app["name"] if names.count(app["name"]) == 1 else f"{app['name']} ({app['id']})"
-        summary = html_lib.unescape(app["summary"]) or f"{html_lib.unescape(app['name'])} for Oculus Desktop."
-        page = {**blank, "url": url, "title": f"{name} in the App Catalog | Oculus Desktop",
+        summary = html_lib.unescape(app["summary"]) or f"{html_lib.unescape(app['name'])} for Orbylis Desktop."
+        page = {**blank, "url": url, "title": f"{name} in the App Catalog | Orbylis Desktop",
                 "description": html_lib.escape(summary[:150])}
         dest = OUT / url.lstrip("/") / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -196,7 +196,7 @@ def main():
     guidelines = plain_markdown(split(HIG.read_text())[1], origin)
     (OUT / "developers" / "hig.md").write_text(guidelines)
     (OUT / "llms.txt").write_text(
-        "# Oculus Desktop\n\n> A Linux desktop. Apps for it are GTK 4 and Granite 9 Flatpaks.\n\n"
+        "# Orbylis Desktop\n\n> A Linux desktop. Apps for it are GTK 4 and Granite 9 Flatpaks.\n\n"
         "## App development\n\n"
         f"- [Human Interface Guidelines]({origin}/developers/hig.md): how apps should look and behave\n"
         f"- [Building apps]({origin}/developers/apps/): the SDK, building, guides and publishing\n")

@@ -1,6 +1,6 @@
 ---
-title: 'Panel indicator guide | Oculus Desktop'
-description: 'Put an indicator of your app in the Oculus Desktop panel, running inside your Flatpak.'
+title: 'Panel indicator guide | Orbylis Desktop'
+description: 'Put an indicator of your app in the Orbylis Desktop panel, running inside your Flatpak.'
 section: appdev
 h1: 'Panel indicators'
 lead: 'An icon and menu in the panel, run by your own app.'
@@ -29,7 +29,7 @@ project('io.github.yourname.indicator', 'vala', 'c')
 
 ## Running it
 
-`com.oculusdesktop.wingpanel --indicator=` loads that one module and shows it. The indicator is in the panel for as long as the process runs.
+`org.orbylis.panel --indicator=` loads that one module and shows it. The indicator is in the panel for as long as the process runs.
 
 <p class="filename">data/indicator.sh.in</p>
 
@@ -39,7 +39,7 @@ To have it back after signing in, ask the Background portal to start that comman
 
 ## Asking for it
 
-The person has to allow your app to add an indicator. Declare it in a policy file, which installs as `/app/share/oculus-service/policy.ini`:
+The person has to allow your app to add an indicator. Declare it in a policy file, which installs as `/app/share/orbylis-service/policy.ini`:
 
 <p class="filename">data/policy.ini</p>
 
@@ -49,7 +49,7 @@ The person has to allow your app to add an indicator. Declare it in a policy fil
 
 {{ example("indicator/io.github.yourname.indicator.yml", "yaml") }}
 
-Software asks before it installs the app, and the person can turn the indicator off on the app's page. The policy is signed when the app is published, so it works for [apps submitted to Oculus](/developers/apps/publish/), not for bundles or other remotes. See [Services](/developers/apps/guides/services/) for how that review works.
+Software asks before it installs the app, and the person can turn the indicator off on the app's page. The policy is signed when the app is published, so it works for [apps submitted to Orbylis](/developers/apps/publish/), not for bundles or other remotes. See [Services](/developers/apps/guides/services/) for how that review works.
 
 The permission is wider than the icon: an allowed app can draw over other apps, and read the keyboard while it does.
 
@@ -58,17 +58,17 @@ The permission is wider than the icon: an allowed app can draw over other apps, 
 On your own computer, allow your build by hand. Tell the panel to accept it:
 
 ~~~bash
-gsettings set io.elementary.desktop.wingpanel developer-indicators "['io.github.yourname.indicator']"
+gsettings set org.orbylis.desktop.wingpanel developer-indicators "['io.github.yourname.indicator']"
 ~~~
 
-Then let its sandbox draw there, in `~/.config/oculus-desktop/wayland-grants/io.github.yourname.indicator.desktop`:
+Then let its sandbox draw there, in `~/.config/orbylis-desktop/wayland-grants/io.github.yourname.indicator.desktop`:
 
 ~~~ini
 [Desktop Entry]
 Type=Application
 Name=io.github.yourname.indicator
 NoDisplay=true
-X-KDE-Wayland-Interfaces=zwlr_layer_shell_v1;oculus_panel_attach_v1;
+X-KDE-Wayland-Interfaces=zwlr_layer_shell_v1;orbylis_panel_attach_v1;
 ~~~
 
 Start the app again after writing the file. Undo both when you're done.
@@ -77,4 +77,4 @@ Start the app again after writing the file. Undo both when you're done.
 
 - It can't grab keyboard shortcuts or show the on-screen display through Wingpanel. Use the GlobalShortcuts portal.
 - It doesn't appear on the login screen.
-- It needs the `com.oculusdesktop.Platform` runtime.
+- It needs the `org.orbylis.Platform` runtime.

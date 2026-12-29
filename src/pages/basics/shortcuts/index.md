@@ -1,6 +1,6 @@
 ---
-title: 'Shortcuts | Oculus Desktop'
-description: 'Keyboard shortcuts for Oculus Desktop: opening apps, moving windows, workspaces and screenshots.'
+title: 'Shortcuts | Orbylis Desktop'
+description: 'Keyboard shortcuts for Orbylis Desktop: opening apps, moving windows, workspaces and screenshots.'
 section: basics
 h1: 'Keyboard shortcuts'
 lead: 'The ones worth learning first.'

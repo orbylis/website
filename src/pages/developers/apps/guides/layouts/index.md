@@ -1,6 +1,6 @@
 ---
-title: 'Layouts guide | Oculus Desktop'
-description: 'Arrange widgets with Granite.Box and Gtk.Grid, and add a sidebar to an Oculus app.'
+title: 'Layouts guide | Orbylis Desktop'
+description: 'Arrange widgets with Granite.Box and Gtk.Grid, and add a sidebar to an Orbylis app.'
 section: appdev
 h1: 'Layouts'
 lead: 'Arrange widgets with boxes and grids, and add a sidebar.'

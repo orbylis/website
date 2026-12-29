@@ -1,6 +1,6 @@
 ---
-title: 'FAQ | Oculus Desktop'
-description: 'Common questions about Oculus Desktop: cost, installing software, video, languages and updates.'
+title: 'FAQ | Orbylis Desktop'
+description: 'Common questions about Orbylis Desktop: cost, installing software, video, languages and updates.'
 section: help
 h1: 'Frequently asked questions'
 lead: 'Short answers to the questions we hear most.'
@@ -8,11 +8,11 @@ lead: 'Short answers to the questions we hear most.'
 
 ## Is it free?
 
-Yes. It is open source and free to download. The source is on [GitHub](https://github.com/oculus-desktop).
+Yes. It is open source and free to download. The source is on [GitHub](https://github.com/orbylis).
 
 ## Who makes it?
 
-The Oculus Desktop project. It builds on Fedora and other open-source work; see [Credits](/credits/).
+The Orbylis Desktop project. It builds on Fedora and other open-source work; see [Credits](/credits/).
 
 ## Do I need an online account?
 
@@ -20,11 +20,11 @@ No. You create a local account on your own computer when you first start.
 
 ## Why can't I install software with <code>dnf</code> or <code>apt</code>?
 
-The system is a read-only image that updates as a whole. Install apps with Software, use a container or toolbox for developer tools, or see [Oculus for developers](/developers/).
+The system is a read-only image that updates as a whole. Install apps with Software, use a container or toolbox for developer tools, or see [Orbylis for developers](/developers/).
 
 ## How do I get more apps?
 
-Open Software. It shows apps from the Oculus Apps source, which you can browse in the [App Catalog](/apps/catalog/). More sources can be turned on in System Settings, then Applications.
+Open Software. It shows apps from the Orbylis Apps source, which you can browse in the [App Catalog](/apps/catalog/). More sources can be turned on in System Settings, then Applications.
 
 ## Why won't some streaming video play?
 
@@ -32,7 +32,7 @@ Video that uses DRM copy protection is not built in. Playing other video works, 
 
 ## Can I develop on it?
 
-Yes. Git, containers, virtual machines and an editor are included, and many language tools install on first use. See [Oculus for developers](/developers/).
+Yes. Git, containers, virtual machines and an editor are included, and many language tools install on first use. See [Orbylis for developers](/developers/).
 
 ## Can I use Google Drive or OneDrive?
 

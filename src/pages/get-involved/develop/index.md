@@ -1,6 +1,6 @@
 ---
-title: 'Develop | Oculus Desktop'
-description: 'How to contribute code to Oculus Desktop: the repositories, how changes are made, and how to work on the website.'
+title: 'Develop | Orbylis Desktop'
+description: 'How to contribute code to Orbylis Desktop: the repositories, how changes are made, and how to work on the website.'
 section: involved
 h1: 'Develop'
 lead: 'Where the code lives and how to change it.'
@@ -8,21 +8,21 @@ lead: 'Where the code lives and how to change it.'
 
 ## The repositories
 
-All under [github.com/oculus-desktop](https://github.com/oculus-desktop):
+All under [github.com/orbylis](https://github.com/orbylis):
 
 | Repository | What it is |
 |---|---|
 | <code>os-image</code> | The system image |
 | <code>installer</code> | The installer |
 | <code>packages</code> | Package sources |
-| <code>flatpak-remote</code> | The Oculus Apps source |
+| <code>flatpak-remote</code> | The Orbylis Apps source |
 | <code>docs</code> | Documentation and decisions |
 | <code>website</code> | This website |
-| <code>oculus-code</code> | The Code editor |
-| <code>oculus-quill</code> | The Quill word processor |
-| <code>oculus-keyring</code> | Saved passwords |
-| <code>oculus-tailscale</code> | Tailscale integration |
-| <code>oculus-settings-*</code> | One repository for each settings panel |
+| <code>orbylis-code</code> | The Code editor |
+| <code>orbylis-quill</code> | The Quill word processor |
+| <code>orbylis-keyring</code> | Saved passwords |
+| <code>orbylis-tailscale</code> | Tailscale integration |
+| <code>orbylis-settings-*</code> | One repository for each settings panel |
 
 ## How a change is made
 

@@ -1,13 +1,13 @@
 ---
-title: 'Accounts guide | Oculus Desktop'
-description: "Get a token for the person's Oculus Desktop account through Online Accounts: the permission, the D-Bus call, approval and errors."
+title: 'Accounts guide | Orbylis Desktop'
+description: "Get a token for the person's Orbylis Desktop account through Online Accounts: the permission, the D-Bus call, approval and errors."
 section: appdev
-h1: 'Oculus Desktop accounts'
+h1: 'Orbylis Desktop accounts'
 lead: 'Ask Online Accounts for a token of your own.'
 back: /developers/apps/guides/
 ---
 
-A person adds their Oculus Desktop account once, in **System Settings → Online Accounts**. Your app can then ask for an access token for it, without showing a sign-in page of its own.
+A person adds their Orbylis Desktop account once, in **System Settings → Online Accounts**. Your app can then ask for an access token for it, without showing a sign-in page of its own.
 
 The token is **made for your app**. Online Accounts never hands out its own: it exchanges it for one issued to the app that asks. It works out which app that is from the system, so there is nothing for you to pass.
 
@@ -22,23 +22,23 @@ finish-args:
   - --talk-name=org.gnome.OnlineAccounts
 ```
 
-This lets your app reach all of Online Accounts, not only Oculus Desktop accounts. Ask for it only if you need it.
+This lets your app reach all of Online Accounts, not only Orbylis Desktop accounts. Ask for it only if you need it.
 
 ## Your app on the server {: #registration }
 
-The authorization server, `https://accounts.oculusdesktop.com`, must know your app before it gives it a token:
+The authorization server, `https://accounts.orbylis.org`, must know your app before it gives it a token:
 
 - **A Flatpak app** is known by its Flatpak application ID.
-- **A program built into the system image** is known by an OAuth client ID, which its desktop file names with `X-Oculus-ClientId=`.
+- **A program built into the system image** is known by an OAuth client ID, which its desktop file names with `X-Orbylis-ClientId=`.
 
 Other programs installed on the computer are refused.
 
 ## Ask for a token {: #token }
 
-Find the account whose `ProviderType` is `oculus`, then call `GetAccessToken` on it:
+Find the account whose `ProviderType` is `orbylis`, then call `GetAccessToken` on it:
 
 ```vala
-async string oculus_token () throws Error {
+async string orbylis_token () throws Error {
     var bus = yield Bus.get (BusType.SESSION);
     var reply = yield bus.call (
         "org.gnome.OnlineAccounts", "/org/gnome/OnlineAccounts",
@@ -52,7 +52,7 @@ async string oculus_token () throws Error {
     while (objects.next ("{o@a{sa{sv}}}", out path, out interfaces)) {
         var account = interfaces.lookup_value ("org.gnome.OnlineAccounts.Account", null);
         var type = account?.lookup_value ("ProviderType", VariantType.STRING);
-        if (type?.get_string () != "oculus") {
+        if (type?.get_string () != "orbylis") {
             continue;
         }
 
@@ -65,7 +65,7 @@ async string oculus_token () throws Error {
         return token.get_child_value (0).get_string ();
     }
 
-    throw new IOError.NOT_FOUND ("No Oculus Desktop account");
+    throw new IOError.NOT_FOUND ("No Orbylis Desktop account");
 }
 ```
 

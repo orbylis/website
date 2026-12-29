@@ -1,5 +1,5 @@
 ---
-title: 'Paired computers | Oculus Desktop'
+title: 'Paired computers | Orbylis Desktop'
 description: 'Link two of your own computers so one can use the other: its AI models, an SSH login and its desktop.'
 section: basics
 h1: 'Paired computers'
@@ -10,7 +10,7 @@ Pairing links your account on one computer to your account on another, so they c
 
 ## Pair two computers
 
-1. On the first computer open **System Settings**, then **Paired Computers**, and choose **Pair a Computer**. Your other Oculus computers on the same Tailscale account are listed.
+1. On the first computer open **System Settings**, then **Paired Computers**, and choose **Pair a Computer**. Your other Orbylis computers on the same Tailscale account are listed.
 2. The other computer asks you to approve, and shows a six-digit number. Check that it matches the one on the first computer.
 3. Enter your password on both computers when asked.
 

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set p = data.packages %}
-{% set repo = "https://github.com/oculus-desktop/packages/tree/main/specs/" %}
+{% set repo = "https://github.com/orbylis/packages/tree/main/specs/" %}
 {% macro everything(title, items) %}
 <details class="pkgs">
   <summary>{{ title }}</summary>
@@ -20,7 +20,7 @@
     {{ content }}
     <div class="pkgsum">
     <table>
-      <thead><tr><td></td><th scope="col">From Fedora</th><th scope="col">Changed</th><th scope="col">Shipped by Oculus</th><th scope="col">From others</th></tr></thead>
+      <thead><tr><td></td><th scope="col">From Fedora</th><th scope="col">Changed</th><th scope="col">Shipped by Orbylis</th><th scope="col">From others</th></tr></thead>
       <tbody>
         <tr><th scope="row">OS image ({{ "{:,}".format(p.os.counts.total) }})</th><td>{{ "{:,}".format(p.os.counts.fedora) }}</td><td>{{ p.os.counts.changed }}</td><td>{{ p.os.counts.shipped }}</td><td>{{ p.os.counts.others }}</td></tr>
         {%- for name, c in p.runtime.counts.items() %}
@@ -36,7 +36,7 @@
     <p>{{ "{:,}".format(p.os.counts.fedora) }} packages, including the Linux kernel (Fedora's, unmodified, held at the version the NVIDIA modules are built for), systemd, GTK, PipeWire, Mesa, GStreamer, NetworkManager, QEMU and Podman.</p>
     {{ everything("Show all {:,} packages".format(p.os.counts.fedora), p.os.fedora) }}
 
-    <h3 id="os-changed">Changed by Oculus</h3>
+    <h3 id="os-changed">Changed by Orbylis</h3>
     <p>Each name links to its spec and patches.</p>
     <table>
       <thead><tr><th scope="col">Package</th><th scope="col">Why</th></tr></thead>
@@ -47,7 +47,7 @@
       </tbody>
     </table>
 
-    <h3 id="os-shipped">Shipped by Oculus</h3>
+    <h3 id="os-shipped">Shipped by Orbylis</h3>
     {%- for s in p.os.shipped %}
     <p><strong>{{ s.title }}</strong>{% if s.note %}. {{ s.note }}{% endif %}</p>
     <ul>
@@ -56,7 +56,7 @@
       {%- endfor %}
     </ul>
     {%- endfor %}
-    <p class="fine">All of these packages are named <code>oculus-…</code>.</p>
+    <p class="fine">All of these packages are named <code>orbylis-…</code>.</p>
 
     <h3 id="os-built">Software Fedora doesn't ship, built by us</h3>
     <table>
@@ -79,7 +79,7 @@
     </table>
 
     <h2 id="runtime">App Platform and SDK</h2>
-    <p><code>com.oculusdesktop.Platform</code> and <code>com.oculusdesktop.Sdk</code> are Fedora's Flatpak runtime and SDK, unchanged, with one Oculus layer on top: Fedora's latest updates, extra Fedora libraries, and ours. Graphics drivers, codecs and SDK extensions are separate Fedora extensions and aren't listed here.</p>
+    <p><code>org.orbylis.Platform</code> and <code>org.orbylis.Sdk</code> are Fedora's Flatpak runtime and SDK, unchanged, with one Orbylis layer on top: Fedora's latest updates, extra Fedora libraries, and ours. Graphics drivers, codecs and SDK extensions are separate Fedora extensions and aren't listed here.</p>
 
     <h3 id="runtime-fedora">From Fedora</h3>
     <p>Platform {{ "{:,}".format(p.runtime.counts.Platform.fedora) }}, SDK {{ "{:,}".format(p.runtime.counts.SDK.fedora) }}. On top of Fedora's own runtime we add libraries apps commonly need.</p>
@@ -88,7 +88,7 @@
     {{ everything("Show all {} packages from Fedora".format(name), items) }}
     {%- endfor %}
 
-    <h3 id="runtime-changed">Changed by Oculus</h3>
+    <h3 id="runtime-changed">Changed by Orbylis</h3>
     <table>
       <thead><tr><th scope="col">Package</th><th scope="col">In</th><th scope="col">Why</th></tr></thead>
       <tbody>
@@ -99,7 +99,7 @@
     </table>
     <p class="fine">The SDK also has the matching <code>-devel</code> packages.</p>
 
-    <h3 id="runtime-shipped">Shipped by Oculus</h3>
+    <h3 id="runtime-shipped">Shipped by Orbylis</h3>
     <p>All are in both; the SDK adds <code>-devel</code> packages.</p>
     <table>
       <thead><tr><th scope="col">Package</th><th scope="col">What it is</th></tr></thead>

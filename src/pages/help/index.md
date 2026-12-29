@@ -1,6 +1,6 @@
 ---
-title: 'Get Help | Oculus Desktop'
-description: 'Answers and troubleshooting for Oculus Desktop, and where to ask when something is not working.'
+title: 'Get Help | Orbylis Desktop'
+description: 'Answers and troubleshooting for Orbylis Desktop, and where to ask when something is not working.'
 section: help
 h1: 'Get Help'
 lead: 'Look it up, then ask, then report. In that order.'
@@ -17,7 +17,7 @@ lead: 'Look it up, then ask, then report. In that order.'
 
 ## 2. Ask
 
-Ask in [GitHub Discussions](https://github.com/oculus-desktop/os-image/discussions) and say what you tried. Questions and ideas are both welcome.
+Ask in [GitHub Discussions](https://github.com/orbylis/os-image/discussions) and say what you tried. Questions and ideas are both welcome.
 
 ## 3. Report a bug
 

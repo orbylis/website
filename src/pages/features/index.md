@@ -1,6 +1,6 @@
 ---
-title: 'Features | Oculus Desktop'
-description: 'What Oculus Desktop does: one-piece updates with rollback, a calm desktop, sandboxed apps, encrypted home folders and open graphics drivers.'
+title: 'Features | Orbylis Desktop'
+description: 'What Orbylis Desktop does: one-piece updates with rollback, a calm desktop, sandboxed apps, encrypted home folders and open graphics drivers.'
 h1: 'Features'
 lead: 'A desktop that stays out of your way, and a system that is hard to break.'
 ---
@@ -30,7 +30,7 @@ Set a short PIN for signing in and unlocking, and keep your password for everyth
 
 ### Apps that respect you
 
-Software is the one place to find, update and remove apps. Most apps run in a Flatpak sandbox and ship from the Oculus Apps source by default; developer tools such as Code can reach your whole system. Each [app page](/apps/) lists exactly what that app can reach, and the [App Catalog](/apps/catalog/) shows everything on offer.
+Software is the one place to find, update and remove apps. Most apps run in a Flatpak sandbox and ship from the Orbylis Apps source by default; developer tools such as Code can reach your whole system. Each [app page](/apps/) lists exactly what that app can reach, and the [App Catalog](/apps/catalog/) shows everything on offer.
 
 [More about privacy](/privacy/)
 
@@ -38,7 +38,7 @@ Software is the one place to find, update and remove apps. Most apps run in a Fl
 
 ### Screen Time & Limits
 
-Daily time, allowed hours, website and app blocks and age ratings, set on the computer or from a parent's own computer. [Marquee](/apps/catalog/com.oculusdesktop.Marquee/) is a video app you can hand to a child.
+Daily time, allowed hours, website and app blocks and age ratings, set on the computer or from a parent's own computer. [Marquee](/apps/catalog/org.orbylis.Marquee/) is a video app you can hand to a child.
 
 [More about family safety](/family/)
 
@@ -66,7 +66,7 @@ Set colours and effects from System Settings on supported keyboards and devices.
 
 ### Built for developers
 
-Git, containers, language tools and virtual machines are ready when you are, and your projects stay separate from the system. See [Oculus for developers](/developers/).
+Git, containers, language tools and virtual machines are ready when you are, and your projects stay separate from the system. See [Orbylis for developers](/developers/).
 
 ## Everyday
 
@@ -75,7 +75,7 @@ Git, containers, language tools and virtual machines are ready when you are, and
 A panel with an Applications menu, a dock, Multitasking view and Quick Settings, in a light or dark style. First start takes you through creating an account and a short welcome tour.
 
 <figure class="inset-row">
-<img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen shown the first time Oculus Desktop starts.">
+<img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen shown the first time Orbylis Desktop starts.">
 </figure>
 
 ### Home Screen
@@ -94,6 +94,6 @@ Add a Google or Microsoft account and Google Drive or OneDrive appears in [Files
 
 [Tailscale](/basics/tailscale/) is built in and off until you choose it. Send files, share folders or use another of your devices as an exit node, from Settings, Files and the panel. It needs a Tailscale account or your own Headscale server.
 
-## How Oculus compares
+## How Orbylis compares
 
-See [Why Oculus](/why/) for the comparison with other systems, with sources.
+See [Why Orbylis](/why/) for the comparison with other systems, with sources.

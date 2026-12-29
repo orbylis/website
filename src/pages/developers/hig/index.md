@@ -1,12 +1,12 @@
 ---
-title: 'Human Interface Guidelines | Oculus Desktop'
-description: 'How apps on Oculus Desktop should look and behave: layout, navigation, controls, feedback, keyboard, writing and icons.'
+title: 'Human Interface Guidelines | Orbylis Desktop'
+description: 'How apps on Orbylis Desktop should look and behave: layout, navigation, controls, feedback, keyboard, writing and icons.'
 section: appdev
 h1: 'Human Interface Guidelines'
-lead: 'How apps on Oculus should look and behave, in one read.'
+lead: 'How apps on Orbylis should look and behave, in one read.'
 ---
 
-These guidelines combine the [elementary HIG](https://docs.elementary.io/hig) with the parts of the [GNOME HIG](https://developer.gnome.org/hig/) that cover what elementary doesn't. Where the two differ, Oculus follows elementary. You don't need to read either one first.
+These guidelines combine the [elementary HIG](https://docs.elementary.io/hig) with the parts of the [GNOME HIG](https://developer.gnome.org/hig/) that cover what elementary doesn't. Where the two differ, Orbylis follows elementary. You don't need to read either one first.
 
 <p class="web-only"><a href="/developers/hig.md">Plain Markdown version for AI tools</a></p>
 
@@ -165,7 +165,7 @@ These guidelines combine the [elementary HIG](https://docs.elementary.io/hig) wi
 
 - Give each icon a distinct silhouette; don't default to a rounded square. Avoid thin shapes, and tilt any perspective backward.
 - Draw each size separately instead of scaling one drawing, aligned to the pixel grid.
-- Use vivid color for app icons and muted tones for system icons. Colors carry meaning: red for danger, orange for warning, green for go. elementary's [brand palette](https://elementary.io/brand#color) works well on Oculus.
+- Use vivid color for app icons and muted tones for system icons. Colors carry meaning: red for danger, orange for warning, green for go. elementary's [brand palette](https://elementary.io/brand#color) works well on Orbylis.
 
 Guide lines for square icons, in pixels from the top. Tall and short strokes may pass them, and round shapes overshoot slightly.
 

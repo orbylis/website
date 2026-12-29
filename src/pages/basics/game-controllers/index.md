@@ -1,6 +1,6 @@
 ---
-title: 'Game controllers | Oculus Desktop'
-description: 'Pair a game controller and test it in System Settings on Oculus Desktop.'
+title: 'Game controllers | Orbylis Desktop'
+description: 'Pair a game controller and test it in System Settings on Orbylis Desktop.'
 section: basics
 h1: 'Game controllers'
 lead: 'Pair it, test it, play.'
@@ -16,7 +16,7 @@ Plug it in with a cable, or open **System Settings**, then **Bluetooth**, put th
 
 ## While you play
 
-Oculus tells you when a controller connects or its battery runs low, and keeps the screen awake.
+Orbylis tells you when a controller connects or its battery runs low, and keeps the screen awake.
 
 ## Games
 

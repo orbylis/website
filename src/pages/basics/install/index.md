@@ -1,8 +1,8 @@
 ---
-title: 'Install | Oculus Desktop'
-description: 'How to install Oculus Desktop: write the installer to a USB drive, start your computer from it, and follow the installer.'
+title: 'Install | Orbylis Desktop'
+description: 'How to install Orbylis Desktop: write the installer to a USB drive, start your computer from it, and follow the installer.'
 section: basics
-h1: 'Install Oculus Desktop'
+h1: 'Install Orbylis Desktop'
 lead: 'You need a computer, a USB drive and about half an hour.'
 ---
 
@@ -20,7 +20,7 @@ Download the installer from the [download page](/download/). The page also shows
 
 ## 2. Write it to a USB drive
 
-The easiest way is **Fedora Media Writer**, available for Windows, macOS and Linux from [fedoraproject.org](https://fedoraproject.org/workstation/download). Choose to use your own image, pick the Oculus installer file you downloaded, select your USB drive and write it.
+The easiest way is **Fedora Media Writer**, available for Windows, macOS and Linux from [fedoraproject.org](https://fedoraproject.org/workstation/download). Choose to use your own image, pick the Orbylis installer file you downloaded, select your USB drive and write it.
 
 Other tools that write disk images also work, such as balenaEtcher, Rufus (in DD mode) and the <code>dd</code> command. Check the drive name carefully before using <code>dd</code>.
 
@@ -40,7 +40,7 @@ When it finishes, restart and remove the USB drive.
 
 ## 5. First start
 
-The first time Oculus Desktop starts it asks you to create your account. There is no default account and no password to look up. Carry on to [First steps](/basics/first-steps/).
+The first time Orbylis Desktop starts it asks you to create your account. There is no default account and no password to look up. Carry on to [First steps](/basics/first-steps/).
 
 ## If something goes wrong
 

@@ -1,46 +1,46 @@
 ---
-title: 'Install badges | Oculus Desktop'
-description: 'A badge for your site or README that opens your app in Software on Oculus Desktop.'
+title: 'Install badges | Orbylis Desktop'
+description: 'A badge for your site or README that opens your app in Software on Orbylis Desktop.'
 h1: 'Install badges'
 lead: 'Link to your app in Software from your website or README.'
 ---
 
 Use either badge for any app in the [App Catalog](/apps/catalog/). It links to
-`https://oculusdesktop.com/get/<app id>/`, which opens the app in Software on Oculus Desktop and says what it needs
+`https://orbylis.org/get/<app id>/`, which opens the app in Software on Orbylis Desktop and says what it needs
 everywhere else.
 
 ## Dark
 
-![Install now on Oculus Desktop](/assets/badges/install-on-oculus-dark.svg){: width="250" height="68" }
+![Install now on Orbylis Desktop](/assets/badges/install-on-orbylis-dark.svg){: width="250" height="68" }
 
-[Download the dark badge](/assets/badges/install-on-oculus-dark.svg){: download="" }
+[Download the dark badge](/assets/badges/install-on-orbylis-dark.svg){: download="" }
 
 ~~~html
-<a href="https://oculusdesktop.com/get/com.example.App/">
-  <img src="https://oculusdesktop.com/assets/badges/install-on-oculus-dark.svg"
-       alt="Install now on Oculus Desktop" width="250" height="68">
+<a href="https://orbylis.org/get/com.example.App/">
+  <img src="https://orbylis.org/assets/badges/install-on-orbylis-dark.svg"
+       alt="Install now on Orbylis Desktop" width="250" height="68">
 </a>
 ~~~
 
 ~~~markdown
-[![Install now on Oculus Desktop](https://oculusdesktop.com/assets/badges/install-on-oculus-dark.svg)](https://oculusdesktop.com/get/com.example.App/)
+[![Install now on Orbylis Desktop](https://orbylis.org/assets/badges/install-on-orbylis-dark.svg)](https://orbylis.org/get/com.example.App/)
 ~~~
 
 ## Light
 
-![Install now on Oculus Desktop](/assets/badges/install-on-oculus-light.svg){: width="250" height="68" }
+![Install now on Orbylis Desktop](/assets/badges/install-on-orbylis-light.svg){: width="250" height="68" }
 
-[Download the light badge](/assets/badges/install-on-oculus-light.svg){: download="" }
+[Download the light badge](/assets/badges/install-on-orbylis-light.svg){: download="" }
 
 ~~~html
-<a href="https://oculusdesktop.com/get/com.example.App/">
-  <img src="https://oculusdesktop.com/assets/badges/install-on-oculus-light.svg"
-       alt="Install now on Oculus Desktop" width="250" height="68">
+<a href="https://orbylis.org/get/com.example.App/">
+  <img src="https://orbylis.org/assets/badges/install-on-orbylis-light.svg"
+       alt="Install now on Orbylis Desktop" width="250" height="68">
 </a>
 ~~~
 
 ~~~markdown
-[![Install now on Oculus Desktop](https://oculusdesktop.com/assets/badges/install-on-oculus-light.svg)](https://oculusdesktop.com/get/com.example.App/)
+[![Install now on Orbylis Desktop](https://orbylis.org/assets/badges/install-on-orbylis-light.svg)](https://orbylis.org/get/com.example.App/)
 ~~~
 
 ## Using them

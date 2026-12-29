@@ -1,6 +1,6 @@
 /* Give the person's AI agent a task on a folder, and wait for the file it was asked to write. */
 
-[DBus (name = "com.oculusdesktop.AgentTasks")]
+[DBus (name = "org.orbylis.AgentTasks")]
 public interface AgentTasks : Object {
     public struct ResultFile {
         public string name;
@@ -20,7 +20,7 @@ public interface AgentTasks : Object {
 
 public async string? summarise (string folder) throws Error {
     AgentTasks tasks = yield Bus.get_proxy (
-        BusType.SESSION, "com.oculusdesktop.AgentTasks", "/com/oculusdesktop/AgentTasks"
+        BusType.SESSION, "org.orbylis.AgentTasks", "/org/orbylis/AgentTasks"
     );
 
     var fd = Posix.open (folder, Posix.O_RDONLY);

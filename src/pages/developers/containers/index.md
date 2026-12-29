@@ -1,6 +1,6 @@
 ---
-title: 'Containers and local services | Oculus Desktop'
-description: 'Rootless Podman with docker commands, Toolbox, local databases and local HTTPS on Oculus Desktop.'
+title: 'Containers and local services | Orbylis Desktop'
+description: 'Rootless Podman with docker commands, Toolbox, local databases and local HTTPS on Orbylis Desktop.'
 section: developers
 h1: 'Containers and local services'
 lead: 'Containers without a root daemon, and local services in one command.'
@@ -24,9 +24,9 @@ toolbox enter
 Start a database or a test mail server:
 
 ```
-oculus-dev up postgres redis mailpit minio
-oculus-dev list
-oculus-dev down redis
+orbylis-dev up postgres redis mailpit minio
+orbylis-dev list
+orbylis-dev down redis
 ```
 
 ## Local HTTPS
@@ -34,8 +34,8 @@ oculus-dev down redis
 Give a local app a real HTTPS address:
 
 ```
-oculus-dev proxy
-oculus-dev route myapp 3000
+orbylis-dev proxy
+orbylis-dev route myapp 3000
 ```
 
 Then open <code>https://myapp.localhost</code>. The certificate comes from a certificate authority your computer made for itself; see [Security](/security/).

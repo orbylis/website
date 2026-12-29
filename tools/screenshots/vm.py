@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run and drive the screenshot VM with plain QEMU. It has no window: it never touches the host desktop.
 
-    vm.py start                 boot a throwaway overlay of $VMDIR/oculus.qcow2 (the release disk image)
+    vm.py start                 boot a throwaway overlay of $VMDIR/orbylis.qcow2 (the release disk image)
     vm.py stop                  power off
     vm.py reset                 delete the overlay, so the next start is a fresh install
     vm.py ssh [command...]      root shell in the guest
@@ -26,7 +26,7 @@ from pathlib import Path
 VMDIR = Path(os.environ.get("VMDIR", Path.home() / "vms" / "website"))
 WIDTH, HEIGHT = 3840, 2160
 SSH_PORT = os.environ.get("SSH_PORT", "2298")
-UNIT = os.environ.get("UNIT", "oculus-shots-vm")
+UNIT = os.environ.get("UNIT", "orbylis-shots-vm")
 ISO = os.environ.get("ISO")
 FIRMWARE = "/usr/share/edk2/ovmf"
 SHIFTED = {"_": "minus", ":": "semicolon", "|": "backslash", '"': "apostrophe", "*": "8", "$": "4", "~": "grave_accent",
@@ -89,7 +89,7 @@ def start():
     VMDIR.mkdir(parents=True, exist_ok=True)
     disk, variables, key, tpm = VMDIR / "disk.qcow2", VMDIR / "vars.qcow2", VMDIR / "key", VMDIR / "tpm"
     if not disk.exists():
-        base = [] if ISO else ["-F", "qcow2", "-b", str(VMDIR / "oculus.qcow2")]
+        base = [] if ISO else ["-F", "qcow2", "-b", str(VMDIR / "orbylis.qcow2")]
         subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", *base, str(disk), "80G"], check=True)
         variables.write_bytes(Path(FIRMWARE, "OVMF_VARS_4M.qcow2").read_bytes())
     if not key.exists():

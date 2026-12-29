@@ -1,6 +1,6 @@
 name: Update downloads
 
-# Sent by oculus-desktop/installer after it published a release (event `installer-release`).
+# Sent by orbylis/installer after it published a release (event `installer-release`).
 # client_payload: version, image, image_digest, base_url, files[{name,url,sha256}], bundle (signature bundles published)
 on:
   repository_dispatch:
@@ -33,7 +33,7 @@ jobs:
           payload="${INPUT_PAYLOAD:-$EVENT_PAYLOAD}"
           echo "$payload" | jq -e '
               (.version | type == "string") and (.files | type == "array" and length > 0)
-              and all(.files[]; (.name|type=="string") and (.url|test("^https://github.com/oculus-desktop/")) and (.sha256|test("^[0-9a-f]{64}$")))
+              and all(.files[]; (.name|type=="string") and (.url|test("^https://github.com/orbylis/")) and (.sha256|test("^[0-9a-f]{64}$")))
             ' > /dev/null || { echo "invalid payload"; exit 1; }
           echo "$payload" | jq --arg date "$(date -u +%Y-%m-%d)" '
               {version, date: $date, image, image_digest, base_url, bundle: (.bundle == true),
@@ -42,8 +42,8 @@ jobs:
 
       - name: Commit
         run: |
-          git config user.name "oculus-desktop[bot]"
-          git config user.email "noreply@oculusdesktop.com"
+          git config user.name "orbylis-desktop[bot]"
+          git config user.email "noreply@orbylis.org"
           git add downloads.json
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "Downloads: $(jq -r .version downloads.json)"

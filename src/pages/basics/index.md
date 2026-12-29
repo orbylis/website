@@ -1,16 +1,16 @@
 ---
-title: 'Basics Guide | Oculus Desktop'
-description: 'Your first hour with Oculus Desktop: installing, setting up, finding your way around, installing apps, updating and staying safe.'
+title: 'Basics Guide | Orbylis Desktop'
+description: 'Your first hour with Orbylis Desktop: installing, setting up, finding your way around, installing apps, updating and staying safe.'
 section: basics
 h1: 'Basics Guide'
-lead: 'Your first hour with Oculus Desktop, in plain language.'
+lead: 'Your first hour with Orbylis Desktop, in plain language.'
 ---
 
 {% include "search.html" %}
 
 Work through these in order, or jump to what you need.
 
-1. **[Install](/basics/install/)**: put Oculus Desktop on a computer.
+1. **[Install](/basics/install/)**: put Orbylis Desktop on a computer.
 2. **[First steps](/basics/first-steps/)**: your account and the welcome tour.
 3. **[The desktop](/basics/the-desktop/)**: the panel, the dock, windows and workspaces.
 4. **[Apps](/basics/apps/)**: what is included, and how to get more.

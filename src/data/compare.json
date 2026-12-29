@@ -35,7 +35,7 @@
  "rows": [
   {
    "label": "Updates as a whole image, with one-step rollback",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "The system updates as one signed image, and Settings offers a roll back to the previous version."
    },
@@ -115,7 +115,7 @@
   },
   {
    "label": "Read-only, verified system",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "The root is mounted read-only (composefs) and system images are signed."
    },
@@ -183,7 +183,7 @@
   },
   {
    "label": "Updates staged, you choose when to restart",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "Updates are staged in the background and never force a restart."
    },
@@ -259,7 +259,7 @@
   },
   {
    "label": "Set up without an online account",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "You create a local user the first time you start."
    },
@@ -328,7 +328,7 @@
   },
   {
    "label": "Sandboxed apps, permissions managed in Settings",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "Most apps are sandboxed Flatpaks with permissions in Settings; a few developer tools, such as Code, are not sandboxed."
    },
@@ -400,7 +400,7 @@
   },
   {
    "label": "Full source anyone can build",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "All repositories are public on GitHub."
    },
@@ -469,7 +469,7 @@
   },
   {
    "label": "Screen time and parental controls, managed from the parent's own computer",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "Screen Time & Limits, managed on the computer or from a parent's computer over Tailscale or Headscale. No family account with us; Tailscale's own service needs a Tailscale account."
    },
@@ -538,7 +538,7 @@
   },
   {
    "label": "NVIDIA graphics driver ready without extra steps",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "NVIDIA's driver is built into the system image."
    },
@@ -599,7 +599,7 @@
   },
   {
    "label": "Developer tools ready out of the box (containers, language version tools)",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "Podman, Toolbox and mise are included, and many language tools install on first use."
    },
@@ -660,7 +660,7 @@
   },
   {
    "label": "Remote desktop into your own computer, including unlocking it",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "Turn on Remote Desktop, then unlock your own session over RDP."
    },
@@ -730,7 +730,7 @@
   },
   {
    "label": "Installs without a TPM or approved-processor list",
-   "oculus": {
+   "orbylis": {
     "v": "Yes",
     "note": "No TPM requirement or approved-processor list. The computer needs UEFI and a 42 GB disk."
    },

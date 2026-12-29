@@ -1,6 +1,6 @@
 ---
-title: 'Updates | Oculus Desktop'
-description: 'How updates work on Oculus Desktop: the whole system updates in one piece, you choose when to restart, and you can roll back.'
+title: 'Updates | Orbylis Desktop'
+description: 'How updates work on Orbylis Desktop: the whole system updates in one piece, you choose when to restart, and you can roll back.'
 section: basics
 h1: 'Updates'
 lead: 'The whole system updates in one piece, and you stay in control of when.'
@@ -8,7 +8,7 @@ lead: 'The whole system updates in one piece, and you stay in control of when.'
 
 ## How it works
 
-Oculus Desktop is one signed system image. When a new one is ready, your computer downloads it in the background and prepares it. Nothing changes until you restart, and your computer never restarts by itself.
+Orbylis Desktop is one signed system image. When a new one is ready, your computer downloads it in the background and prepares it. Nothing changes until you restart, and your computer never restarts by itself.
 
 ## When an update is ready
 

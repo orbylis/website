@@ -1,18 +1,18 @@
 ---
-title: 'Services guide | Oculus Desktop'
-description: 'Ship a background service with a Flatpak app on Oculus Desktop: the policy file, permissions, schedules, approval and signing.'
+title: 'Services guide | Orbylis Desktop'
+description: 'Ship a background service with a Flatpak app on Orbylis Desktop: the policy file, permissions, schedules, approval and signing.'
 section: appdev
 h1: 'Services'
 lead: 'Run part of your app outside the sandbox, with only the access the person approves.'
 back: /developers/apps/guides/
 ---
 
-A Flatpak app can't normally install anything outside its sandbox. On Oculus Desktop, an app can also ship **services**: programs the computer runs for it, in the background, on a schedule or when the app asks. Services can ask to run specific things as administrator. People see the whole list before they allow it.
+A Flatpak app can't normally install anything outside its sandbox. On Orbylis Desktop, an app can also ship **services**: programs the computer runs for it, in the background, on a schedule or when the app asks. Services can ask to run specific things as administrator. People see the whole list before they allow it.
 
 **Try the sandbox and [portals](../../platform/#portals) first.** A service is for what they can't do.
 
 <div class="callout" markdown="1">
-Services work only on Oculus Desktop, and only when the app is installed from Oculus Software. An app with services is always installed for everyone on the computer, though each person still allows what runs as them.
+Services work only on Orbylis Desktop, and only when the app is installed from Orbylis Software. An app with services is always installed for everyone on the computer, though each person still allows what runs as them.
 </div>
 
 [TOC]
@@ -20,7 +20,7 @@ Services work only on Oculus Desktop, and only when the app is installed from Oc
 ## How it works {: #how }
 
 ```text
-your app (sandbox) ──D-Bus──▶ your service (sandbox) ──D-Bus──▶ Oculus (root) ──▶ one declared action
+your app (sandbox) ──D-Bus──▶ your service (sandbox) ──D-Bus──▶ Orbylis (root) ──▶ one declared action
 ```
 
 - Your app talks only to its own services.
@@ -31,7 +31,7 @@ your app (sandbox) ──D-Bus──▶ your service (sandbox) ──D-Bus──
 
 | Path in the app | What it is |
 |---|---|
-| `share/oculus-service/policy.ini` | Services, policies and actions |
+| `share/orbylis-service/policy.ini` | Services, policies and actions |
 | `libexec/` or `bin/` | The programs the policy names |
 
 You don't write systemd units, D-Bus policy or polkit files. The computer generates them.
@@ -72,11 +72,11 @@ Capabilities=CAP_DAC_READ_SEARCH
 #!/usr/bin/python3 -I
 from gi.repository import Gio, GLib
 
-NAME = "com.oculusdesktop.Services.com.example.DiskUse.manager"
+NAME = "org.orbylis.Services.com.example.DiskUse.manager"
 XML = """<node><interface name="com.example.DiskUse">
   <method name="GetUsage"><arg type="t" direction="out"/></method>
 </interface></node>"""
-HOST = ("com.oculusdesktop.AppServices", "/com/oculusdesktop/AppServices", "com.oculusdesktop.AppServices")
+HOST = ("org.orbylis.AppServices", "/org/orbylis/AppServices", "org.orbylis.AppServices")
 
 session = Gio.bus_get_sync(Gio.BusType.SESSION)
 system = Gio.bus_get_sync(Gio.BusType.SYSTEM)
@@ -115,11 +115,11 @@ Give the app access to its own service, and nothing else:
 
 ```yaml
 finish-args:
-  - --talk-name=com.oculusdesktop.Services.com.example.DiskUse.manager
+  - --talk-name=org.orbylis.Services.com.example.DiskUse.manager
 ```
 
 ```meson
-install_data('policy.ini', install_dir: get_option('datadir') / 'oculus-service')
+install_data('policy.ini', install_dir: get_option('datadir') / 'orbylis-service')
 install_data('diskuse-manager', install_dir: get_option('libexecdir'), install_mode: 'rwxr-xr-x')
 ```
 
@@ -133,7 +133,7 @@ The app then calls `GetUsage` like any D-Bus method, on `/com/example/DiskUse`.
 
 ### [Service name] {: #service }
 
-Its bus name is `com.oculusdesktop.Services.<app-id>.<name>`.
+Its bus name is `org.orbylis.Services.<app-id>.<name>`.
 
 | Key | Values |
 |---|---|
@@ -172,7 +172,7 @@ Arguments can use `{caller.uid}`, `{caller.user}`, `{caller.home}`, `{store}` (a
 
 **Check every value again in a helper,** and don't follow links out of a folder a person can write to. A helper with `CAP_SYS_ADMIN` or host mounts is effectively root.
 
-A helper reads `OCULUS_CALLER_UID`, `OCULUS_CALLER_USER`, `OCULUS_CALLER_HOME` and `OCULUS_STORE` from its environment.
+A helper reads `ORBYLIS_CALLER_UID`, `ORBYLIS_CALLER_USER`, `ORBYLIS_CALLER_HOME` and `ORBYLIS_STORE` from its environment.
 
 ## Schedules {: #schedules }
 
@@ -189,7 +189,7 @@ Enabled=no
 
 A system service's schedule applies to the whole computer, so changing it asks for an administrator's password. To ask for less, set `ScheduleAuth=` in its `[Service]` group (the same values as `Auth`); people are told before installing.
 
-Your app can change its own schedules. Add `--talk-name=com.oculusdesktop.AppSchedules` and use the interface of the same name on `/com/oculusdesktop/AppSchedules`:
+Your app can change its own schedules. Add `--talk-name=org.orbylis.AppSchedules` and use the interface of the same name on `/org/orbylis/AppSchedules`:
 
 | Method | Arguments |
 |---|---|
@@ -222,9 +222,9 @@ These apps can't be installed from a downloaded file or link, or from another so
 Check the policy against a built app's `files` folder:
 
 ```bash
-oculus-app-access facts com.example.DiskUse build-dir/files
+orbylis-app-access facts com.example.DiskUse build-dir/files
 ```
 
-It prints what people will be told, or what is wrong. Services can't be installed from your own build: the computer accepts only apps signed by Oculus. Test your programs on their own, and in a throwaway virtual machine if you need the whole path.
+It prints what people will be told, or what is wrong. Services can't be installed from your own build: the computer accepts only apps signed by Orbylis. Test your programs on their own, and in a throwaway virtual machine if you need the whole path.
 
-To publish, the app's entry in [`apps/apps.yml`](https://github.com/oculus-desktop/flatpak-remote/blob/main/apps/apps.yml) sets `host_service: true`. We build the app and sign the policy and its programs, after a review that is repeated [whenever they change](../../publish/#services). They must be produced by the build: files downloaded at install time (`extra-data`) can't be services. See [Get listed](../../publish/#services).
+To publish, the app's entry in [`apps/apps.yml`](https://github.com/orbylis/flatpak-remote/blob/main/apps/apps.yml) sets `host_service: true`. We build the app and sign the policy and its programs, after a review that is repeated [whenever they change](../../publish/#services). They must be produced by the build: files downloaded at install time (`extra-data`) can't be services. See [Get listed](../../publish/#services).

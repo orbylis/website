@@ -1,6 +1,6 @@
 ---
-title: 'App development guides | Oculus Desktop'
-description: 'Short guides to common tasks in Oculus apps, with examples that build against the 27.0 SDK.'
+title: 'App development guides | Orbylis Desktop'
+description: 'Short guides to common tasks in Orbylis apps, with examples that build against the 27.0 SDK.'
 section: appdev
 h1: 'Guides'
 lead: 'Common tasks, with examples that build against the 27.0 SDK.'
@@ -21,7 +21,7 @@ Based on the topics in [elementary's developer documentation](https://docs.eleme
 | [Panel indicators](indicator/) | An icon and menu in the panel |
 | [Translations](translate/) | Make every string translatable |
 | [Icons and metadata](metadata/) | What people see before they install |
-| [Oculus Desktop accounts](accounts/) | Get a token for the person's account through Online Accounts |
+| [Orbylis Desktop accounts](accounts/) | Get a token for the person's account through Online Accounts |
 | [Agent tasks](agent-tasks/) | Give the person's AI agent a job to do in the background |
 | [Services](services/) | Run part of your app outside the sandbox, with approval. |
 

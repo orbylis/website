@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   pull_request:
-  # The App Catalog is built from the Flatpak index: oculus-desktop/flatpak-remote says when it changes,
+  # The App Catalog is built from the Flatpak index: orbylis/flatpak-remote says when it changes,
   # and the daily run covers anything missed.
   repository_dispatch:
     types: [catalog-updated]

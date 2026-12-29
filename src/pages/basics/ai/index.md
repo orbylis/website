@@ -1,12 +1,12 @@
 ---
-title: 'AI | Oculus Desktop'
+title: 'AI | Orbylis Desktop'
 description: 'Turn on AI, choose where it runs, and decide what each app may do with it. Off until you turn it on.'
 section: basics
 h1: 'AI'
 lead: 'Ask, write and make things with models that run on your computer. Off until you turn it on.'
 ---
 
-AI in Oculus Desktop is **off** until you turn it on, and it is one switch for your account. When it is off, nothing in the desktop mentions AI: the apps, panel indicators and menus that belong to it are hidden. On a child's account, a parent decides which parts are allowed.
+AI in Orbylis Desktop is **off** until you turn it on, and it is one switch for your account. When it is off, nothing in the desktop mentions AI: the apps, panel indicators and menus that belong to it are hidden. On a child's account, a parent decides which parts are allowed.
 
 ## Turn it on
 
@@ -14,7 +14,7 @@ Open **System Settings**, then **AI Settings**, and use the switch at the top. T
 
 ## Models
 
-Models are not part of Oculus Desktop. You choose which to download on the **Models** page, and each one shows its size, whether your computer can run it well, and whether it uses the graphics card or the neural processor (NPU) if you have one. Downloads are checked against a signature before they are used, and you can see progress there and in the app that asked for the model. A newer copy is offered, never installed behind your back.
+Models are not part of Orbylis Desktop. You choose which to download on the **Models** page, and each one shows its size, whether your computer can run it well, and whether it uses the graphics card or the neural processor (NPU) if you have one. Downloads are checked against a signature before they are used, and you can see progress there and in the app that asked for the model. A newer copy is offered, never installed behind your back.
 
 On a laptop, using the graphics card on battery is allowed. It uses power, and the page tells you so.
 
@@ -28,7 +28,7 @@ Pick the model for a question with the model button in an app's Ask panel.
 
 ## In your apps
 
-The **Ask** panel in Quill, Cellmere, Lectern, Mail, Stamp, Terminal and Oculus Web answers questions about what you are looking at. **Drift** makes music, **Atelier** makes pictures and video, **Cabinet** has a coding agent make small games, and Code suggests whole lines as you type.
+The **Ask** panel in Quill, Cellmere, Lectern, Mail, Stamp, Terminal and Orbylis Web answers questions about what you are looking at. **Drift** makes music, **Atelier** makes pictures and video, **Cabinet** has a coding agent make small games, and Code suggests whole lines as you type.
 
 ## What the AI may do
 
@@ -49,7 +49,7 @@ The panel shows a coding agent that is running, and **Stop** ends it. An agent s
 
 ### What agents know about your computer
 
-Coding agents are given short instructions about Oculus Desktop, so that asking one to change a setting, install an app, find out why something crashed, make an app or a game, or report a problem works the way this system does. They are called skills, and Claude Code, Codex and other agents that use skills find them by themselves.
+Coding agents are given short instructions about Orbylis Desktop, so that asking one to change a setting, install an app, find out why something crashed, make an app or a game, or report a problem works the way this system does. They are called skills, and Claude Code, Codex and other agents that use skills find them by themselves.
 
 They are copied into your home folder and linked from each agent's skills folder. A skill of your own with the same name is used instead. To turn them off, open **System Settings**, then **AI**, and switch off **Teach agents about this computer**. They are also removed while AI is off.
 

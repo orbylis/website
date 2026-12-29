@@ -1,6 +1,6 @@
 ---
-title: 'Build and run an app | Oculus Desktop'
-description: 'Project layout, the Flatpak manifest, and how to build, run and debug an Oculus app.'
+title: 'Build and run an app | Orbylis Desktop'
+description: 'Project layout, the Flatpak manifest, and how to build, run and debug an Orbylis app.'
 section: appdev
 h1: 'Build and run'
 lead: 'Meson builds your code; Flatpak Builder packages it.'

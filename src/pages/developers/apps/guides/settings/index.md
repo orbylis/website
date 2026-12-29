@@ -1,6 +1,6 @@
 ---
-title: 'Settings and state guide | Oculus Desktop'
-description: 'Save preferences and window size with GLib.Settings in an Oculus app.'
+title: 'Settings and state guide | Orbylis Desktop'
+description: 'Save preferences and window size with GLib.Settings in an Orbylis app.'
 section: appdev
 h1: 'Settings and state'
 lead: 'Reopen your app the way the person left it.'

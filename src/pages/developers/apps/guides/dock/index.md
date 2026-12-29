@@ -1,6 +1,6 @@
 ---
-title: 'Dock and launcher guide | Oculus Desktop'
-description: 'Show badges and progress in the Oculus dock and add actions to the launcher.'
+title: 'Dock and launcher guide | Orbylis Desktop'
+description: 'Show badges and progress in the Orbylis dock and add actions to the launcher.'
 section: appdev
 h1: 'Dock and launcher'
 lead: 'Badges, progress and launcher actions.'

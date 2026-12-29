@@ -183,7 +183,7 @@
       "Tabs, with each tab named after its folder.",
       "Search the scrollback.",
       "Built on the terminal engine from <a href=\"https://ghostty.org/\">Ghostty</a>.",
-      "Git, containers and language tools are ready to use. See <a href=\"/developers/\">Oculus for developers</a>."
+      "Git, containers and language tools are ready to use. See <a href=\"/developers/\">Orbylis for developers</a>."
     ],
     "privacy": "Nothing leaves your machine unless a command you run sends it. It runs as you, with your permissions.",
     "perms": {
@@ -271,7 +271,7 @@
     "name": "Quill",
     "category": "Productivity",
     "optional": true,
-    "component": "com.oculusdesktop.quill",
+    "component": "org.orbylis.quill",
     "pitch": "A word processor that opens and saves Word and OpenDocument files. Early software.",
     "features": [
       "Opens and saves DOCX, ODT, RTF, Markdown, HTML and plain text, and opens older DOC files.",
@@ -299,7 +299,7 @@
     "name": "Cellmere",
     "category": "Productivity",
     "optional": true,
-    "component": "com.oculusdesktop.cellmere",
+    "component": "org.orbylis.cellmere",
     "pitch": "A spreadsheet that opens and saves Excel files. Early software.",
     "features": [
       "Opens and saves XLSX and XLSM workbooks, CSV and TSV.",
@@ -328,7 +328,7 @@
     "name": "Lectern",
     "category": "Productivity",
     "optional": true,
-    "component": "com.oculusdesktop.lectern",
+    "component": "org.orbylis.lectern",
     "pitch": "A presentation app that opens and saves PowerPoint files. Early software.",
     "features": [
       "Opens and saves PPTX and PPT presentations, and exports to PDF or prints.",
