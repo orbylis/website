@@ -11,10 +11,6 @@ lead: 'A desktop that stays out of your way, and a system that is hard to break.
 
 The whole system is one signed image on a read-only root. Updates are downloaded and staged in the background, they take effect when you restart, and the previous version is kept so you can go back. You don't maintain packages one by one, so the system can't drift into a half-updated state. Settings shows the download size, which packages change, and progress.
 
-<picture>
-<source srcset="/assets/shots/updates-status-dark-1x.webp 1x, /assets/shots/updates-status-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
-<img src="/assets/shots/updates-status-light-2x.webp" width="831" height="591" loading="lazy" alt="System Settings saying Restart to Apply Update, with a Restart button.">
-</picture>
 
 ### Your files, protected
 
@@ -75,7 +71,6 @@ Git, containers, language tools and virtual machines are ready when you are, and
 A panel with an Applications menu, a dock, Multitasking view and Quick Settings, in a light or dark style. First start takes you through creating an account and a short welcome tour.
 
 <figure class="inset-row">
-<img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen shown the first time Orbylis Desktop starts.">
 </figure>
 
 ### Home Screen

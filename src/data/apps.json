@@ -191,12 +191,7 @@
       "files": "Everything you can open",
       "devices": "n/a (system app)"
     },
-    "shot": {
-      "id": "apps-terminal-main",
-      "w": 2048,
-      "h": 1401,
-      "alt": "Terminal showing the versions of Node and Podman and the recent changes in a project."
-    },
+    "shot": null,
     "credit": ""
   },
   {
@@ -235,12 +230,7 @@
       "files": "Every file on the computer",
       "devices": "Runs commands on your computer"
     },
-    "shot": {
-      "id": "apps-code-main",
-      "w": 1698,
-      "h": 1098,
-      "alt": "Code with a project’s files, a Python file open and the built-in terminal below."
-    },
+    "shot": null,
     "credit": ""
   },
   {

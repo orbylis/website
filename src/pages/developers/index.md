@@ -6,10 +6,6 @@ h1: 'Orbylis for developers'
 lead: 'Build anything on Orbylis, or build apps for it.'
 ---
 
-<picture>
-<source srcset="/assets/shots/home-developers-dark-1x.webp 1x, /assets/shots/home-developers-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
-<img src="/assets/shots/home-developers-light-2x.webp" width="464" height="290" loading="lazy" alt="Code with a project open and its built-in terminal.">
-</picture>
 
 ## Build on Orbylis
 

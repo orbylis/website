@@ -11,7 +11,6 @@ lead: 'Make an account, take the tour, and you are done.'
 The first time your computer starts, Orbylis Desktop asks for your name, a username, a password, and a name for the device. You don't need an online account.
 
 <figure class="inset-row">
-<img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen with name, username, password and device name fields.">
 </figure>
 
 Your home folder is created as an encrypted volume tied to your password. Pick a password you will remember, because it protects your files. If encryption isn't possible on your computer, setup says so and asks before carrying on without it.

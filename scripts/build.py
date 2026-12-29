@@ -20,6 +20,7 @@ code shown is the code that is built. The design guidelines are also written as 
 import hashlib
 import html as html_lib
 import json
+import os
 import re
 import shutil
 import sys
@@ -66,7 +67,6 @@ def load_data():
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
     d["origin"] = "https://orbylis.org"
-    d["downloads"] = json.loads((ROOT / "downloads.json").read_text())
     return d
 
 
@@ -164,13 +164,25 @@ def main():
         count += 1
         entries.append((url, page["title"], page["description"], html.split("<main", 1)[1].split("</main>", 1)[0]))
     # The App Catalog, generated from the Flatpak index.
-    listed = catalog.load(OUT)
+    try:
+        listed = catalog.load(OUT)
+    except Exception as error:
+        # Until the app index is first published (CATALOG_OPTIONAL in pages.yml). Without it, a failure stops the
+        # build, so the site that is up keeps its catalog.
+        if not os.environ.get("CATALOG_OPTIONAL"):
+            raise
+        print(f"catalog: no app index ({type(error).__name__})")
+        listed = []
     names = [a["name"] for a in listed]
     blank = {"h1": "", "lead": "", "pill": "", "back": False, "section": ""}
     page = {**blank, "url": "/apps/catalog/", "title": "App Catalog | Orbylis Desktop",
             "description": "Every app in the Orbylis Apps source, with what each one can access."}
-    html = env.get_template("catalog.html").render(page=page, nav=data["nav"], data=data, apps=listed,
-                                                   categories=sorted({a["category"] for a in listed}, key=lambda c: (c == "Other", c)))
+    if listed:
+        html = env.get_template("catalog.html").render(page=page, nav=data["nav"], data=data, apps=listed,
+                                                       categories=sorted({a["category"] for a in listed}, key=lambda c: (c == "Other", c)))
+    else:
+        html = env.get_template("page.html").render(page={**page, "h1": "App Catalog"}, nav=data["nav"], data=data,
+                                                    content="<p>The App Catalog is coming soon.</p>")
     (OUT / "apps" / "catalog").mkdir(parents=True, exist_ok=True)
     (OUT / "apps" / "catalog" / "index.html").write_text(html)
     entries.append((page["url"], page["title"], page["description"], page["description"]))
@@ -186,6 +198,13 @@ def main():
         dest.write_text(env.get_template("catalog_app.html").render(page=page, nav=data["nav"], data=data, app=app))
         extra_urls.append(url)
     count += 1 + len(listed) + len(get_pages(env, data, listed, OUT))
+
+    if not listed:  # links to single apps go to the catalog page
+        for f in OUT.rglob("*.html"):
+            t = f.read_text()
+            new = re.sub(r'href="/apps/catalog/[^"#?]+/"', 'href="/apps/catalog/"', t)
+            if new != t:
+                f.write_text(new)
 
     # sitemap, robots, search index
     origin = data["origin"]
