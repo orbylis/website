@@ -31,7 +31,7 @@ flatpak install orbylis org.orbylis.Sdk//27.0 org.orbylis.Platform//27.0 org.fla
 Add the Orbylis Apps source, then install from it:
 
 ```bash
-flatpak remote-add --if-not-exists orbylis https://flatpak.orbylis.org/orbylis.flatpakrepo
+flatpak remote-add --if-not-exists orbylis https://flatpak.orbylis.org/27.0/orbylis.flatpakrepo
 ```
 
 ```bash

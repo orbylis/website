@@ -26,7 +26,7 @@ import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX_URL = "https://flatpak.orbylis.org/index/static"
+INDEX_URL = "https://flatpak.orbylis.org/27.0/index/static"
 APPS_URL = "https://raw.githubusercontent.com/orbylis/flatpak-remote/main/apps/apps.yml"
 CACHE = ROOT / ".cache" / "catalog-shots"
 APP_ID = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)+$")
