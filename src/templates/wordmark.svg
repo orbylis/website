@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="382" height="128" viewBox="16 16 382 128">
-<style>.name{fill:#1E293B}.sub{fill:#64748B}@media (prefers-color-scheme:dark){.name{fill:#F5F5F7}.sub{fill:#9AA0AA}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="wordmark" role="img" aria-label="Orbylis Desktop" width="143" height="48" viewBox="16 16 382 128">
 <defs>
 <linearGradient id="ag0" gradientUnits="userSpaceOnUse" x1="-203.5" y1="-117.5" x2="47.5" y2="82.3"><stop offset="0" stop-color="#DCC8FC"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
 <linearGradient id="ag1" gradientUnits="userSpaceOnUse" x1="-203.5" y1="-117.5" x2="47.5" y2="82.3"><stop offset="0" stop-color="#7BA3F8"/><stop offset="0.5" stop-color="#3B6FE8"/><stop offset="1" stop-color="#2B2FB5"/></linearGradient>

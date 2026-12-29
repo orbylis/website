@@ -1,21 +1,23 @@
 /* Layout: left-aligned hero with the iris mark on the right, three placeholder sections below. */
 :root {
-  --bg: #F6F7FB; --surface: #FFFFFF; --line: #D9DCEB; --fg: #0F172A; --muted: #4B5568;
+  --wm: #1E293B; --wm-sub: #64748B; --bg: #F6F7FB; --surface: #FFFFFF; --line: #D9DCEB; --fg: #0F172A; --muted: #4B5568;
   --accent: #4F46E5; --accent-soft: #E7E6FB; --glow: rgba(139,92,246,.18);
   --font: Inter, "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0F172A; --surface: #151D33; --line: #27304D; --fg: #F1F3FA; --muted: #A3ABC2;
+  --wm: #F5F5F7; --wm-sub: #9AA0AA; --bg: #0F172A; --surface: #151D33; --line: #27304D; --fg: #F1F3FA; --muted: #A3ABC2;
   --accent: #A99BFA; --accent-soft: #2A2658; --glow: rgba(139,92,246,.28); color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0F172A; --surface: #151D33; --line: #27304D; --fg: #F1F3FA; --muted: #A3ABC2;
+  --wm: #F5F5F7; --wm-sub: #9AA0AA; --bg: #0F172A; --surface: #151D33; --line: #27304D; --fg: #F1F3FA; --muted: #A3ABC2;
   --accent: #A99BFA; --accent-soft: #2A2658; --glow: rgba(139,92,246,.28); color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.6;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .wrap { max-width: 1040px; margin: 0 auto; }
 header { display: flex; align-items: center; gap: 12px; padding-block: 28px; }
-header img { width: 143px; height: 48px; }
+header .wordmark { display: block; flex: none; }
+.wordmark .name { fill: var(--wm); }
+.wordmark .sub { fill: var(--wm-sub); }
 .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 56px 72px; }
 .pill { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
