@@ -214,7 +214,7 @@ A Flatpak needs the permission in the last column.
 | `org.orbylis.software` | `GetComponentFromDesktopId(s) → s`, `SearchComponents(s) → as`, `Install(s)`, `Update(s)`, `Uninstall(s)` | Renamed from `io.elementary.appcenter` | `--talk-name=org.orbylis.software` |
 | `org.gnome.Shell` | `GrabAccelerator`, `UngrabAccelerator`, `ShowOSD`. Prefer the GlobalShortcuts portal. | Adds the `AcceleratorDeactivated` signal, for grabs that ask for it | `--talk-name=org.gnome.Shell` |
 | `org.kde.StatusNotifierWatcher` | Tray icons | New | `--talk-name=org.kde.StatusNotifierWatcher` |
-| `io.elementary.Contractor` | Actions on files | Same | `--talk-name=io.elementary.Contractor` |
+| `org.orbylis.Contractor` | Actions on files | Same; `io.elementary.Contractor` also answers | `--talk-name=org.orbylis.Contractor` |
 | `org.freedesktop.Notifications` | Notifications. Most apps should use `GNotification`. | Same | `--talk-name=org.freedesktop.Notifications` |
 | `org.freedesktop.FileManager1` | Show files and folders in Files | Same | Use the OpenURI portal from a sandbox |
 | `org.freedesktop.secrets` | Saved passwords. Most apps should use libsecret. | Provided by oo7 | Use the Secret portal from a sandbox |
@@ -244,7 +244,7 @@ Orbylis also has services of its own for activity history, family controls, ligh
 
 Orbylis's own apps use `org.orbylis.*` instead of `io.elementary.*` for app and desktop file IDs. For example, the dock is `org.orbylis.dock` and Software is `org.orbylis.software`. Update any place where your app names one of them.
 
-**Unchanged:** the settings schemas inherited from elementary, `io.elementary.Contractor` and `XDG_CURRENT_DESKTOP=Pantheon`.
+**Unchanged:** the settings schemas inherited from elementary and `XDG_CURRENT_DESKTOP=Pantheon`.
 
 ## Tray icons
 
