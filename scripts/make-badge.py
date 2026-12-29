@@ -14,11 +14,14 @@ gi.require_version("Pango", "1.0")
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import Pango, PangoCairo  # noqa: E402
 
+from wordmark import DESKTOP_PATH, DESKTOP_X, NAME_PATH, NAME_X  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 WIDTH, HEIGHT = 250, 68
 MARK, GAP = 44, 12
 BORDER = "#6D5BF0"
-STYLES = {"dark": ("#0F172A", "#FFFFFF"), "light": ("#FFFFFF", "#0F172A")}
+# background, lettering, and the wordmark's "DESKTOP"
+STYLES = {"dark": ("#0F172A", "#FFFFFF", "#9AA0AA"), "light": ("#FFFFFF", "#0F172A", "#64748B")}
 
 
 def outline(runs):
@@ -57,9 +60,12 @@ def mark(x, y):
     return f'<svg x="{x:.2f}" y="{y}" width="{MARK}" height="{MARK}" viewBox="0 0 128 128">{body}</svg>'
 
 
-def badge(background, ink):
+def badge(background, ink, muted):
     top, top_width = outline([("Install now on", "Inter Medium 13")])
-    name, name_width = outline([("orbylis", "Inter Bold 25"), ("desktop", "Inter Light 25")])
+    # The wordmark on one line: "Orbylis" (baseline 86 in its outlines) and "DESKTOP" (baseline 127), at its colours
+    name_scale, desktop_scale, gap = 0.36, 0.55, 6
+    orbylis_width = (NAME_X[1] - NAME_X[0]) * name_scale
+    name_width = orbylis_width + gap + (DESKTOP_X[1] - DESKTOP_X[0]) * desktop_scale
     text_width = max(top_width, name_width)
     left = (WIDTH - MARK - GAP - text_width) / 2
     centre = left + MARK + GAP + text_width / 2
@@ -72,7 +78,11 @@ def badge(background, ink):
         f'stroke="{BORDER}"/>',
         mark(left, (HEIGHT - MARK) // 2),
         f'<path fill="{ink}" transform="translate({centre - top_width / 2:.2f} 27)" d="{top}"/>',
-        f'<path fill="{ink}" transform="translate({centre - name_width / 2:.2f} 52)" d="{name}"/>',
+        f'<path fill="{ink}" transform="translate({centre - name_width / 2 - NAME_X[0] * name_scale:.2f} '
+        f'{52 - 86 * name_scale:.2f}) scale({name_scale})" d="{NAME_PATH}"/>',
+        f'<path fill="{muted}" transform="translate('
+        f'{centre - name_width / 2 + orbylis_width + gap - DESKTOP_X[0] * desktop_scale:.2f} '
+        f'{52 - 127 * desktop_scale:.2f}) scale({desktop_scale})" d="{DESKTOP_PATH}"/>',
         "</svg>\n",
     ])
 
