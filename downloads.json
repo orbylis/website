@@ -1,35 +1,35 @@
 {
-  "version": "2026.12.30-8919",
+  "version": "2026.12.30-9043",
   "date": "2026-12-30",
-  "image": "ghcr.io/orbylis/os-image@sha256:4cf7a0d700929cd6d1f4ad72f1eec6bb882a62ffc148145ee45a5822f6250b8a",
-  "image_digest": "sha256:4cf7a0d700929cd6d1f4ad72f1eec6bb882a62ffc148145ee45a5822f6250b8a",
-  "base_url": "https://github.com/orbylis/installer/releases/download/2026.12.30-8919",
+  "image": "ghcr.io/orbylis/os-image@sha256:a988fdb0776be787d3420b15b13860d919719be4459847397c66e0374d7fe8df",
+  "image_digest": "sha256:a988fdb0776be787d3420b15b13860d919719be4459847397c66e0374d7fe8df",
+  "base_url": "https://github.com/orbylis/installer/releases/download/2026.12.30-9043",
   "bundle": true,
   "files": [
     {
       "name": "orbylis-desktop-27.0-x86_64.iso",
-      "sha256": "bef601cda201fce79ea3409d3c2ad82c87d26b5aee925b88f8b114f63dbb248d",
-      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-8919/orbylis-desktop-27.0-x86_64.iso"
+      "sha256": "50fe75a4c2bce10c42df7ef6aeaaa77de22fa8ef1b011e1b1265660bc45e621d",
+      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-9043/orbylis-desktop-27.0-x86_64.iso"
     },
     {
       "name": "orbylis-desktop-27.0-x86_64.qcow2.xz",
-      "sha256": "898ead9d6bf2473241e6a0864bd3355643ccdd5a6f3b589e4ae3b4ece4ab5009",
-      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-8919/orbylis-desktop-27.0-x86_64.qcow2.xz"
+      "sha256": "241de043375ccd6e923e1f825b7a8d323e8dd0f581876ee5a4dcb942940ba7d0",
+      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-9043/orbylis-desktop-27.0-x86_64.qcow2.xz"
     },
     {
       "name": "orbylis-desktop-27.0-x86_64.qcow2.xz.part00",
-      "sha256": "b7384b81c2434ed3ab8041a7f3a832afb4e1ed8a2558280288e4a4746cd1b6c1",
-      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-8919/orbylis-desktop-27.0-x86_64.qcow2.xz.part00"
+      "sha256": "7b231ac3c1d305df3ec7eaa20a6a7df5f6575e8e0d974683eef104237fff7a69",
+      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-9043/orbylis-desktop-27.0-x86_64.qcow2.xz.part00"
     },
     {
       "name": "orbylis-desktop-27.0-x86_64.qcow2.xz.part01",
-      "sha256": "3fd84414c3e72b5623a53de194a3fde6d0d88e8ad04da4416f2b37b47f3fbada",
-      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-8919/orbylis-desktop-27.0-x86_64.qcow2.xz.part01"
+      "sha256": "87aca2eb4602ce1da9701672fa3f750e614a98d18090a121fc481e3db41d32db",
+      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-9043/orbylis-desktop-27.0-x86_64.qcow2.xz.part01"
     },
     {
       "name": "orbylis-desktop-27.0-x86_64.qcow2.xz.part02",
-      "sha256": "8a3358068dc7d78de73f664c2103ecc9f027156d8626ea41aa82b15c368f6df7",
-      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-8919/orbylis-desktop-27.0-x86_64.qcow2.xz.part02"
+      "sha256": "a82beb0309068d56bc0ffcf38c0886567d1ec823106070c4189eaef3986cfd82",
+      "url": "https://github.com/orbylis/installer/releases/download/2026.12.30-9043/orbylis-desktop-27.0-x86_64.qcow2.xz.part02"
     }
   ]
 }
