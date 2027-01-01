@@ -66,6 +66,27 @@ that signing in, browsing a drive or sharing works with the real services.
 | Fedora SDK extensions work | `golang//f45`: ran `go` in the SDK and through `flatpak build-init --sdk-extension` | Works. Other extensions and `flatpak-builder` not tried. | 2026-12-16 |
 | Java, Mono, Wine declarations | Read from `flatpak-remote` extension READMEs | Not run | 2026-12-16 |
 
+## Seen while taking the redesign screenshots (release `2027.01.01-6487`, in a VM, 2027-01-01)
+
+| Claim | Check | Result | Date |
+|---|---|---|---|
+| Three themes, each light and dark | Switched in the release VM | Works. Stained Glass blur does not render without a GPU. | 2027-01-01 |
+| One switch turns AI off; AI is on by default | AI Settings; `org.orbylis.ai enabled` default | Works. Do not write that AI starts off. | 2027-01-01 |
+| Orby answers typed and spoken requests on this computer | Qwen3.5 9B on CPU; speech played into a virtual microphone | Works; about 1-3 minutes per answer on 8 CPUs without a GPU | 2027-01-01 |
+| Weather forecast and radar in the panel | Atlanta, GA | Works | 2027-01-01 |
+| Porthole shows another computer | VNC to a second VM, added by address | Works. Pairing, RDP and high-quality streaming not tried. | 2027-01-01 |
+| Lectern starts from built-in templates | Aurora template | Works; it asks to install the Sora font | 2027-01-01 |
+| Panel plugins | Settings page only; no plugin added | Not checked | 2027-01-01 |
+| Strata takes and restores snapshots | Take a Snapshot in the release VM | **Failed**: "Could not create subvolume: Invalid cross-device link". Not known whether an installed system fails too; check before claiming it. | 2027-01-01 |
+| Mauborgne shows two-factor codes | Added made-up setup keys | Works. Cloud Backup & Sync not tried. | 2027-01-01 |
+| Lookout shows pull requests | Opened without signing in | Not checked (needs a GitHub account) | 2027-01-01 |
+
+## Redesign copy checked from source (release `2027.01.01-6487`, 2027-01-01)
+
+The AI, Orby, Desktop, Devices and app pages were written from the release's sources, not run. Claims that did not hold
+were left out: an AI activity log, third-party tools for Orby, Ask in every app, Atelier video, AirPlay video,
+the Machines app.
+
 ## Not checked
 
 Real Google, Microsoft and Tailscale sign-in; game controllers; Secure Boot; hardware security keys;

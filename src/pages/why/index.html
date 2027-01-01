@@ -1,0 +1,71 @@
+---
+title: 'Why Orbylis | Orbylis Desktop'
+description: 'Why switch to Orbylis Desktop from Windows or another Linux, with a sourced comparison.'
+---
+{% from "macros.html" import download_band %}
+  <main id="main" class="market why">
+    <section class="splash">
+      <h1>Time for a computer that&rsquo;s on your side</h1>
+      <p class="lead">It stays working, keeps to itself, and is ready for the whole household.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a> <a class="btn big ghost" href="#compare">Compare</a></p>
+    </section>
+
+    <section class="cards" aria-labelledby="win-h">
+      <h2 id="win-h">Coming from Windows</h2>
+      <div class="grid">
+        <article class="card"><h3>No account, no ads</h3><p>Make a local user and start using your computer. One optional paid extra: cloud backup for your passwords, $10 a year.</p></article>
+        <article class="card"><h3>Updates wait for you</h3><p>Nothing restarts by itself, and you can roll back.</p></article>
+        <article class="card"><h3>Keep a good PC in use</h3><p>There is no TPM requirement and no list of approved processors.</p></article>
+        <article class="card"><h3>Family safety, no Microsoft account</h3><p>Manage your child’s computer from your own.</p></article>
+        <article class="card"><h3>AI with an off switch</h3><p>One switch turns AI features off.</p></article>
+        <article class="card"><h3>Your desktop from elsewhere</h3><p>Open your own computer’s desktop from another one.</p></article>
+      </div>
+    </section>
+
+    <section class="cards" aria-labelledby="lin-h">
+      <h2 id="lin-h">Coming from another Linux</h2>
+      <div class="grid">
+        <article class="card"><h3>Updated as a whole</h3><p>No half-upgraded state, and the previous version is kept.</p></article>
+        <article class="card"><h3>NVIDIA built in</h3><p>With Steam and Lutris in Software.</p></article>
+        <article class="card"><h3>Ready for developers</h3><p>Many tools install on first use, <code>docker</code> commands work, and local databases and HTTPS are a command away.</p></article>
+        <article class="card"><h3>Sign in with a PIN</h3><p>Saved passwords are locked to your computer’s security chip.</p></article>
+      </div>
+    </section>
+
+    <section class="cards page compare" id="compare" aria-labelledby="cmp-h">
+      <h2 id="cmp-h">How Orbylis compares</h2>
+      <p>Checked against each project's own documentation on {{ data.compare.reviewed }}. Every answer links to the project's own documentation or source code. For elementary OS we looked at its build configuration on GitHub, and an unreleased 9.0 branch there uses a different design than the current stable release. KDE Plasma and GNOME are desktops that run on many different distributions, so we describe the desktop's own apps and say n/a where the answer belongs to the distribution that ships it.</p>
+<div class="cmp-wrap" role="region" aria-label="Comparison table" tabindex="0">
+<table class="cmp">
+<thead><tr><th scope="col">Capability</th><th scope="col" class="us">Orbylis</th>
+{%- for p in data.compare.peers %}<th scope="col">{{ p.name }}</th>{% endfor %}</tr></thead>
+<tbody>
+{%- for r in data.compare.rows %}
+<tr><th scope="row">{{ r.label }}</th><td class="us"><span class="badge yes">{{ r.orbylis.v }}</span></td>
+{%- for c in r.cells %}<td><span class="badge {{ c.cls }}">{{ c.v }}</span></td>{% endfor %}</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+
+<p class="fine">Versions checked:
+{%- for p in data.compare.peers %} {{ p.name }}, {{ p.version }}{% if not loop.last %};{% endif %}{% endfor %}.</p>
+      <details class="allnotes"><summary>Notes and sources</summary>
+<div class="cmp-notes">
+{%- for r in data.compare.rows %}
+<details><summary>{{ r.label }}</summary>
+<dl>
+<dt class="ours">Orbylis</dt><dd>{{ r.orbylis.note }}</dd>
+{%- for c in r.cells %}
+<dt>{{ c.peer }}</dt><dd>{{ c.note }}{% for s in c.sources %} <a href="{{ s }}" rel="noopener">[{{ loop.index }}]</a>{% endfor %}</dd>
+{%- endfor %}
+</dl>
+</details>
+{%- endfor %}
+</div>
+
+      </details>
+      <p class="fine">Spot a mistake? <a href="https://github.com/orbylis/website/issues">Tell us</a> and we will correct it. Read <a href="/charter/">our charter</a> for why Orbylis Desktop exists.</p>
+    </section>
+    {{ download_band() }}
+  </main>

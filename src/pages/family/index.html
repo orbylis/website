@@ -7,7 +7,7 @@ h1: 'Screen time and safety, built in'
 lead: 'Set limits on your child’s computer, or from your own. No extra subscription and no family account with us.'
 shot: {id: family-limits, alt: 'Screen Time and Limits showing daily time and allowed hours for a child’s account.', w: 831, h: 519}
 ---
-{% from "macros.html" import feature, limits %}
+{% from "macros.html" import feature %}
 {% call feature("Time that fits your week", "family-limits-week", "Weekday and weekend hours in Screen Time and Limits.") %}
 <p>Choose the hours and the time per day a child can use the computer, with different settings at weekends.</p>
 {% endcall %}
@@ -24,6 +24,9 @@ shot: {id: family-limits, alt: 'Screen Time and Limits showing daily time and al
 <p>A YouTube client you can hand to a child: no comments and no way out to the web. In approved-only mode it plays just the channels and playlists you chose. It isn't made or endorsed by YouTube.</p>
 <p><a href="/apps/catalog/org.orbylis.Marquee/">Marquee in the App Catalog</a></p>
 {% endcall %}
+{% call feature("Careful with the new things") %}
+<p>AI stays off on a child’s account until a parent allows it, Orby’s web search stays off, and panel plugins aren’t offered. Android apps follow the same parental controls.</p>
+{% endcall %}
 <div class="prose page">
 <h2>Set it up</h2>
 <ol>
@@ -32,4 +35,3 @@ shot: {id: family-limits, alt: 'Screen Time and Limits showing daily time and al
 <li>To manage from your own computer, turn on Tailscale or Headscale on both and link them.</li>
 </ol>
 </div>
-{{ limits("family") }}

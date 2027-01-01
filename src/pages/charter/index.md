@@ -19,7 +19,7 @@ Great tools feel right, so we sweat the details.
 
 ### Consistent, and yours to shape
 
-Software should be built to follow our [design guidelines](/developers/hig/), so apps look and behave like they belong together. You can customize where it makes sense and doesn’t break things, and we will keep expanding those choices where it can be done safely.
+Software should be built to follow our [design guidelines](https://docs.orbylis.org/hig/), so apps look and behave like they belong together. You can customize where it makes sense and doesn’t break things, and we will keep expanding those choices where it can be done safely.
 
 ### It just works
 

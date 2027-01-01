@@ -1,14 +1,14 @@
 ---
 title: 'AI | Orbylis Desktop'
-description: 'Turn on AI, choose where it runs, and decide what each app may do with it. Off until you turn it on.'
+description: 'Turn on AI, choose where it runs, and decide what each app may do with it. One switch turns it off.'
 section: basics
 h1: 'AI'
-lead: 'Ask, write and make things with models that run on your computer. Off until you turn it on.'
+lead: 'Ask, write and make things with models that run on your computer, or turn it all off.'
 ---
 
-AI in Orbylis Desktop is **off** until you turn it on, and it is one switch for your account. When it is off, nothing in the desktop mentions AI: the apps, panel indicators and menus that belong to it are hidden. On a child's account, a parent decides which parts are allowed.
+AI features in Orbylis Desktop are **on** by default, and one switch turns them off for your account. When it is off, the AI buttons, panels and shortcuts disappear. Dictation has its own switch. On a child's account, a parent decides whether AI is allowed.
 
-## Turn it on
+## Turn it off or on
 
 Open **System Settings**, then **AI Settings**, and use the switch at the top. The other pages there are **Models**, **Cloud Providers** and **Tools**.
 
@@ -41,11 +41,11 @@ An app's AI can only act through **tools**, and the desktop decides which tools 
 
 Text that came from outside, such as a message or a web page, can contain instructions meant for the AI. When a question includes such text, no standing permission applies and each action asks, naming where the text came from.
 
-The **Tools** page lists each app's tools and lets you set each to **Allow**, **Ask** or **Never**. What was done is recorded in **Activity**.
+The **Tools** page lists each app's tools and lets you set each to **Allow**, **Ask** or **Never**.
 
 ## Coding agents
 
-The panel shows a coding agent that is running, and **Stop** ends it. An agent starts in a folder with a snapshot taken first, so you can go back.
+The panel shows a coding agent that is running, and **Stop** ends it. Before an agent runs without asking, Strata (from Software) takes a snapshot of your home folder.
 
 ### What agents know about your computer
 

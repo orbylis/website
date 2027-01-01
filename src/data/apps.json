@@ -1,339 +1,1800 @@
 [
   {
-    "id": "music",
-    "name": "Music",
-    "category": "Media",
-    "pitch": "Play the music you already have, simply.",
+    "id": "mail",
+    "name": "Mail",
+    "category": "Internet",
+    "group": "included",
+    "early": false,
+    "headline": "Inbox, meet calm.",
+    "pitch": "Every account, with mail grouped into conversations.",
     "features": [
-      "Open files or folders and Music builds a play queue from them.",
-      "Search inside the queue to jump to a track.",
-      "Shuffle and repeat.",
-      "MP3 plays out of the box, with no extra codecs to install."
+      {
+        "title": "Read the whole conversation",
+        "text": "Replies stay together, so you read a discussion without hopping from message to message. Saved mail shows before the server answers.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "AI Inbox",
+        "text": "Turn it on and a model on this computer reads the last week of your inboxes. It lists suggested to-dos and topics to catch up on. It can be wrong, and it never acts on anything.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Search the way you talk",
+        "text": "Type “the invoice from last spring”. A model on this computer turns it into a search and shows you what it searched for.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Replies you approve",
+        "text": "Ask can draft a reply for you. It opens in the composer, and only you press Send.",
+        "shot": null,
+        "ai": true
+      }
     ],
-    "privacy": "Reads your Music folder and cannot change it. No network access.",
+    "more": [
+      "Inbox, Sent and Drafts kept offline",
+      "Gmail and IMAP",
+      "Microsoft 365",
+      "Accounts shared with Calendar and Tasks",
+      "Notifications open the message",
+      "Signatures",
+      "Works with AI off"
+    ],
+    "more_ai": [
+      "Needs-a-reply hints",
+      "Orby searches, reads and drafts"
+    ],
+    "privacy": "Runs in a sandbox and cannot read your home folder.",
     "perms": {
-      "network": false,
-      "files": "Music folder, read-only",
-      "devices": "Graphics"
+      "network": true,
+      "files": "None of your own, only what you attach or save",
+      "devices": "None"
     },
-    "shot": {
-      "id": "apps-music-main",
-      "w": 670,
-      "h": 496,
-      "alt": "Music playing Bossa Antigua by Kevin MacLeod, with a play queue on the left that has a search field, Open Files and Clear Queue, and previous, pause and next buttons on the right."
-    },
-    "shot2": {
-      "id": "apps-music-detail",
-      "w": 670,
-      "h": 496,
-      "alt": "Music with “mo” typed into the queue search, leaving only the matching track, Monkeys Spinning Monkeys."
-    },
-    "credit": "Sample music: Kevin MacLeod (incompetech.com), licensed CC BY 4.0."
+    "related": [
+      "calendar",
+      "tasks",
+      "orby"
+    ],
+    "credit": ""
   },
   {
     "id": "web",
     "name": "Web",
     "category": "Internet",
-    "pitch": "A browser that fits in and stays in its lane.",
+    "group": "included",
+    "early": false,
+    "headline": "The web, on your side.",
+    "pitch": "A clean browser that answers to you, not an ad company.",
     "features": [
-      "Tabs, bookmarks and one search and address bar for sites, bookmarks and open tabs.",
-      "A new-tab page that collects the sites you visit most.",
-      "Runs in a Flatpak sandbox: it can reach the network and your Downloads folder, and nothing else in your home.",
-      "Based on GNOME Web (Epiphany 51)."
+      {
+        "title": "Ads and trackers blocked",
+        "text": "Content blocking and tracking prevention are on from the start, and DuckDuckGo is the default search. No account needed.",
+        "shot": "app-web",
+        "ai": false
+      },
+      {
+        "title": "Sign in with passkeys",
+        "text": "Keep a passkey on this computer, locked by its security chip, or use your phone or a security key.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Ask about this page",
+        "text": "A side pane answers questions about the page you are reading, using a model on your computer by default. It cannot click, type or open anything for you.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "History and parental controls",
+        "text": "Pages you visit join your desktop’s activity history. On a supervised account, the parent’s website rules apply.",
+        "shot": null,
+        "ai": false
+      }
     ],
-    "privacy": "Network access and your Downloads folder. It may ask the location service where you are when a site requests it.",
+    "more": [
+      "Tabs and bookmarks",
+      "One address and search bar",
+      "Reader view",
+      "Saved passwords",
+      "Private windows",
+      "Install sites as apps",
+      "Optional cloud backup for passwords and passkeys, $10 a year (Mauborgne)"
+    ],
+    "more_ai": [],
+    "privacy": "Of your own files it can reach only your Downloads folder and what you choose to open or upload.",
     "perms": {
       "network": true,
       "files": "Downloads folder",
-      "devices": "Graphics"
+      "devices": "Graphics and sound; camera, microphone and location when you allow a site"
     },
-    "shot": {
-      "id": "apps-web-main",
-      "w": 3840,
-      "h": 2160,
-      "alt": "Web showing the Wikipedia article about the Moon."
-    },
+    "related": [
+      "keyring",
+      "mail",
+      "orby"
+    ],
     "credit": "Page shown: the Wikipedia article “Moon”, text licensed CC BY-SA 4.0 by its contributors."
   },
   {
-    "id": "mail",
-    "name": "Mail",
-    "category": "Internet",
-    "pitch": "Your inboxes, in one calm place.",
+    "id": "calendar",
+    "name": "Calendar",
+    "category": "Office",
+    "group": "included",
+    "early": false,
+    "headline": "Your whole week at a glance.",
+    "pitch": "Google, Outlook and CalDAV calendars together.",
     "features": [
-      "Works with the mail accounts you add to your desktop.",
-      "Shares accounts and contacts with Calendar, so you add them once.",
-      "Sandboxed: no access to your home folder."
+      {
+        "title": "Month and agenda, side by side",
+        "text": "See the month in a grid, with today, tomorrow and next week listed beside it.",
+        "shot": "app-calendar",
+        "ai": false
+      },
+      {
+        "title": "Events with the details",
+        "text": "Add places with a map, guests, repeats and reminders.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Bring your events along",
+        "text": "Open an .ics file and choose which calendar it goes into. Accounts you add in Online Accounts are shared with Mail and Tasks.",
+        "shot": null,
+        "ai": false
+      }
     ],
-    "privacy": "Talks to your mail servers and nothing else. It cannot read your home folder.",
+    "more": [
+      "Type an event in plain English",
+      "Week numbers",
+      "Reminder notifications",
+      "Export calendars"
+    ],
+    "more_ai": [
+      "Orby adds events and finds free time"
+    ],
+    "privacy": "Runs in a sandbox with no access to your home folder.",
     "perms": {
       "network": true,
-      "files": "Its own temporary folder",
-      "devices": "None"
+      "files": "None, only the files you import or export",
+      "devices": "Graphics; location"
     },
-    "shot": null,
+    "related": [
+      "mail",
+      "tasks",
+      "orby"
+    ],
+    "credit": "Sample events are fictional."
+  },
+  {
+    "id": "tasks",
+    "name": "Tasks",
+    "category": "Office",
+    "group": "included",
+    "early": false,
+    "headline": "Get it out of your head.",
+    "pitch": "Lists and reminders that sync over CalDAV.",
+    "features": [
+      {
+        "title": "Lists that follow you",
+        "text": "Make lists on this computer or in a CalDAV account, and see them on your other devices.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "What is coming up",
+        "text": "The Scheduled view gathers everything with a date, grouped by day.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "A nudge when it is due",
+        "text": "Give a task a date and time and Tasks sends a notification.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Colour your lists",
+      "Show completed tasks",
+      "Notes on tasks",
+      "Accounts shared with Mail and Calendar"
+    ],
+    "more_ai": [
+      "Ask Orby to add one"
+    ],
+    "privacy": "Runs in a sandbox with no access to your home folder.",
+    "perms": {
+      "network": true,
+      "files": "None",
+      "devices": "Graphics; location"
+    },
+    "related": [
+      "calendar",
+      "mail",
+      "orby"
+    ],
     "credit": ""
   },
   {
     "id": "photos",
     "name": "Photos",
     "category": "Media",
-    "pitch": "Your pictures, organised by when you took them.",
+    "group": "included",
+    "early": false,
+    "headline": "Every memory, right where you left it.",
+    "pitch": "Organised by the day it happened.",
     "features": [
-      "Photos are grouped into events by year, month and day.",
-      "Library, Raw Photos, Last Import and Trash, so nothing is lost by accident.",
-      "Search, undo and redo, and a zoom slider for the grid.",
-      "Finds pictures anywhere in your home folder and on removable drives."
+      {
+        "title": "Your library, by event",
+        "text": "Pictures are grouped into events by the date they were taken. Search, tag and flag to find them again.",
+        "shot": "app-photos",
+        "ai": false
+      },
+      {
+        "title": "Import from cards and folders",
+        "text": "Bring in pictures from memory cards, drives and folders, and skip the ones you already have.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Edit without losing the original",
+        "text": "Crop, straighten, fix red-eye and adjust colour. Revert to the original whenever you like.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Modern formats",
+        "text": "Opens RAW, HEIF, AVIF, JPEG XL and WebP. Most phone HEIF photos need the Extra Codecs add-on from Software.",
+        "shot": null,
+        "ai": false
+      }
     ],
-    "privacy": "Works on your own files, in your own home folder and drives. No network access.",
+    "more": [
+      "Tags and flags",
+      "Videos too",
+      "Slideshows",
+      "Set as wallpaper",
+      "Trash and undo",
+      "Export"
+    ],
+    "more_ai": [],
+    "privacy": "Works on your own files, in your own home folder and drives. Uses the network only for the Google Photos features you choose to use.",
     "perms": {
-      "network": false,
+      "network": true,
       "files": "Home folder and removable drives",
       "devices": "Graphics"
     },
-    "shot": {
-      "id": "apps-photos-main",
-      "w": 1920,
-      "h": 1080,
-      "alt": "Photos showing a grid of space and Earth pictures, with a Library and Events sidebar and a photo count."
-    },
+    "related": [
+      "files",
+      "videos"
+    ],
     "credit": "Sample photos: NASA Image and Video Library, public domain."
-  },
-  {
-    "id": "videos",
-    "name": "Videos",
-    "category": "Media",
-    "pitch": "Press play. Pick up where you left off.",
-    "features": [
-      "Replay your last video in one click, or browse your library.",
-      "Playback controls that stay out of the way and reappear when you move the mouse.",
-      "Ogg Theora video plays out of the box."
-    ],
-    "privacy": "Reads your Videos folder. No network access.",
-    "perms": {
-      "network": false,
-      "files": "Videos folder",
-      "devices": "Graphics"
-    },
-    "shot": {
-      "id": "apps-videos-main",
-      "w": 1020,
-      "h": 700,
-      "alt": "Videos playing an animated film, with playback controls along the bottom."
-    },
-    "credit": "Sample video: Big Buck Bunny, © Blender Foundation | www.bigbuckbunny.org, licensed CC BY 3.0."
-  },
-  {
-    "id": "calendar",
-    "name": "Calendar",
-    "category": "Productivity",
-    "pitch": "See the month, plan the week.",
-    "features": [
-      "A month view next to an agenda of what is on today, tomorrow and next week.",
-      "Repeating events and reminders, with a place and a note on every event.",
-      "Open an <code>.ics</code> file from Files to import it into the calendar you choose.",
-      "Shares accounts with Mail and Tasks."
-    ],
-    "privacy": "Syncs only with the accounts you add. It may use the location service and shows notifications for reminders.",
-    "perms": {
-      "network": true,
-      "files": "None",
-      "devices": "Graphics"
-    },
-    "shot": {
-      "id": "apps-calendar-main",
-      "w": 3840,
-      "h": 2160,
-      "alt": "Calendar showing December 2026 with events on most days and an agenda for the coming week on the right."
-    },
-    "credit": "Sample events are fictional."
   },
   {
     "id": "files",
     "name": "Files",
     "category": "Utilities",
-    "pitch": "Find it, open it, tidy it.",
+    "group": "included",
+    "early": false,
+    "headline": "Find anything. Reach everything.",
+    "pitch": "Your drives, clouds and other computers in one place.",
     "features": [
-      "Icon, list and column views, with a preview of the selected file.",
-      "Tabs and a sidebar of bookmarks, drives and the network.",
-      "Google Drive and OneDrive appear in the sidebar once you add the account, and in apps' open and save windows.",
-      "Connect to a server, browse the network, or with Tailscale send files to your other devices and share folders with them.",
-      "Trash keeps deleted files until you empty it."
+      {
+        "title": "Everything in one sidebar",
+        "text": "Drives, network servers, Google Drive and OneDrive sit side by side. Cloud drives show up in apps’ open and save windows too.",
+        "shot": "files-connected",
+        "ai": false
+      },
+      {
+        "title": "Three ways to look",
+        "text": "Icons, list or columns, with a preview of the selected file.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Send it to your other devices",
+        "text": "With Tailscale turned on, send files to your devices or share a folder with them from the right-click menu.",
+        "shot": null,
+        "ai": false
+      }
     ],
-    "privacy": "Part of the system, so it works with your files directly. It reaches the network only for the drives, servers and devices you connect.",
+    "more": [
+      "Tabs",
+      "Compress and extract on right-click",
+      "SFTP, SMB and WebDAV",
+      "Bulk rename",
+      "Properties",
+      "Undo",
+      "Trash",
+      "Send by email"
+    ],
+    "more_ai": [],
+    "privacy": "It is part of the system, so it works with your files directly and uses the network for the drives, servers and devices you connect.",
     "perms": {
       "network": null,
       "files": "Everything you can open",
       "devices": "n/a (system app)"
     },
-    "shot": {
-      "id": "apps-files-main",
-      "w": 1998,
-      "h": 1359,
-      "alt": "Files in column view showing a Documents folder, a Trip folder and the files inside it."
-    },
+    "related": [
+      "archives",
+      "photos",
+      "porthole"
+    ],
     "credit": "Sample files are fictional."
+  },
+  {
+    "id": "music",
+    "name": "Music",
+    "category": "Media",
+    "group": "included",
+    "early": false,
+    "headline": "Press play on your own library.",
+    "pitch": "Queue a folder and go.",
+    "features": [
+      {
+        "title": "Open and play",
+        "text": "Open files or a folder and they line up in a queue, with the current track and its cover beside it.",
+        "shot": "app-music",
+        "ai": false
+      },
+      {
+        "title": "Find a track",
+        "text": "Search the queue by title and jump straight to it.",
+        "shot": "app-music-search",
+        "ai": false
+      },
+      {
+        "title": "Controls where you are",
+        "text": "Use your media keys or the sound menu in the panel without going back to the window.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Shuffle and repeat",
+      "ReplayGain",
+      "Save the queue as a playlist",
+      "Drag and drop",
+      "MP3 out of the box"
+    ],
+    "more_ai": [],
+    "privacy": "It has no network access, and it can read your Music folder but not change it.",
+    "perms": {
+      "network": false,
+      "files": "Music folder, read-only",
+      "devices": "Graphics and sound"
+    },
+    "related": [
+      "videos",
+      "drift",
+      "orby"
+    ],
+    "credit": "Sample music: Kevin MacLeod (incompetech.com), licensed CC BY 4.0."
+  },
+  {
+    "id": "videos",
+    "name": "Videos",
+    "category": "Media",
+    "group": "included",
+    "early": false,
+    "headline": "Pick up right where you left off.",
+    "pitch": "The picture, not the buttons.",
+    "features": [
+      {
+        "title": "Resume in one click",
+        "text": "Videos remembers where you stopped. The controls hide while you watch and return when you move the mouse.",
+        "shot": "app-videos",
+        "ai": false
+      },
+      {
+        "title": "A library with episodes",
+        "text": "Videos in your Videos folder are collected in a library, with shows grouped into episodes. It can play the next one automatically.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Subtitles and previews",
+        "text": "Pick subtitle and audio tracks or load a subtitle file. Hover the seek bar to preview a moment.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Play queue",
+      "Repeat",
+      "Media keys"
+    ],
+    "more_ai": [],
+    "privacy": "It has no network access, and works with your Videos folder and the files you open.",
+    "perms": {
+      "network": false,
+      "files": "Videos folder",
+      "devices": "Graphics and sound"
+    },
+    "related": [
+      "photos",
+      "music"
+    ],
+    "credit": "Sample video: Big Buck Bunny, © Blender Foundation | www.bigbuckbunny.org, licensed CC BY 3.0."
   },
   {
     "id": "terminal",
     "name": "Terminal",
     "category": "Developer",
-    "pitch": "A friendly terminal for real work.",
+    "group": "included",
+    "early": false,
+    "headline": "A terminal that’s actually friendly.",
+    "pitch": "Powered by the Ghostty engine.",
     "features": [
-      "Tabs, with each tab named after its folder.",
-      "Search the scrollback.",
-      "Built on the terminal engine from <a href=\"https://ghostty.org/\">Ghostty</a>.",
-      "Git, containers and language tools are ready to use. See <a href=\"/developers/\">Orbylis for developers</a>."
+      {
+        "title": "Tabs that tell you",
+        "text": "A tab is marked when a program asks for your attention, and you get a notification if you are looking elsewhere.",
+        "shot": "app-terminal",
+        "ai": false
+      },
+      {
+        "title": "Paste with care",
+        "text": "Terminal warns you before pasting text that runs several commands or asks for administrator access.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Ask about the output",
+        "text": "Have the last command’s output, or your selection, explained in plain words. It only answers; it runs nothing.",
+        "shot": null,
+        "ai": true
+      }
     ],
-    "privacy": "Nothing leaves your machine unless a command you run sends it. It runs as you, with your permissions.",
+    "more": [
+      "Follows light and dark",
+      "Colour themes",
+      "Search the scrollback",
+      "Finished-command notifications",
+      "Reopen closed tabs",
+      "Open a tab in Toolbox"
+    ],
+    "more_ai": [],
+    "privacy": "It runs as you, with your permissions, so the commands you run can reach what you can.",
     "perms": {
       "network": null,
       "files": "Everything you can open",
       "devices": "n/a (system app)"
     },
-    "shot": null,
-    "credit": ""
-  },
-  {
-    "id": "camera",
-    "name": "Camera",
-    "category": "Media",
-    "pitch": "Point, shoot, done.",
-    "features": [
-      "Photo and video modes, with a single switch between them.",
-      "A self-timer for photos.",
-      "Saves to your Pictures and Videos folders."
+    "related": [
+      "code",
+      "containers"
     ],
-    "privacy": "Uses the camera when you open it. Saves only to Pictures and Videos. No network access.",
-    "perms": {
-      "network": false,
-      "files": "Pictures and Videos folders",
-      "devices": "Cameras"
-    },
-    "shot": null,
     "credit": ""
   },
   {
     "id": "code",
     "name": "Code",
     "category": "Developer",
-    "pitch": "Edit code with completion, error checking, Git and a built-in terminal.",
+    "group": "included",
+    "early": false,
+    "headline": "Open a folder. Start building.",
+    "pitch": "Light, and wired to your real tools.",
     "features": [
-      "Completion, errors as you type, go to definition, rename and formatting, using your language's own tools.",
-      "Run Task runs the build and test commands of common project types.",
-      "The terminal and Git are your computer's own, so your SSH keys, hooks and commit signing work.",
-      "Opens files from your cloud drives."
+      {
+        "title": "Help from your language’s own tools",
+        "text": "Errors as you type, completion, go to definition, rename and formatting, through language servers.",
+        "shot": "app-code",
+        "ai": false
+      },
+      {
+        "title": "Run your project",
+        "text": "Run Task finds the build and test commands for common project types and runs them in the built-in terminal.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Your Git, your terminal",
+        "text": "The terminal and Git are your computer’s own. Clone a repository, switch branches and see changed lines in the margin.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Suggestions as you type",
+        "text": "A local model suggests the rest of the line. Tab accepts it. Git-ignored and secret-looking files are never sent.",
+        "shot": null,
+        "ai": true
+      }
     ],
-    "privacy": "Not sandboxed. As a developer tool it can read your files and run commands on your computer as you.",
+    "more": [
+      "Auto-save",
+      "Reopens your files",
+      "Colour schemes that match your theme",
+      "Folder trust",
+      "Spell checking",
+      "Vim keys"
+    ],
+    "more_ai": [],
+    "privacy": "It can read your files and run commands on your computer as you.",
     "perms": {
       "network": true,
       "files": "Every file on the computer",
       "devices": "Runs commands on your computer"
     },
-    "shot": null,
+    "related": [
+      "terminal",
+      "containers"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "software",
+    "name": "Software",
+    "category": "System",
+    "group": "included",
+    "early": false,
+    "headline": "Safe apps, one place.",
+    "pitch": "A curated catalog that shows what an app can reach before you install it.",
+    "features": [
+      {
+        "title": "Know before you install",
+        "text": "Software warns you when an app can reach your home folder, your location or your system settings. Decide with your eyes open.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Updates in one button",
+        "text": "See which apps have updates and press Update All.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Curated Orbylis catalog",
+      "Optional Fedora and Flathub",
+      "Panel plugins",
+      "Search"
+    ],
+    "more_ai": [],
+    "privacy": "Downloads apps from the Orbylis catalog and from any other sources you switch on.",
+    "perms": {
+      "network": true,
+      "files": "Manages your installed apps",
+      "devices": "n/a (system app)"
+    },
+    "related": [
+      "settings",
+      "feedback"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "settings",
+    "name": "System Settings",
+    "category": "System",
+    "group": "included",
+    "early": false,
+    "headline": "Every switch, easy to find.",
+    "pitch": "One window for your desktop, your hardware, your family and your privacy.",
+    "features": [
+      {
+        "title": "Find it fast",
+        "text": "Personal, hardware, network and more, laid out in plain groups. Or just type in the search box.",
+        "shot": "app-settings",
+        "ai": false
+      },
+      {
+        "title": "Make it yours",
+        "text": "Pick Watson, Stained Glass or Tokyo, light or dark. Then choose your wallpaper and accent colour.",
+        "shot": "appearance",
+        "ai": false
+      }
+    ],
+    "more": [
+      "AI off switch",
+      "Screen Time",
+      "Firewall",
+      "Paired computers",
+      "Equalizer",
+      "Game controllers",
+      "RGB lighting",
+      "Roll back an update"
+    ],
+    "more_ai": [],
+    "privacy": "Settings is part of the system, and shows what other apps may reach so you can change it.",
+    "perms": {
+      "network": true,
+      "files": "System settings",
+      "devices": "n/a (system app)"
+    },
+    "related": [
+      "software",
+      "monitor",
+      "orby"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "monitor",
+    "name": "System Monitor",
+    "category": "Utilities",
+    "group": "included",
+    "early": false,
+    "headline": "See what your computer is up to.",
+    "pitch": "Processes, processor, memory, network and graphics at a glance.",
+    "features": [
+      {
+        "title": "Every process",
+        "text": "Search by name or ID, sort by processor, graphics or memory, and force quit what is stuck.",
+        "shot": "app-monitor",
+        "ai": false
+      },
+      {
+        "title": "Live in your panel",
+        "text": "Turn on the panel indicator to watch processor, memory, graphics, temperature and network speed.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "System overview",
+      "Logs",
+      "Graphics cards",
+      "Swap"
+    ],
+    "more_ai": [],
+    "privacy": "Reads the processes, hardware readings and system logs on this computer.",
+    "perms": {
+      "network": false,
+      "files": "System information and logs",
+      "devices": "n/a (system app)"
+    },
+    "related": [
+      "settings",
+      "terminal",
+      "feedback"
+    ],
     "credit": ""
   },
   {
     "id": "maps",
     "name": "Maps",
     "category": "Utilities",
-    "pitch": "Find places and get your bearings.",
+    "group": "included",
+    "early": false,
+    "headline": "Find it fast.",
+    "pitch": "A clean, full-window map.",
     "features": [
-      "Search for any place.",
-      "Jump to where you are."
+      {
+        "title": "Search any place",
+        "text": "Type a name or address and jump straight there.",
+        "shot": "app-maps",
+        "ai": false
+      },
+      {
+        "title": "Where you are",
+        "text": "One button moves the map to your current location, if location services are on.",
+        "shot": null,
+        "ai": false
+      }
     ],
-    "privacy": "Uses the network to load maps and search. It has no access to your files.",
+    "more": [
+      "Light and dark style",
+      "Zoom controls"
+    ],
+    "more_ai": [],
+    "privacy": "Uses the network for maps and searches, may ask for your location, and has no access to your files.",
     "perms": {
       "network": true,
       "files": "None",
+      "devices": "Graphics, location"
+    },
+    "related": [
+      "weather",
+      "web"
+    ],
+    "credit": "Map data © OpenStreetMap contributors."
+  },
+  {
+    "id": "weather",
+    "name": "Weather",
+    "category": "Utilities",
+    "group": "included",
+    "early": false,
+    "headline": "Look up before you head out.",
+    "pitch": "The forecast in your panel, with radar a click away.",
+    "features": [
+      {
+        "title": "Forecast in the panel",
+        "text": "Current conditions, the next few hours and the days ahead, without opening an app.",
+        "shot": "weather-forecast",
+        "ai": false
+      },
+      {
+        "title": "Radar and alerts",
+        "text": "In the United States, watch the last hour of live radar and get severe-weather alerts from the National Weather Service. Elsewhere, radar opens on the web.",
+        "shot": "weather-radar",
+        "ai": false
+      }
+    ],
+    "more": [
+      "Worldwide forecasts",
+      "Sunrise and sunset"
+    ],
+    "more_ai": [
+      "Ask Orby"
+    ],
+    "privacy": "Asks weather services about your chosen place.",
+    "perms": {
+      "network": true,
+      "files": "None",
+      "devices": "Location"
+    },
+    "related": [
+      "calendar",
+      "maps",
+      "orby"
+    ],
+    "credit": "Radar and map: NOAA/NWS and USGS."
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "category": "Media",
+    "group": "included",
+    "early": false,
+    "headline": "Smile.",
+    "pitch": "Photos and video from your webcam.",
+    "features": [
+      {
+        "title": "Photo or video",
+        "text": "Switch between the two. Photos go to Pictures and videos, with sound, go to Videos.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Self-timer",
+        "text": "Give yourself 3 or 10 seconds to get into the picture.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Multiple cameras",
+      "Mirror view",
+      "Brightness and contrast"
+    ],
+    "more_ai": [],
+    "privacy": "Uses your camera and microphone, saves to Pictures and Videos, and has no network access.",
+    "perms": {
+      "network": false,
+      "files": "Pictures and Videos folders",
+      "devices": "Camera, microphone"
+    },
+    "related": [
+      "photos",
+      "screenshot"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "screenshot",
+    "name": "Screenshot",
+    "category": "Utilities",
+    "group": "included",
+    "early": false,
+    "headline": "Capture exactly that.",
+    "pitch": "Grab the screen and save it or copy it.",
+    "features": [
+      {
+        "title": "Screen, window or area",
+        "text": "Capture everything, just the window in front, or a region you drag.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Take your time",
+        "text": "Set a delay to open menus first. Include the pointer if you want it.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Copy to clipboard",
+      "PNG, JPEG, BMP and TIFF"
+    ],
+    "more_ai": [],
+    "privacy": "Captures your screen only when you take a shot, and has no network access.",
+    "perms": {
+      "network": false,
+      "files": "Home folder",
+      "devices": "Screen"
+    },
+    "related": [
+      "photos",
+      "files"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "calculator",
+    "name": "Calculator",
+    "category": "Utilities",
+    "group": "included",
+    "early": false,
+    "headline": "Quick maths.",
+    "pitch": "Everyday sums, with scientific functions when you need them.",
+    "features": [
+      {
+        "title": "Simple first",
+        "text": "Big keys, keyboard input and your last answer one press away.",
+        "shot": "app-calculator",
+        "ai": false
+      },
+      {
+        "title": "Scientific and history",
+        "text": "Open the side panel for trigonometry, powers, roots and memory. Look back through past results.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Percentages",
+      "Parentheses",
+      "Undo"
+    ],
+    "more_ai": [],
+    "privacy": "Has no access to the network or your files.",
+    "perms": {
+      "network": false,
+      "files": "None",
       "devices": "Graphics"
     },
-    "shot": {
-      "id": "apps-maps-main",
-      "w": 1998,
-      "h": 1602,
-      "alt": "Maps showing central Lisbon with a pin."
+    "related": [
+      "cellmere"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "documents",
+    "name": "Document Viewer",
+    "category": "Office",
+    "group": "included",
+    "early": false,
+    "headline": "PDFs, simply.",
+    "pitch": "Read, search and mark up documents. It is GNOME Papers.",
+    "features": [
+      {
+        "title": "Read and search",
+        "text": "Jump around with page thumbnails and outlines, and find any word in the document.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Annotate",
+        "text": "Highlight text and add your own notes.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Slideshow mode",
+      "Night mode",
+      "Rotate pages"
+    ],
+    "more_ai": [],
+    "privacy": "Can read your home folder and removable drives but not change files there directly, and has no network access.",
+    "perms": {
+      "network": false,
+      "files": "Home folder and removable drives, read-only",
+      "devices": "Graphics, sound"
     },
+    "related": [
+      "files",
+      "quill",
+      "web"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "archives",
+    "name": "Archives",
+    "category": "Utilities",
+    "group": "included",
+    "early": false,
+    "headline": "Zip, 7z, rar: just open it.",
+    "pitch": "Open an archive like a folder.",
+    "features": [
+      {
+        "title": "Look inside first",
+        "text": "Browse and search the contents, then extract everything or only what you need.",
+        "shot": "app-archives",
+        "ai": false
+      },
+      {
+        "title": "Pack it up",
+        "text": "Make zip, 7z or tar archives, with a choice of compression. Right-click in Files to compress or extract.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Add files to archives",
+      "Password support",
+      "Drag and drop"
+    ],
+    "more_ai": [],
+    "privacy": "Sees only the files you give it, and has no network access.",
+    "perms": {
+      "network": false,
+      "files": "Only the files you choose",
+      "devices": "Graphics"
+    },
+    "related": [
+      "files"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "fonts",
+    "name": "Fonts",
+    "category": "Utilities",
+    "group": "included",
+    "early": false,
+    "headline": "Thousands of typefaces, a click away.",
+    "pitch": "See your fonts and get new ones.",
+    "features": [
+      {
+        "title": "Preview your way",
+        "text": "Type your own sample text and resize it to compare every installed font.",
+        "shot": "app-fonts",
+        "ai": false
+      },
+      {
+        "title": "Get more, free",
+        "text": "Install open-licence fonts from Google Fonts, Nerd Fonts, The League and other foundries.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Install for you or everyone",
+      "Uninstall",
+      "Search"
+    ],
+    "more_ai": [],
+    "privacy": "Uses the network to download fonts and can change only your own font folders without an administrator.",
+    "perms": {
+      "network": true,
+      "files": "Your font folders",
+      "devices": "Graphics"
+    },
+    "related": [
+      "quill",
+      "lectern"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "keyring",
+    "name": "Keyring",
+    "category": "System",
+    "group": "included",
+    "early": false,
+    "headline": "Your passwords, locked to your computer.",
+    "pitch": "See what is saved, and remove what you do not want.",
+    "features": [
+      {
+        "title": "Browse and search",
+        "text": "Find a saved password, copy it or delete it.",
+        "shot": "app-keyring",
+        "ai": false
+      },
+      {
+        "title": "Sealed to your computer",
+        "text": "On computers with a security chip, your login keyring is encrypted with a key sealed to that chip. You can also sign in with a PIN.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Passkeys in Web",
+      "Lock other keyrings",
+      "Optional Cloud Backup, $10 a year"
+    ],
+    "more_ai": [],
+    "privacy": "Passwords are stored in an encrypted keyring on this computer; cloud backup is an optional paid extra you turn on.",
+    "perms": {
+      "network": true,
+      "files": "Your saved passwords",
+      "devices": "n/a (system app)"
+    },
+    "related": [
+      "web",
+      "mauborgne",
+      "settings"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "feedback",
+    "name": "Feedback",
+    "category": "System",
+    "group": "included",
+    "early": false,
+    "headline": "Tell us, and be heard.",
+    "pitch": "Report a problem without hunting for the details.",
+    "features": [
+      {
+        "title": "Details filled in",
+        "text": "Pick the app, say what happened and check the report. Your system version goes along. Posting uses your GitHub account.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Let AI look first",
+        "text": "AI can read logs and crash reports and draft the report. Names, addresses and keys are stripped, and nothing posts until you press Post.",
+        "shot": null,
+        "ai": true
+      }
+    ],
+    "more": [
+      "Crash notifications",
+      "Edit before posting"
+    ],
+    "more_ai": [],
+    "privacy": "Nothing is posted until you press Post, and reports go to a public GitHub issue tracker.",
+    "perms": {
+      "network": true,
+      "files": "Reads logs and crash reports",
+      "devices": "n/a (system app)"
+    },
+    "related": [
+      "monitor",
+      "software"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "devsetup",
+    "name": "Developer Setup",
+    "category": "Developer",
+    "group": "included",
+    "early": false,
+    "headline": "Ready to build in minutes.",
+    "pitch": "Answer a few questions and start committing.",
+    "features": [
+      {
+        "title": "Git and SSH, done",
+        "text": "Set your Git identity, create an SSH key, turn on signed commits and sign in to GitHub or Azure Repos.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Local HTTPS and databases",
+        "text": "A trusted local certificate is set up for you. One orbylis-dev command starts Postgres, Redis, Mailpit or MinIO.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Health check with orbylis-dev doctor",
+      "Podman",
+      "Virtual machines"
+    ],
+    "more_ai": [],
+    "privacy": "Runs in a terminal with your own account and connects to GitHub or Azure only when you sign in.",
+    "perms": {
+      "network": true,
+      "files": "Your Git and SSH settings",
+      "devices": "n/a (system app)"
+    },
+    "related": [
+      "code",
+      "terminal",
+      "containers"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "mauborgne",
+    "name": "Mauborgne",
+    "category": "Utilities",
+    "group": "companion",
+    "component": "io.github.jhaygood86.mauborgne",
+    "early": false,
+    "headline": "Never lose your codes.",
+    "pitch": "Two-factor codes kept on your computer, with optional encrypted Cloud Backup.",
+    "features": [
+      {
+        "title": "Codes a click away",
+        "text": "Add them from a QR code image, a setup key or an Aegis vault, then copy a code with one click.",
+        "shot": "app-mauborgne",
+        "ai": false
+      },
+      {
+        "title": "Optional Cloud Backup",
+        "text": "$10 a year adds end-to-end encrypted backup and sync of codes, passwords and passkeys, with apps for Windows and Android.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Passwords and passkeys",
+      "Import from Chrome, Firefox or Bitwarden CSV",
+      "Encrypted export",
+      "The app itself is free"
+    ],
+    "more_ai": [],
+    "privacy": "Secrets are locked with a key your computer holds; other apps get passwords or passkeys only if you allow it.",
+    "perms": {
+      "network": true,
+      "files": "Files you choose; reads installed apps' icons",
+      "devices": "Graphics"
+    },
+    "related": [
+      "web",
+      "keyring"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "lookout",
+    "name": "Lookout",
+    "category": "Developer",
+    "group": "companion",
+    "component": "io.github.jhaygood86.lookout",
+    "early": false,
+    "headline": "Your pull requests, in the panel.",
+    "pitch": "GitHub and Azure DevOps indicators that show what waits on you.",
+    "features": [
+      {
+        "title": "What needs you",
+        "text": "Review requests, failed and running builds, your pull requests, assigned work and GitHub notifications, for the projects you follow.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Review with AI",
+        "text": "An agent drafts a review in a private copy. Nothing is posted until you edit it and press Post Review.",
+        "shot": null,
+        "ai": true
+      }
+    ],
+    "more": [
+      "Several Azure accounts",
+      "Uses your GitHub and Azure command-line sign-ins",
+      "Downloads those tools when needed",
+      "Not affiliated with GitHub or Microsoft"
+    ],
+    "more_ai": [
+      "Ask Agent about an item"
+    ],
+    "privacy": "Lookout reads your GitHub and Azure sign-ins and keyring token, and connects to those services.",
+    "perms": {
+      "network": true,
+      "files": "GitHub and Azure sign-in folders, read-only",
+      "devices": "Graphics"
+    },
+    "related": [
+      "code",
+      "terminal"
+    ],
     "credit": ""
   },
   {
     "id": "quill",
     "name": "Quill",
-    "category": "Productivity",
-    "optional": true,
+    "category": "Office",
+    "group": "orbylis",
     "component": "org.orbylis.quill",
-    "pitch": "A word processor that opens and saves Word and OpenDocument files. Early software.",
+    "early": true,
+    "headline": "Write without the subscription.",
+    "pitch": "A word processor that opens and saves Word and OpenDocument files.",
     "features": [
-      "Opens and saves DOCX, ODT, RTF, Markdown, HTML and plain text, and opens older DOC files.",
-      "Styles, tables, pictures, headers and footers, with PDF export and printing.",
-      "Spell checking, comments and tracked changes.",
-      "Footnotes, tables of contents and mail merge.",
-      "Complex documents may not look exactly as they do in other word processors."
+      {
+        "title": "Your files, as they are",
+        "text": "Open and save DOCX, ODT, RTF, HTML, Markdown and plain text. Older DOC files open too. Export to PDF or print.",
+        "shot": "app-quill",
+        "ai": false
+      },
+      {
+        "title": "Real page layout",
+        "text": "Styles, tables, pictures, footnotes, tables of contents and WordArt on real pages with a ruler. Mail merge is built in.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Review together",
+        "text": "Add comments, track changes and compare documents. Version history keeps earlier drafts.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Ask rewrites your selection",
+        "text": "Select text and ask for it shorter, friendlier or more formal. Nothing changes until you press Replace Selection.",
+        "shot": null,
+        "ai": true
+      }
     ],
-    "privacy": "No network access. You choose the files it opens.",
+    "more": [
+      "Spell check",
+      "Thesaurus",
+      "Templates",
+      "Read Aloud",
+      "Password protection",
+      "Citations"
+    ],
+    "more_ai": [
+      "Runs on this computer by default"
+    ],
+    "privacy": "Quill has no network access and opens the files you choose.",
     "perms": {
       "network": false,
       "files": "Files you open with it",
       "devices": "Graphics"
     },
-    "shot": {
-      "id": "apps-quill-main",
-      "w": 1800,
-      "h": 1440,
-      "alt": "Quill with a garden newsletter open: headings, a table and a bulleted list."
-    },
+    "related": [
+      "cellmere",
+      "lectern"
+    ],
     "credit": ""
   },
   {
     "id": "cellmere",
     "name": "Cellmere",
-    "category": "Productivity",
-    "optional": true,
+    "category": "Office",
+    "group": "orbylis",
     "component": "org.orbylis.cellmere",
-    "pitch": "A spreadsheet that opens and saves Excel files. Early software.",
+    "early": true,
+    "headline": "Spreadsheets that speak Excel.",
+    "pitch": "Open, calculate and save Excel workbooks and CSV files.",
     "features": [
-      "Opens and saves XLSX and XLSM workbooks, CSV and TSV.",
-      "Formulas with function suggestions, point-and-click references and autofill.",
-      "Fonts, colours, borders, merged cells, number formats and frozen panes.",
-      "Shows the charts and conditional formatting already in a workbook, and exports to PDF or prints.",
-      "Runs many Excel macros once you allow it for that file. Macros cannot reach your files or the network.",
-      "Complex workbooks may not look or behave exactly as they do in other spreadsheets."
+      {
+        "title": "Excel files, in and out",
+        "text": "Open and save XLSX, XLSM, CSV and TSV. Charts and conditional formatting in a workbook show up.",
+        "shot": "app-cellmere",
+        "ai": false
+      },
+      {
+        "title": "Formulas that help",
+        "text": "Function suggestions, point-and-click references and autofill make formulas quick to write.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Macros, safely boxed in",
+        "text": "Runs many Excel macros once you allow them for a file. They get no access to your other files or the network.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Explain or fix a formula",
+        "text": "Ask what a formula does, fix it, or describe the sum you need. A formula goes into the cell only when you press Put in Cell.",
+        "shot": null,
+        "ai": true
+      }
     ],
-    "privacy": "No network access. You choose the files it opens.",
+    "more": [
+      "Sort and filter",
+      "Frozen panes",
+      "Templates",
+      "PDF export",
+      "Printing",
+      "Thesaurus"
+    ],
+    "more_ai": [
+      "Runs on this computer by default"
+    ],
+    "privacy": "Cellmere has no network access, and neither do its macros.",
     "perms": {
       "network": false,
       "files": "Files you open with it",
       "devices": "Graphics"
     },
-    "shot": {
-      "id": "apps-cellmere-main",
-      "w": 2000,
-      "h": 1440,
-      "alt": "Cellmere with a small budget workbook open: a header row, rent and food costs, and a total with a formula in the formula bar."
-    },
+    "related": [
+      "quill",
+      "lectern"
+    ],
     "credit": ""
   },
   {
     "id": "lectern",
     "name": "Lectern",
-    "category": "Productivity",
-    "optional": true,
+    "category": "Office",
+    "group": "orbylis",
     "component": "org.orbylis.lectern",
-    "pitch": "A presentation app that opens and saves PowerPoint files. Early software.",
+    "early": true,
+    "headline": "Slides worth presenting.",
+    "pitch": "Open PowerPoint presentations, edit them and give the show.",
     "features": [
-      "Opens and saves PPTX and PPT presentations, and exports to PDF or prints.",
-      "Edit text, shapes, pictures, tables, charts and diagrams, with themes, layouts and backgrounds.",
-      "Slide shows with transitions, animations, video and audio, a presenter view with notes and a timer, and a pen, highlighter and laser pointer.",
-      "Comments, hyperlinks, spelling and a thesaurus.",
-      "Complex presentations may not look or behave exactly as they do in other presentation apps."
+      {
+        "title": "PowerPoint in and out",
+        "text": "Open and save PowerPoint presentations. Colourful templates, themes and layouts get you started.",
+        "shot": "app-lectern",
+        "ai": false
+      },
+      {
+        "title": "Give the show",
+        "text": "Transitions, animations, video and audio. Presenter view has your notes, a timer, a pen and a laser pointer.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Say “next slide”",
+        "text": "Run the show by voice. With dictation turned on, the words are recognised on this computer.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Ask builds the deck",
+        "text": "Ask can draft a deck, write speaker notes and translate it. You see each change and accept it first.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Pictures and music",
+        "text": "Make a picture for a slide, or quiet background music, from a description.",
+        "shot": null,
+        "ai": true
+      }
     ],
-    "privacy": "No network access. You choose the files it opens.",
+    "more": [
+      "Charts and diagrams",
+      "Outline view",
+      "Comments",
+      "Spelling",
+      "PDF export"
+    ],
+    "more_ai": [
+      "Runs on this computer by default"
+    ],
+    "privacy": "Lectern has no network access; the microphone is used only while voice control is on.",
     "perms": {
       "network": false,
       "files": "Files you open with it",
+      "devices": "Graphics; microphone for voice control"
+    },
+    "related": [
+      "quill",
+      "cellmere"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "porthole",
+    "name": "Porthole",
+    "category": "Internet",
+    "group": "orbylis",
+    "component": "org.orbylis.Porthole",
+    "early": false,
+    "headline": "Your other computer, right here.",
+    "pitch": "Use another computer's screen, keyboard and mouse in a window.",
+    "features": [
+      {
+        "title": "RDP and VNC",
+        "text": "Connect to computers that accept RDP or VNC. Porthole finds the ones on your Tailscale network, or you can add an address.",
+        "shot": "porthole-desktop",
+        "ai": false
+      },
+      {
+        "title": "Smooth hardware video",
+        "text": "Orbylis computers with Remote Control on, and computers running TailRemote, stream hardware-decoded video with sound.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Paired computers just connect",
+        "text": "Your paired Orbylis computers need no password. The remote screen is made to the size of your window.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Text clipboard",
+      "HDR between Orbylis computers",
+      "Certificate check for RDP",
+      "rdp:// and vnc:// links"
+    ],
+    "more_ai": [
+      "Agents can control it only if you allow"
+    ],
+    "privacy": "Porthole talks to the computers you connect to, and agents can drive it only after you turn that on.",
+    "perms": {
+      "network": null,
+      "files": "No access to your home folder",
+      "devices": "Graphics and sound"
+    },
+    "related": [
+      "orby",
+      "containers"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "atelier",
+    "name": "Atelier",
+    "category": "Create",
+    "group": "orbylis",
+    "component": "org.orbylis.Atelier",
+    "early": false,
+    "headline": "Describe it. See it.",
+    "pitch": "Make pictures and short videos from a description, on your own hardware.",
+    "features": [
+      {
+        "title": "Made on your computer",
+        "text": "Describe a picture and a model on this computer makes it. Nothing you type is uploaded.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Start from a picture",
+        "text": "Begin with a picture you have, or one you just made, and choose how far the new one moves away.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Short video clips",
+        "text": "Turn a description into a clip of 2, 4 or 6 seconds. It needs a capable graphics card and takes much longer than a picture.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Every picture keeps its words",
+        "text": "Pictures are saved in your Pictures folder with their description, ready to use again.",
+        "shot": null,
+        "ai": true
+      }
+    ],
+    "more": [
+      "Five shapes and sizes",
+      "Models download from inside the app",
+      "Needs AI turned on"
+    ],
+    "more_ai": [],
+    "privacy": "Atelier has no network access; it saves to Pictures/Atelier and opens only pictures you choose.",
+    "perms": {
+      "network": false,
+      "files": "Pictures/Atelier folder, and pictures you choose",
       "devices": "Graphics"
     },
-    "shot": null,
+    "related": [
+      "drift",
+      "lectern"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "drift",
+    "name": "Drift",
+    "category": "Create",
+    "group": "orbylis",
+    "component": "org.orbylis.Drift",
+    "early": false,
+    "headline": "Music that never ends.",
+    "pitch": "Endless tracks in the mood you pick, made on your computer.",
+    "features": [
+      {
+        "title": "Pick a station",
+        "text": "Lo-fi, Ambient, Deep focus, Synthwave, Jazz café, Piano, Acoustic, or Nature and calm. Or describe your own.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Always one more",
+        "text": "While a track plays, the next one is being made. Skip whenever you like.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Keep the ones you love",
+        "text": "Save a track to your Music folder. Media keys and the panel control playback.",
+        "shot": null,
+        "ai": true
+      }
+    ],
+    "more": [
+      "Waits for the charger on battery",
+      "Needs the music model",
+      "Needs AI turned on"
+    ],
+    "more_ai": [],
+    "privacy": "Drift has no network access and saves only to Music/Drift.",
+    "perms": {
+      "network": false,
+      "files": "Music/Drift folder",
+      "devices": "Sound and graphics"
+    },
+    "related": [
+      "atelier",
+      "music"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "cabinet",
+    "name": "Cabinet",
+    "category": "Create",
+    "group": "orbylis",
+    "component": "org.orbylis.Cabinet",
+    "early": false,
+    "headline": "Play. Then make your own.",
+    "pitch": "Small games in a sealed box, and a coding agent that builds new ones.",
+    "features": [
+      {
+        "title": "A sealed box for games",
+        "text": "Games run in a window with no network. They cannot send anything out.",
+        "shot": "app-cabinet",
+        "ai": true
+      },
+      {
+        "title": "Describe a game",
+        "text": "Say what you want to play and your coding agent builds it in its own folder.",
+        "shot": null,
+        "ai": true
+      },
+      {
+        "title": "Remix what is there",
+        "text": "Copy the included Snake game and change the copy. The original stays as it was.",
+        "shot": null,
+        "ai": true
+      }
+    ],
+    "more": [
+      "Your games live in one folder",
+      "Needs AI turned on"
+    ],
+    "more_ai": [
+      "Uses your coding agent"
+    ],
+    "privacy": "Games have no network and Cabinet sees only its own Cabinet folder; the coding agent that writes a game runs outside that box.",
+    "perms": {
+      "network": false,
+      "files": "Cabinet folder in your home",
+      "devices": "Graphics and sound"
+    },
+    "related": [
+      "atelier",
+      "code"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "marquee",
+    "name": "Marquee",
+    "category": "Family",
+    "group": "orbylis",
+    "component": "org.orbylis.Marquee",
+    "early": false,
+    "headline": "Video you can hand to a child.",
+    "pitch": "YouTube channels with no comments and no way out to the web.",
+    "features": [
+      {
+        "title": "Approved channels only",
+        "text": "A parent can limit it to chosen channels and playlists. Then there is no search and there are no suggestions.",
+        "shot": "family-marquee",
+        "ai": false
+      },
+      {
+        "title": "Follows Screen Time",
+        "text": "Playback stops when screen time ends, the app is blocked or the screen locks. A parent can also cap the volume and turn off skipping.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Voice search",
+        "text": "Say what you want to find. With dictation on, speech is recognised on the computer.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Follow channels and playlists",
+      "Strict search for restricted accounts",
+      "Optional YouTube sign-in",
+      "Not made by YouTube or Google"
+    ],
+    "more_ai": [],
+    "privacy": "Marquee connects to YouTube and Google, downloads the video tools it needs, and cannot read your home folder.",
+    "perms": {
+      "network": true,
+      "files": "No access to your home folder",
+      "devices": "Graphics and sound"
+    },
+    "related": [
+      "cabinet",
+      "videos"
+    ],
+    "credit": "Videos shown: Blender open movies by Blender Studio."
+  },
+  {
+    "id": "containers",
+    "name": "Containers",
+    "category": "Developer",
+    "group": "orbylis",
+    "component": "org.orbylis.containers",
+    "early": false,
+    "headline": "Podman you can see.",
+    "pitch": "See, start and stop your containers without memorising commands.",
+    "features": [
+      {
+        "title": "Everything in one window",
+        "text": "Containers, pods, images, volumes and networks. Start and stop them with a click.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Logs, usage and a shell",
+        "text": "Read logs, watch live resource use and open a terminal inside a container.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Run and deploy",
+        "text": "Run an image in a few clicks, deploy Kubernetes YAML and search registries.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Rootless Podman",
+      "Compose projects as groups",
+      "Aspire apps grouped",
+      "Not affiliated with Podman"
+    ],
+    "more_ai": [],
+    "privacy": "Containers talks to your own rootless Podman and uses the network to search registries; it has no access to your files.",
+    "perms": {
+      "network": true,
+      "files": "Podman's socket only",
+      "devices": "Graphics"
+    },
+    "related": [
+      "code",
+      "terminal"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "strata",
+    "name": "Strata",
+    "category": "System",
+    "group": "orbylis",
+    "component": "org.orbylis.strata",
+    "early": false,
+    "headline": "Undo for your home folder.",
+    "pitch": "Keep earlier versions of your files and get them back.",
+    "features": [
+      {
+        "title": "Snapshots on a schedule",
+        "text": "Turn on automatic snapshots to take them hourly, daily, weekly and when you sign in.",
+        "shot": "app-strata",
+        "ai": false
+      },
+      {
+        "title": "Browse the past",
+        "text": "Look through your home folder as it was. Restore a file you deleted or changed.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Roll it all back",
+        "text": "Return your whole home folder to an earlier snapshot at the next restart.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Snapshots are not a backup",
+      "Needs an encrypted home folder",
+      "Installed for everyone on the computer"
+    ],
+    "more_ai": [],
+    "privacy": "Strata has no network access; a system service it installs takes and restores the snapshots.",
+    "perms": {
+      "network": false,
+      "files": "Your home folder, through its own service",
+      "devices": "Graphics"
+    },
+    "related": [
+      "files",
+      "cabinet"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "android",
+    "name": "Android",
+    "category": "System",
+    "group": "orbylis",
+    "component": "org.orbylis.Android",
+    "early": false,
+    "headline": "Phone apps on the big screen.",
+    "pitch": "Optional Android apps that run alongside your other apps.",
+    "features": [
+      {
+        "title": "F-Droid built in",
+        "text": "Browse, search, install and update apps from the F-Droid store.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Bring your own",
+        "text": "Install APK files. Choose plain Android, or Android with Google apps and Google Play.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Your folders, your choice",
+        "text": "Android sees only the folders you share with it.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Parental controls apply",
+        "text": "Screen Time limits and the web filter reach into Android too.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "Off until you set it up",
+      "Erase it any time",
+      "Android is a trademark of Google LLC"
+    ],
+    "more_ai": [],
+    "privacy": "Android can use the network, and sees only the folders you share with it.",
+    "perms": {
+      "network": true,
+      "files": "Folders you share",
+      "devices": "Graphics"
+    },
+    "related": [
+      "marquee",
+      "software"
+    ],
+    "credit": ""
+  },
+  {
+    "id": "lighting",
+    "name": "Lighting",
+    "category": "Utilities",
+    "group": "orbylis",
+    "component": "org.orbylis.Lighting",
+    "early": false,
+    "headline": "Set the mood.",
+    "pitch": "Colours and effects for the lights on your keyboard, computer and accessories.",
+    "features": [
+      {
+        "title": "Colours and effects",
+        "text": "Choose solid colours or effects for every device at once, or one at a time.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Paint single keys",
+        "text": "Click or drag across a supported keyboard to colour individual keys.",
+        "shot": null,
+        "ai": false
+      },
+      {
+        "title": "Lights that follow the music",
+        "text": "Effects can pulse and dance with whatever is playing.",
+        "shot": null,
+        "ai": false
+      }
+    ],
+    "more": [
+      "OpenRGB underneath",
+      "Brightness",
+      "Also in System Settings"
+    ],
+    "more_ai": [],
+    "privacy": "Lighting has no network or file access; it works through a system service.",
+    "perms": {
+      "network": false,
+      "files": "None",
+      "devices": "Supported RGB lights"
+    },
+    "related": [
+      "cabinet",
+      "settings"
+    ],
     "credit": ""
   }
 ]

@@ -1,78 +1,48 @@
 ---
 title: 'Apps | Orbylis Desktop'
-description: 'The apps that come with Orbylis Desktop, more made by Orbylis in Software, and the full App Catalog.'
-layout: page
-h1: 'Apps'
-lead: 'Everyday apps from day one, games and more in Software, and each one says what it can access.'
+description: 'Mail, Photos, a browser, office apps, creative tools and games: the apps made for Orbylis Desktop, included or a click away.'
 ---
-<h2>Included</h2>
-<div class="grid appgrid">
-{%- for app in data.apps if not app.get("optional") %}
-  <article class="card">
-    <img src="/assets/icons/{{ app.id }}.svg" width="48" height="48" alt="">
-    <h3><a href="/apps/{{ app.id }}/">{{ app.name }}</a></h3>
-    <p>{{ app.pitch }}</p>
-    <span class="pill">{{ app.category }}</span>
-  </article>
-{%- endfor %}
-</div>
+{% from "macros.html" import frame, download_band %}
+{%- set filters = ["Media", "Internet", "Office", "Create", "Developer", "Family", "Utilities", "System"] %}
+  <main id="main" class="market apps">
+    <section class="splash">
+      <h1>Apps worth opening</h1>
+      <p class="lead">Everyday apps from day one, and more a click away in Software. Each one says what it can reach.</p>
+    </section>
 
-<p>Also included: Calculator, Tasks, Screenshot, Document Viewer, Fonts, Archive Manager and Keyring, plus System Monitor, Software and System Settings.</p>
+    <div class="featured">
+      {%- for id, shot in [("calendar", "app-calendar"), ("photos", "app-photos"), ("web", "app-web"), ("quill", "app-quill")] %}
+      {%- for app in data.apps if app.id == id %}
+      <a class="feature" href="/apps/{{ id }}/">
+        {%- if shot %}{{ frame(shot, app.name ~ " on Orbylis Desktop.") }}{% else %}<img class="bigicon" src="{{ app_icon(id) }}" width="128" height="128" alt="">{% endif %}
+        <span class="name"><img src="{{ app_icon(id) }}" width="32" height="32" alt=""> {{ app.name|e }}</span>
+        <span class="say">{{ app.headline|e }}</span>
+      </a>
+      {%- endfor %}
+      {%- endfor %}
+    </div>
 
-<h2>Also Available in Software</h2>
-<p>Made for Orbylis Desktop, and yours to add when you want them.</p>
-<div class="grid appgrid">
-{%- for app in data.apps if app.get("optional") %}
-  <article class="card">
-    <img src="/assets/icons/{{ app.id }}.svg" width="48" height="48" alt="">
-    <h3><a href="/apps/{{ app.id }}/">{{ app.name }}</a></h3>
-    <p>{{ app.pitch }}</p>
-    <span class="pill">{{ app.category }}</span>
-  </article>
-{%- endfor %}
-  <article class="card">
-    <img src="/assets/logo.svg" width="48" height="48" alt="">
-    <h3><a href="/apps/catalog/org.orbylis.ExtraCodecs/">Extra Codecs</a></h3>
-    <p>More audio and video formats, downloaded to your computer when you install it.</p>
-    <span class="pill">Media</span>
-  </article>
-</div>
+    <section aria-labelledby="all-h">
+      <h2 id="all-h">Every app</h2>
+      <div class="chips filterbar" role="group" aria-label="Filter apps by kind" hidden>
+        <button type="button" data-cat="" aria-pressed="true">All</button>
+        {%- for c in filters %}<button type="button" data-cat="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+      </div>
+      <ul class="tilegrid" id="apptiles">
+        <li data-cat="Utilities"><a href="/ai/orby/"><img src="{{ app_icon('orby') }}" width="56" height="56" alt="">Orby<small>Just ask your computer</small></a></li>
+        {%- for app in data.apps %}
+        <li data-cat="{{ app.category }}"><a href="/apps/{{ app.id }}/"><img src="{{ app_icon(app.id) }}" width="56" height="56" alt="">{{ app.name|e }}<small>{% if app.group == "included" %}Included{% else %}In Software{% endif %}</small></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
 
-<h2>For Games</h2>
-<p>Add them from Software. See <a href="/gaming/">Gaming</a>.</p>
-<div class="grid appgrid">
-  <article class="card">
-    <h3><a href="/apps/catalog/com.valvesoftware.Steam/">Steam</a></h3>
-    <p>Valve’s store and your Steam library.</p>
-    <span class="pill">Games</span>
-  </article>
-  <article class="card">
-    <h3><a href="/apps/catalog/net.lutris.Lutris/">Lutris</a></h3>
-    <p>Games from other stores and installers.</p>
-    <span class="pill">Games</span>
-  </article>
-  <article class="card">
-    <h3><a href="/apps/catalog/org.xodusgaming.nexus/">Nexus Launcher</a></h3>
-    <p>Unofficial launcher for Microsoft Store and PC Game Pass games.</p>
-    <span class="pill">Games</span>
-  </article>
-  <article class="card">
-    <h3><a href="/apps/catalog/org.orbylis.Lighting/">Lighting</a></h3>
-    <p>Colours and effects for RGB devices.</p>
-    <span class="pill">Hardware</span>
-  </article>
-</div>
-
-<h2>For Families</h2>
-<p>See <a href="/family/">Family safety</a>.</p>
-<div class="grid appgrid">
-  <article class="card">
-    <h3><a href="/apps/catalog/org.orbylis.Marquee/">Marquee</a></h3>
-    <p>Video a parent can hand to a child.</p>
-    <span class="pill">Media</span>
-  </article>
-</div>
-
-<h2>App Catalog</h2>
-<p>Browse every app in the Orbylis Apps source, with what each one can access.</p>
-<p><a class="btn" href="/apps/catalog/">Open the App Catalog</a></p>
+    <section class="banner reveal">
+      <div>
+        <h2>Looking for more?</h2>
+        <p>Browse every app in the Orbylis Apps source, with what each one can access. For games, see <a href="/gaming/">Gaming</a>.</p>
+      </div>
+      <a class="btn big" href="/apps/catalog/">Open the App Catalog</a>
+    </section>
+    {{ download_band() }}
+  </main>
+  <script src="/assets/apps-filter.js?v={{ data.v }}" defer></script>

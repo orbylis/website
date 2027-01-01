@@ -44,7 +44,7 @@ for f in OUT.rglob("*.html"):
         if not (d.is_file() or (d / "index.html").is_file()):
             errors.append(f"{f.relative_to(OUT)}: broken link {p}")
 # Screenshots must have two image pixels for every pixel they are shown at, or they look blurry.
-CONTENT_WIDTH = 1040
+CONTENT_WIDTH = 1200
 for f in OUT.rglob("*.html"):
     for tag in re.findall(r"<img\b[^>]*>", f.read_text()):
         width = re.search(r'\swidth="?(\d+)', tag)

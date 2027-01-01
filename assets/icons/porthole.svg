@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; SPDX-FileCopyrightText: 2026 Orbylis Desktop. From generate.py -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff394" stop-opacity="1"/><stop offset="0.25" stop-color="#ffe16b" stop-opacity="1"/><stop offset="0.65" stop-color="#f9c440" stop-opacity="1"/><stop offset="1" stop-color="#d48e15" stop-opacity="1"/></linearGradient>
+<linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ad5f00" stop-opacity="1"/><stop offset="1" stop-color="#ffe16b" stop-opacity="1"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d52bf" stop-opacity="1"/><stop offset="0.55" stop-color="#3689e6" stop-opacity="1"/><stop offset="1" stop-color="#8cd5ff" stop-opacity="1"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.12" stop-color="#fff" stop-opacity="0.24"/><stop offset="0.9" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.5" stop-color="#000" stop-opacity="0.6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="left" cx="1" cy="0.5" r="1"><stop offset="0" stop-opacity="0.6"/><stop offset="0.5" stop-opacity="0"/></radialGradient>
+<radialGradient id="right" cx="0" cy="0.5" r="1"><stop offset="0" stop-opacity="0.6"/><stop offset="0.5" stop-opacity="0"/></radialGradient>
+<clipPath id="glass"><circle cx="64" cy="65" r="36"/></clipPath>
+</defs>
+<g opacity="0.6"><rect x="30.2" y="113" width="67.6" height="10" fill="url(#floor)"/><rect x="25" y="113" width="5.2" height="10" fill="url(#left)"/><rect x="97.8" y="113" width="5.2" height="10" fill="url(#right)"/></g>
+<circle cx="64" cy="65" r="52" fill="url(#brass)"/>
+<circle cx="64" cy="65" r="52" fill="none" stroke="#804b00" stroke-opacity="0.8"/>
+<circle cx="64" cy="65" r="51" fill="none" stroke="url(#edge)"/>
+<circle cx="64" cy="65" r="39.58" fill="url(#bevel)"/>
+<g clip-path="url(#glass)">
+<rect x="28" y="29" width="72" height="72" fill="url(#sky)"/>
+<path d="M28 81.2C42.4 66.8 55 68.6 67.6 79.4S89.2 72.2 100 74V101H28Z" fill="#43d6b5"/>
+<path d="M28 92C44.2 81.2 60.4 83 74.8 90.92S92.8 87.32 100 84.8V101H28Z" fill="#0e9a83"/>
+<rect x="40" y="48" width="40" height="28" rx="3" fill="#000" opacity="0.15"/>
+<rect x="40" y="47" width="40" height="28" rx="3" fill="#fafafa"/>
+<path d="M40 55V50q0 -3 3 -3h34q3 0 3 3V55Z" fill="#d4d4d4"/>
+<circle cx="45" cy="51" r="1.5" fill="#555761"/>
+<rect x="45" y="60" width="23" height="3" rx="1.5" fill="#95a3ab"/>
+<rect x="45" y="67" width="16" height="3" rx="1.5" fill="#95a3ab"/>
+<path d="M70 64V88L76 82L80 91L86 88.5L82 80H90Z" transform="translate(0 1)" fill="#000" opacity="0.15"/>
+<path d="M70 64V88L76 82L80 91L86 88.5L82 80H90Z" fill="#fff" stroke="#273445" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M30.52 60.68C35.2 42.68 47.8 32.6 67.6 30.8C51.4 39.8 39.52 48.8 30.52 60.68Z" fill="#fff" opacity="0.3"/>
+</g>
+<circle cx="64" cy="65" r="36" fill="none" stroke="#002e99" stroke-opacity="0.6"/>
+<circle cx="104.65" cy="82.64" r="3" fill="#000" opacity="0.15"/>
+<circle cx="104.65" cy="81.84" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="80.84" cy="106.45" r="3" fill="#000" opacity="0.15"/>
+<circle cx="80.84" cy="105.65" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="47.16" cy="106.45" r="3" fill="#000" opacity="0.15"/>
+<circle cx="47.16" cy="105.65" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="23.35" cy="82.64" r="3" fill="#000" opacity="0.15"/>
+<circle cx="23.35" cy="81.84" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="23.35" cy="48.96" r="3" fill="#000" opacity="0.15"/>
+<circle cx="23.35" cy="48.16" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="47.16" cy="25.15" r="3" fill="#000" opacity="0.15"/>
+<circle cx="47.16" cy="24.35" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="80.84" cy="25.15" r="3" fill="#000" opacity="0.15"/>
+<circle cx="80.84" cy="24.35" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+<circle cx="104.65" cy="48.96" r="3" fill="#000" opacity="0.15"/>
+<circle cx="104.65" cy="48.16" r="3" fill="url(#brass)" stroke="#ad5f00" stroke-width="1"/>
+</svg>

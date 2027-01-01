@@ -3,7 +3,7 @@
 Everything used in screenshots is free to reuse. Credits are repeated on `/credits/` and the relevant app page.
 
 - **Photos:** public-domain images from the NASA Image and Video Library (images.nasa.gov), downloaded with its
-  public API. Photo dates are set to autumn 2026 so the timeline fills in. IDs are the file names in `~/Pictures`.
+  public API, into `~/Pictures`, where the file names are the NASA IDs.
 - **Music:** Kevin MacLeod (incompetech.com), licensed CC BY 4.0. Tracks: Sneaky Snitch, Monkeys Spinning Monkeys,
   Wallpaper, Carefree, Fluffing a Duck, Local Forecast - Elevator, Pixel Peeker Polka - faster, Scheming Weasel faster,
   Investigations, Life of Riley, Bossa Antigua. Tags are left as published.

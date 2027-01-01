@@ -1,0 +1,56 @@
+---
+title: 'Make it yours | Orbylis Desktop'
+description: 'Three themes, panel plugins, built-in weather, tiling, casting and more: the Orbylis Desktop, made yours.'
+---
+{% from "macros.html" import frame, band, download_band %}
+  <main id="main" class="market desktoppage">
+    <section class="splash">
+      <p class="kicker">The desktop</p>
+      <h1>Make it yours</h1>
+      <p class="lead">Gorgeous out of the box, and happy to change.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a></p>
+    </section>
+    <section class="switcher centered reveal" aria-labelledby="looks-h">
+      <p class="kicker">Three looks</p>
+      <h2 id="looks-h">Pick one. Everything follows.</h2>
+      <p class="lead">Each theme brings its own wallpaper, and title bars and apps change with it.</p>
+      <input type="radio" name="theme" id="t-watson" checked aria-label="Watson">
+      <input type="radio" name="theme" id="t-glass" aria-label="Stained Glass">
+      <input type="radio" name="theme" id="t-tokyo" aria-label="Tokyo">
+      <div class="chips"><label for="t-watson">Watson</label><label for="t-glass">Stained Glass</label><label for="t-tokyo">Tokyo</label></div>
+      <div class="panes">
+        <div class="p-watson">{{ frame("theme-watson", "The Watson theme.") }}<p class="fine">Calm, clean and familiar.</p></div>
+        <div class="p-glass">{{ frame("theme-stained-glass", "The Stained Glass theme.") }}<p class="fine">Translucent headers, sidebars and menus, tinted with your colour.</p></div>
+        <div class="p-tokyo">{{ frame("theme-tokyo", "The Tokyo theme.") }}<p class="fine">Solid, square and Tokyo Night coloured.</p></div>
+      </div>
+    </section>
+{% call band("Make it yours", "Colour, light and dark", "appearance", "Appearance settings in Orbylis Desktop.", tint=true) %}
+<p>Dark style on a schedule, a row of accent colours or one picked from your wallpaper, window buttons on the side you like, and your own photos behind it all.</p>
+{% endcall %}
+    <section class="cards reveal" aria-labelledby="plug-h">
+      <h2 id="plug-h">Panel plugins</h2>
+      <div class="grid">
+        <article class="card"><h3>Add to your panel</h3><p>Install Omarchy bar plugins from Software. They follow your light or dark style, accent and theme. They are made by other people for Omarchy, and not all of them work here.</p></article>
+        <article class="card"><h3>Kept in a box</h3><p>Each runs in its own sandbox with no network by default. It gets more only with your permission, and an update that asks for more waits for you.</p></article>
+      </div>
+    </section>
+{% call band("Weather, built in", "Look up before you head out", "weather-forecast", "The weather forecast in the panel, for Atlanta.") %}
+<p>The forecast sits next to your clock. In the US you also get severe-weather alerts and live radar from the National Weather Service.</p>
+{% endcall %}
+    <section class="centered reveal">{{ frame("weather-radar", "Live weather radar over Atlanta.") }}<p class="fine">Radar in the panel covers the US and its territories.</p></section>
+    <section class="cards reveal" aria-labelledby="built-h">
+      <h2 id="built-h">Built in, and then some</h2>
+      <div class="grid">
+        <article class="card"><h3>Tiling and multitasking</h3><p>Press Super+Y to tile a workspace, set gaps, and use hot corners and the multitasking view.</p></article>
+        <article class="card"><h3>Home Screen</h3><p>Rather have your apps on the desktop, with folders? Switch to it.</p></article>
+        <article class="card"><h3>Cast and AirPlay</h3><p>Send sound or your screen to a Chromecast, play sound to AirPlay speakers, or let your phone play through your computer.</p></article>
+        <article class="card"><h3>Better sound</h3><p>An equalizer and bass boost in Sound settings.</p></article>
+        <article class="card"><h3>PIN sign-in</h3><p>Sign in with 4 to 12 digits. Your password keeps working.</p></article>
+        <article class="card"><h3>Passkeys</h3><p>Passkeys work in Web and are kept in your Keyring. One optional paid extra: Mauborgne Cloud Backup &amp; Sync, $10 a year.</p></article>
+        <article class="card"><h3>Lights and controllers</h3><p>Colour effects for RGB gear, a live test page for game controllers, and battery and buttons for Logitech mice and keyboards.</p></article>
+        <article class="card"><h3>Android apps</h3><p>Add Android from Software, with the F-Droid store built in. Parental controls apply.</p></article>
+        <article class="card"><h3>Your apps in the panel</h3><p>Apps that use tray icons have them in the panel.</p></article>
+      </div>
+    </section>
+    {{ download_band() }}
+  </main>

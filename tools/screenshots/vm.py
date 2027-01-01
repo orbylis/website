@@ -28,6 +28,8 @@ WIDTH, HEIGHT = 3840, 2160
 SSH_PORT = os.environ.get("SSH_PORT", "2298")
 UNIT = os.environ.get("UNIT", "orbylis-shots-vm")
 ISO = os.environ.get("ISO")
+MEMORY = os.environ.get("MEMORY", "8G")
+EXTRA = os.environ.get("QEMU_EXTRA", "").split()  # such as -vnc, for a second VM to connect to
 FIRMWARE = "/usr/share/edk2/ovmf"
 SHIFTED = {"_": "minus", ":": "semicolon", "|": "backslash", '"': "apostrophe", "*": "8", "$": "4", "~": "grave_accent",
            ">": "dot", "&": "7", "(": "9", ")": "0", "<": "comma", "{": "bracket_left", "}": "bracket_right",
@@ -101,10 +103,13 @@ def start():
     # systemd credentials passed over SMBIOS give root an SSH key and start sshd, without changing the image
     credentials = [
         f"io.systemd.credential.binary:ssh.authorized_keys.root={public}",
-        "io.systemd.credential:systemd.extra-unit.shots-sshd.service=[Service]\nExecStart=/usr/bin/systemctl start sshd.service",
+        # The image's firewall closes ssh to the local network; this guest is only reachable from this computer
+        "io.systemd.credential:systemd.extra-unit.shots-sshd.service=[Unit]\nAfter=firewalld.service\n"
+        "[Service]\nType=oneshot\nExecStart=/usr/bin/systemctl start sshd.service\n"
+        "ExecStart=-/usr/bin/firewall-cmd --add-service=ssh",
         "io.systemd.credential:systemd.unit-dropin.multi-user.target=[Unit]\nWants=shots-sshd.service",
     ]
-    command = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "8", "-m", "8G", "-machine", "q35",
+    command = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "8", "-m", MEMORY, "-machine", "q35",
                "-drive", f"if=pflash,format=qcow2,readonly=on,file={FIRMWARE}/OVMF_CODE_4M.qcow2",
                "-drive", f"if=pflash,format=qcow2,file={variables}",
                "-drive", f"file={disk},if=virtio,discard=unmap",
@@ -114,6 +119,7 @@ def start():
                "-device", "qemu-xhci", "-device", "usb-tablet",
                "-device", f"virtio-vga,xres={WIDTH},yres={HEIGHT},max_outputs=1",
                "-display", "none", "-serial", f"file:{VMDIR}/serial.log", "-qmp", f"unix:{VMDIR}/qmp.sock,server,nowait"]
+    command += EXTRA
     if ISO:
         command += ["-cdrom", ISO, "-boot", "d"]
         # The installer has no shell to run fixtures/hidpi.sh in, so scale it before its session starts

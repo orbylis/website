@@ -1,16 +1,20 @@
 {
   "main": [
     {
-      "title": "Why Orbylis",
-      "href": "/why/"
+      "title": "Desktop",
+      "href": "/desktop/"
     },
     {
-      "title": "Security",
-      "href": "/security/"
+      "title": "AI",
+      "href": "/ai/"
     },
     {
-      "title": "Privacy",
-      "href": "/privacy/"
+      "title": "Apps",
+      "href": "/apps/"
+    },
+    {
+      "title": "Devices",
+      "href": "/devices/"
     },
     {
       "title": "Gaming",
@@ -21,16 +25,12 @@
       "href": "/family/"
     },
     {
+      "title": "Privacy",
+      "href": "/privacy/"
+    },
+    {
       "title": "Developers",
       "href": "/developers/"
-    },
-    {
-      "title": "Apps",
-      "href": "/apps/"
-    },
-    {
-      "title": "Learn",
-      "href": "/basics/"
     }
   ],
   "cta": {
@@ -43,8 +43,16 @@
       "href": "https://github.com/orbylis"
     },
     {
-      "title": "Features",
-      "href": "/features/"
+      "title": "Why Orbylis",
+      "href": "/why/"
+    },
+    {
+      "title": "Security",
+      "href": "/security/"
+    },
+    {
+      "title": "Learn",
+      "href": "/basics/"
     },
     {
       "title": "Get Help",

@@ -1,0 +1,59 @@
+---
+title: 'AI on your terms | Orbylis Desktop'
+description: 'AI that runs on your own computer if you like, asks before it changes anything, and turns off with one switch.'
+---
+{% from "macros.html" import frame, band, download_band %}
+  <main id="main" class="market aipage">
+    <section class="splash">
+      <p class="kicker">AI on your terms</p>
+      <h1>Helpful when you want it. Gone when you don&rsquo;t.</h1>
+      <p class="lead">Ask, write and make things, on your own computer or with your own account. One switch turns it off.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a> <a class="btn big ghost" href="/ai/orby/">Meet Orby</a></p>
+    </section>
+{% call band("First, the off switch", "Don&rsquo;t want AI? Turn it off", "ai-switch", "AI Settings with the single switch turned off.", tint=true) %}
+<p>One switch in System Settings turns AI features off in apps and on the desktop, for your account. Orby, the coding agent, their shortcuts and the Ask buttons all go, and no app can reach a model.</p>
+<p>Dictation has its own switch, and AI apps are still listed in Software.</p>
+{% endcall %}
+{% call band("Where it runs", "On your computer, unless you say otherwise", "ai-models", "The Models page of AI Settings.", flip=true) %}
+<p>Download a model and what you ask it stays on your computer. A stronger computer of your own can do the work instead.</p>
+<p>Or add your own Claude, OpenAI, Gemini or Grok account. Nothing is sent until an app asks and you agree.</p>
+{% endcall %}
+    <section class="cards reveal" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask, right where you are</h2>
+      <div class="grid">
+        <article class="card"><h3>In your browser</h3><p>Ask about the page, summarise it, pull out the key points or have a selection explained.</p></article>
+        <article class="card"><h3>In your mail</h3><p>Search in plain words and get replies drafted. You press send. The AI Inbox, off until you turn it on, sorts your last week into to-dos and topics.</p></article>
+        <article class="card"><h3>In your documents</h3><p>Ask in Quill rewrites a selection, Cellmere explains a formula, and Lectern builds slides and speaker notes.</p></article>
+        <article class="card"><h3>In your terminal</h3><p>Ask about the output in front of you.</p></article>
+        <article class="card"><h3>While you code</h3><p>Code suggests whole lines as you type.</p></article>
+        <article class="card"><h3>By voice</h3><p>Press Super+V to dictate into any app. Speech is turned into text on your computer.</p></article>
+      </div>
+    </section>
+    <section class="cards reveal" aria-labelledby="make-h">
+      <h2 id="make-h">Make things</h2>
+      <div class="grid">
+        <article class="card"><h3>Atelier</h3><p>Describe a picture and it is made on your own computer. <a class="more" href="/apps/atelier/">Atelier &rarr;</a></p></article>
+        <article class="card"><h3>Drift</h3><p>Endless music made on your computer, from Lo-fi to Jazz caf&eacute;. <a class="more" href="/apps/drift/">Drift &rarr;</a></p></article>
+        <article class="card"><h3>Cabinet</h3><p>Describe a little game and a coding agent builds it. <a class="more" href="/apps/cabinet/">Cabinet &rarr;</a></p></article>
+      </div>
+    </section>
+{% call band("You stay in charge", "Nothing changes without your say", "ai-settings", "AI Settings in Orbylis Desktop.", tint=true) %}
+<p>An app&rsquo;s AI reads and suggests on its own. Anything that changes something asks first, unless you allow it. Set each tool to Allow, Ask or Never.</p>
+<p>No app tool can send mail, buy something or run commands.</p>
+{% endcall %}
+    <section class="cards reveal" aria-labelledby="agent-h">
+      <h2 id="agent-h">Coding agents, if you want them</h2>
+      <div class="grid">
+        <article class="card"><h3>Your choice of agent</h3><p>Claude Code, Codex, Gemini CLI, GitHub Copilot and more, installed only when you ask. They use their maker&rsquo;s cloud unless you point them at a local model.</p></article>
+        <article class="card"><h3>Always in sight</h3><p>The panel shows a running agent and its usage limits, with a Stop button.</p></article>
+        <article class="card"><h3>They know this computer</h3><p>Agents are taught how to change a setting, find a crash, make an app or a game and report a bug.</p></article>
+      </div>
+    </section>
+    <section class="centered reveal">
+      <p class="kicker">Meet the assistant</p>
+      <h2>Orby: just ask</h2>
+      <p class="lead">Type or talk, and your computer answers.</p>
+      <p><a class="btn big" href="/ai/orby/">Meet Orby</a></p>
+    </section>
+    {{ download_band() }}
+  </main>

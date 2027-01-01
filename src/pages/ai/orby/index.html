@@ -1,0 +1,59 @@
+---
+title: 'Orby, the voice assistant | Orbylis Desktop'
+description: 'Orby is the assistant built into Orbylis Desktop: type or talk, set timers, find files, draft mail and run your computer.'
+---
+{% from "macros.html" import frame, band, download_band %}
+  <main id="main" class="market orbypage">
+    <section class="splash">
+      <p class="kicker">Orby</p>
+      <h1>Just ask your computer</h1>
+      <p class="lead">Press Super+Space and type, or talk to it. Orby answers out loud and gets things done.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a></p>
+    </section>
+{% call band("Type it", "Super+Space, and ask", "orby-answer", "Orby answering a typed question.", tint=true) %}
+<p>Ask for the weather, a timer, a file or a free hour on Friday. Orby does it, and shows you what it did.</p>
+{% endcall %}
+    <section class="centered reveal">
+      <p class="kicker">Or just say it</p>
+      <h2>Hold a key and talk</h2>
+      <p class="lead">Hold Super+Alt+V, or turn on &ldquo;Hey Orby&rdquo; and say it. Speech is recognised and spoken on your computer.</p>
+      <div class="trio">
+        <div>{{ frame("orby-voice-listening", "Orby\u2019s voice overlay listening.") }}<h3>Listening</h3></div>
+        <div>{{ frame("orby-voice-thinking", "Orby\u2019s voice overlay thinking.") }}<h3>Thinking</h3></div>
+        <div>{{ frame("orby-voice-speaking", "Orby\u2019s voice overlay answering.") }}<h3>Answering</h3></div>
+      </div>
+    </section>
+    <section class="centered reveal" aria-labelledby="say-h">
+      <h2 id="say-h">Things to say</h2>
+      <ul class="says">
+        <li>&ldquo;What&rsquo;s the weather this weekend?&rdquo;</li>
+        <li>&ldquo;Set a timer for ten minutes&rdquo;</li>
+        <li>&ldquo;Remind me at 5 to call Sam&rdquo;</li>
+        <li>&ldquo;Turn the volume down&rdquo;</li>
+        <li>&ldquo;Next song&rdquo;</li>
+        <li>&ldquo;Open Calendar&rdquo;</li>
+        <li>&ldquo;Turn on Night Light&rdquo;</li>
+        <li>&ldquo;When am I free on Friday?&rdquo;</li>
+        <li>&ldquo;Add milk to my tasks&rdquo;</li>
+        <li>&ldquo;Find the PDF about the lease&rdquo;</li>
+        <li>&ldquo;Draft a reply to Sam&rdquo;</li>
+        <li>&ldquo;Hey Orby, take dictation&rdquo;</li>
+      </ul>
+    </section>
+    <section class="cards reveal" aria-labelledby="can-h">
+      <h2 id="can-h">What Orby can do</h2>
+      <div class="grid">
+        <article class="card"><h3>Run the computer</h3><p>Volume, music, opening apps, lock and suspend, Dark style, Do Not Disturb, Night Light, brightness, Wi-Fi and Bluetooth.</p></article>
+        <article class="card"><h3>Keep your time</h3><p>Timers and reminders, which still reach you with Orby closed. Calendar events, free time and tasks.</p></article>
+        <article class="card"><h3>Find and write</h3><p>Finds and reads files in the folders you choose. Searches mail and drafts replies for you to send.</p></article>
+        <article class="card"><h3>Look things up</h3><p>Weather, and severe-weather alerts in the US. Web search through DuckDuckGo.</p></article>
+        <article class="card"><h3>Take dictation</h3><p>Say &ldquo;Hey Orby, take dictation&rdquo; and it types into the app you were in.</p></article>
+      </div>
+    </section>
+{% call band("Careful by design", "Yours, and on your side", "orby-settings", "The Orby page in AI Settings.", tint=true) %}
+<p>Adding an event or changing a setting shows you a card to accept first. Changes that can&rsquo;t be undone, or that follow text from outside, ask first.</p>
+<p>&ldquo;Hey Orby&rdquo; is off until you turn it on. Cloud models get none of your files, mail or calendar unless you switch sharing on. With AI off, there is no Orby.</p>
+<p>Orby needs a model: download one in AI Settings, or use a paired computer or your own cloud account.</p>
+{% endcall %}
+    {{ download_band() }}
+  </main>

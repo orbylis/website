@@ -12,10 +12,6 @@ Pages live in src/pages/ as .md or .html files with YAML front matter:
 `foo.md` becomes /foo/, `foo/index.md` becomes /foo/ too, `index.md` is the
 home page. Jinja2 runs over every page body, so pages can use {{ data.* }}.
 Static files (assets/, CNAME, downloads.json, favicon.svg) are copied as is.
-
-{{ example("first-app/meson.build", "meson") }} puts a file of examples/ on a page, so that the
-code shown is the code that is built. The design guidelines are also written as plain Markdown
-(/developers/hig.md), listed in /llms.txt, for AI tools.
 """
 import hashlib
 import html as html_lib
@@ -29,6 +25,7 @@ from pathlib import Path
 import jinja2
 import markdown
 import yaml
+from PIL import Image
 
 import catalog
 import packages
@@ -39,31 +36,27 @@ OUT = ROOT / "_site"
 STATIC = ["assets", "CNAME", "downloads.json", "favicon.svg"]
 TAGS = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S)
 FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
-HIG = SRC / "pages" / "developers" / "hig" / "index.md"
-HIG_PREAMBLE = ("# Orbylis Desktop Human Interface Guidelines\n\n"
-                "Follow these when designing or reviewing GTK 4 and Granite 9 apps for Orbylis Desktop. "
-                "This document is complete on its own.\n")
+DOCS = "https://docs.orbylis.org"
 
 
-def example(name, language):
-    """A file of examples/ as a fenced code block."""
-    text = (ROOT / "examples" / name).read_text().rstrip("\n")
-    return f"~~~{language}\n{text}\n~~~"
-
-
-def plain_markdown(body, origin):
-    """The guidelines without what only makes sense on the web page."""
-    body = re.sub(r'<p class="web-only">.*?</p>\n?', "", body, flags=re.S)
-    body = re.sub(r"^\[TOC\]\n", "", body, flags=re.M)
-    body = re.sub(r"[ \t]*\{:[^}\n]*\}$", "", body, flags=re.M)
-    body = re.sub(r"\]\((/[^)]*)\)", lambda m: f"]({origin}{m.group(1)})", body)
-    return HIG_PREAMBLE + "\n" + re.sub(r"\n{3,}", "\n\n", body).strip() + "\n"
+def shot_info(name):
+    """Which files assets/shots/ has for a screenshot, and its 2x size; None when there are none."""
+    found = {}
+    for theme in ("light", "dark"):
+        files = [ROOT / "assets" / "shots" / f"{name}-{theme}-{scale}.webp" for scale in ("1x", "2x")]
+        if all(f.is_file() for f in files):
+            with Image.open(files[1]) as image:
+                found[theme] = image.size
+    if not found:
+        return None
+    width, height = found.get("light") or found["dark"]
+    return {"themes": sorted(found), "w": width // 2, "h": height // 2}
 
 
 def load_data():
     d = {p.stem: json.loads(p.read_text()) for p in sorted((SRC / "data").glob("*.json"))}
     h = hashlib.md5()
-    for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js", "get.js", "packages.js"):
+    for f in ("site.css", "apps-filter.js", "catalog.js", "open-in-software.js", "get.js", "packages.js"):
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
     d["origin"] = "https://orbylis.org"
@@ -85,6 +78,28 @@ def url_for(rel: Path) -> str:
     if parts[-1] == "index":
         parts.pop()
     return "/" + "/".join(parts) + ("/" if parts else "")
+
+
+def redirect_stub(out_dir, url, target, origin):
+    """A page that only sends the reader on, for an address that moved. It keeps the part after #."""
+    absolute = target if "://" in target else origin + target
+    dest = out_dir / url.lstrip("/") / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+                    f'<title>Moved from {url} | Orbylis Desktop</title>'
+                    f'<meta name="description" content="This page moved to {target}.">'
+                    f'<script>location.replace({json.dumps(target)} + location.hash)</script>'
+                    f'<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>'
+                    f'<link rel="canonical" href="{absolute}"></head>'
+                    f'<body><h1>This page has moved</h1><p><a href="{target}">Continue</a></p></body></html>\n')
+
+
+def app_icon(app_id):
+    """The app's own icon in assets/icons/, or the Orbylis mark when there is none."""
+    for ext in ("svg", "png"):
+        if (ROOT / "assets" / "icons" / f"{app_id}.{ext}").is_file():
+            return f"/assets/icons/{app_id}.{ext}"
+    return "/assets/logo.svg"
 
 
 def get_pages(env, data, listed, out):
@@ -109,7 +124,10 @@ def main():
         autoescape=False, keep_trailing_newline=True,
         undefined=jinja2.StrictUndefined,
     )
-    env.globals["example"] = example
+    env.globals["shot_info"] = shot_info
+    env.globals["app_icon"] = app_icon
+    # PREVIEW=1 marks the screenshots still to be taken. A published build leaves them out.
+    env.globals["preview"] = bool(os.environ.get("PREVIEW"))
     md = markdown.Markdown(extensions=["extra", "toc", "sane_lists", "codehilite"],
                            extension_configs={"codehilite": {"guess_lang": False, "css_class": "highlight"}})
     if OUT.exists():
@@ -139,6 +157,9 @@ def main():
         rel = f.relative_to(SRC / "pages")
         meta, body = split(f.read_text())
         url = url_for(rel)
+        if meta.get("redirect"):
+            redirect_stub(out_dir=OUT, url=url, target=meta["redirect"], origin=data["origin"])
+            continue
         page = {"url": url, "title": "", "description": "", "h1": "", "lead": "", "pill": "", "back": False, "section": "", **meta}
         ctx = {"page": page, "nav": data["nav"], "data": data}
         body = env.from_string(body).render(**ctx)
@@ -163,12 +184,12 @@ def main():
             entries.append((url, page["title"], page["description"], body))
     # One page per app, from src/templates/app.html and src/data/apps.json.
     apps = data["apps"]
-    for i, app in enumerate(apps):
+    by_id = {a["id"]: a for a in apps}
+    for app in apps:
         url = f"/apps/{app['id']}/"
-        page = {"url": url, "title": f"{app['name']} | Orbylis Desktop", "description": app["pitch"],
+        page = {"url": url, "title": f"{app['name']} | Orbylis Desktop", "description": html_lib.escape(app["pitch"]),
                 "h1": "", "lead": "", "pill": "", "back": False, "section": ""}
-        ctx = {"page": page, "nav": data["nav"], "data": data, "app": app,
-               "prev": apps[i - 1], "next": apps[(i + 1) % len(apps)]}
+        ctx = {"page": page, "nav": data["nav"], "data": data, "app": app, "by_id": by_id}
         dest = OUT / "apps" / app["id"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         html = env.get_template("app.html").render(**ctx)
@@ -224,18 +245,16 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{origin}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n")
-    guidelines = plain_markdown(split(HIG.read_text())[1], origin)
-    (OUT / "developers" / "hig.md").write_text(guidelines)
+    # Developer documentation moved to docs.orbylis.org. Tools that still ask for the old files are told where.
+    (OUT / "developers" / "hig.md").write_text(f"# Moved\n\nThe guidelines are now at {DOCS}/hig.md\n")
     (OUT / "llms.txt").write_text(
         "# Orbylis Desktop\n\n> A Linux desktop. Apps for it are GTK 4 and Granite 9 Flatpaks.\n\n"
         "## App development\n\n"
-        f"- [Human Interface Guidelines]({origin}/developers/hig.md): how apps should look and behave\n"
-        f"- [Building apps]({origin}/developers/apps/): the SDK, building, guides and publishing\n")
+        f"- [Developer documentation]({DOCS}/llms.txt): guidelines, guides and API reference\n")
     index = []
     for u, title, desc, body in entries:
         text = re.sub(r"\s+", " ", html_lib.unescape(TAGS.sub(" ", body))).strip()
-        limit = 20000 if u.startswith("/developers/") else 4000  # reference pages are long
-        index.append({"u": u, "t": title.split(" | ")[0], "d": desc, "x": text[:limit]})
+        index.append({"u": u, "t": title.split(" | ")[0], "d": desc, "x": text[:4000]})
     (OUT / "search-index.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     print(f"built {count} pages into {OUT}")
 

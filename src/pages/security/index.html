@@ -6,7 +6,7 @@ pill: 'Solid and secure'
 h1: 'A Linux base that is hard to break'
 lead: 'The system arrives as one signed piece, stays read-only, and can go back to what worked before.'
 ---
-{% from "macros.html" import feature, limits %}
+{% from "macros.html" import feature %}
 {% call feature("Read-only and signed") %}
 <p>The root of the system is mounted read-only, so programs can't quietly change it. It only changes when a new system image is installed.</p>
 <p>System images and installer checksums are signed with Sigstore, and you can <a href="/download/">check them yourself</a>.</p>
@@ -38,4 +38,3 @@ lead: 'The system arrives as one signed piece, stays read-only, and can go back 
 <p>Orbylis Desktop is built from Fedora's packages, with Mesa graphics drivers and firmware included. The whole system is developed in public on <a href="https://github.com/orbylis">GitHub</a>.</p>
 <p>To report a vulnerability, open a private security advisory there.</p>
 {% endcall %}
-{{ limits("security") }}

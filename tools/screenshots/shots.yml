@@ -5,13 +5,9 @@ display: {resolution: 3840x2160, scale: 2}
 shots:
   hero-menu:           {page: /, themes: [light, dark], note: also the source of assets/og.png}
   home-updates:        {page: /, themes: [light, dark]}
-  home-quick-settings: {page: /, themes: [light, dark]}
-  home-welcome:        {page: /, themes: [light, dark]}
   home-software:       {page: /, themes: [light, dark]}
   home-verify:         {page: /, themes: [light, dark]}
-  home-screen:         {page: /, themes: [light, dark]}
   gaming-menu:         {page: /gaming/, themes: [light, dark]}
-  gaming-menu-card:    {page: /, themes: [light, dark], note: crop of gaming-menu}
   gaming-software-steam:  {page: /gaming/, themes: [light, dark], note: cropped above the store's own game pictures}
   gaming-software-lutris: {page: /gaming/, themes: [light, dark], note: cropped above the store's own game pictures}
   gaming-software-nexus:  {page: /gaming/, themes: [light, dark], note: cropped above the store's own game pictures}
@@ -27,8 +23,6 @@ shots:
   privacy-location:    {page: /privacy/, themes: [light, dark]}
   firewall:            {page: /security/, themes: [light, dark]}
   home-developers:     {page: /, themes: [light, dark]}
-  home-connected:      {page: /, themes: [light, dark], note: fake accounts}
-  home-keyring:        {page: /, themes: [light, dark], note: fictional entries}
   updates-status:      {page: /security/, themes: [light, dark]}
   firstrun-account:    {page: /basics/first-steps/, themes: [light]}
   onboarding:          {page: /basics/first-steps/, themes: [light, dark]}
@@ -37,16 +31,43 @@ shots:
   tailscale-settings:  {page: /basics/tailscale/, themes: [light, dark], note: fake tailnet}
   files-connected:     {page: /basics/cloud-drives/, themes: [light, dark], note: fake accounts}
   keyring:             {page: /basics/passwords/, themes: [light, dark], note: fictional entries}
-  apps-calendar-main:  {page: /apps/calendar/, themes: [dark]}
   apps-code-main:      {page: /apps/code/, themes: [dark]}
-  apps-cellmere-main:  {page: /apps/cellmere/, themes: [dark]}
-  apps-files-main:     {page: /apps/files/, themes: [dark]}
-  apps-maps-main:      {page: /apps/maps/, themes: [dark]}
-  apps-quill-main:     {page: /apps/quill/, themes: [dark]}
   apps-terminal-main:  {page: /apps/terminal/, themes: [dark]}
-  apps-web-main:       {page: /apps/web/, themes: [dark]}
   # Not retaken in the 2026-12-07 round (they need the downloaded sample media in SOURCES.md)
-  apps-music-main:     {page: /apps/music/, themes: [dark]}
-  apps-music-detail:   {page: /apps/music/, themes: [dark]}
-  apps-photos-main:    {page: /apps/photos/, themes: [dark]}
-  apps-videos-main:    {page: /apps/videos/, themes: [dark]}
+  # The 2027 redesign, from release 2027.01.01-6487. Anywhere a place shows, it is Atlanta, GA.
+  theme-watson:          {page: /, themes: [light, dark]}
+  theme-stained-glass:   {page: /, themes: [light, dark], note: "blur does not render without a GPU"}
+  theme-tokyo:           {page: /, themes: [light, dark]}
+  ai-switch:             {page: /, themes: [light, dark], note: "the switch off"}
+  ai-settings:           {page: /ai/, themes: [light, dark]}
+  ai-models:             {page: /ai/, themes: [light, dark]}
+  orby-settings:         {page: /ai/orby/, themes: [light, dark]}
+  orby-answer:           {page: /ai/orby/, themes: [light, dark], note: "real local model"}
+  orby-voice-listening:  {page: /ai/orby/, themes: [light, dark]}
+  orby-voice-thinking:   {page: /ai/orby/, themes: [light, dark]}
+  orby-voice-speaking:   {page: /, themes: [light, dark]}
+  porthole-desktop:      {page: /, themes: [light, dark], note: "a second VM over VNC"}
+  weather-forecast:      {page: /desktop/, themes: [light, dark], note: "Atlanta, GA"}
+  weather-radar:         {page: /desktop/, themes: [light, dark], note: "Atlanta, GA"}
+  appearance:            {page: /desktop/, themes: [light, dark]}
+  app-calendar:          {page: /apps/calendar/, themes: [light, dark]}
+  app-web:               {page: /apps/web/, themes: [light, dark], note: "Wikipedia article Moon, CC BY-SA 4.0"}
+  app-code:              {page: /apps/code/, themes: [light, dark]}
+  app-quill:             {page: /apps/quill/, themes: [light, dark]}
+  app-cellmere:          {page: /apps/cellmere/, themes: [light, dark]}
+  app-lectern:           {page: /apps/lectern/, themes: [light, dark]}
+  app-maps:              {page: /apps/maps/, themes: [light, dark], note: "Atlanta, GA"}
+  app-monitor:           {page: /apps/monitor/, themes: [light, dark]}
+  app-archives:          {page: /apps/archives/, themes: [light, dark]}
+  app-fonts:             {page: /apps/fonts/, themes: [light, dark]}
+  app-keyring:           {page: /apps/keyring/, themes: [light, dark]}
+  app-cabinet:           {page: /apps/cabinet/, themes: [light, dark]}
+  app-calculator:        {page: /apps/calculator/, themes: [light, dark]}
+  app-settings:          {page: /apps/settings/, themes: [light, dark]}
+  app-photos:            {page: /apps/photos/, themes: [dark], note: "NASA public-domain images; dark in both styles"}
+  app-music:             {page: /apps/music/, themes: [light, dark]}
+  app-music-search:      {page: /apps/music/, themes: [light, dark]}
+  app-videos:            {page: /apps/videos/, themes: [light], note: "Big Buck Bunny"}
+  app-terminal:          {page: /apps/terminal/, themes: [dark], note: "dark in both styles"}
+  app-strata:            {page: /apps/strata/, themes: [light, dark], note: "first screen; taking a snapshot failed in the VM"}
+  app-mauborgne:         {page: /apps/mauborgne/, themes: [light, dark], note: "made-up passcodes for example.com"}

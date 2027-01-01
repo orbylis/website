@@ -1,34 +1,72 @@
 {% extends "base.html" %}
-{% from "macros.html" import shot, open_in_software %}
+{% from "macros.html" import frame, download_band, open_in_software %}
 {% block body %}
-  <main id="main" class="page app">
-    <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; {{ app.category }}</p>
-    <img class="appicon" src="/assets/icons/{{ app.id }}.svg" width="72" height="72" alt="">
-    <h1>{{ app.name }}</h1>
-    <p class="lead">{{ app.pitch }}</p>
-    {%- if app.get("optional") %}
-    <p class="badges"><span class="pill">Optional: get it in Software</span></p>
-    {{ open_in_software(app.component) }}
+  <main id="main" class="market app">
+    {%- set shots = app.features | selectattr("shot") | list %}
+    {%- set top = shots[0] if shots else none %}
+    <section class="splash">
+      <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; {{ app.category }}</p>
+      <img class="appicon" src="{{ app_icon(app.id) }}" width="96" height="96" alt="">
+      <p class="kicker">{{ app.name|e }}{% if app.early %} <span class="pill">Early</span>{% endif %}</p>
+      <h1>{{ app.headline|e }}</h1>
+      <p class="lead">{{ app.pitch|e }}</p>
+      {%- if app.group == "included" %}
+      <p class="badges"><span class="pill">Included with Orbylis</span></p>
+      {%- else %}
+      <p class="badges"><span class="pill">Get it in Software</span></p>
+      {{ open_in_software(app.component) }}
+      {%- endif %}
+      {%- if top %}{{ frame(top.shot, app.name ~ ": " ~ top.title, lazy=false) }}{% endif %}
+      {%- if app.credit %}<p class="fine">{{ app.credit|e }}</p>{% endif %}
+    </section>
+
+    {%- for f in app.features if f.shot and f is not sameas top %}
+    <section class="sell{% if loop.index0 % 2 %} flip{% else %} tint{% endif %} reveal">
+      <div class="sell-text"><h2>{{ f.title|e }}</h2><p>{{ f.text|e }}</p>{% if f.ai %}<p class="fine">Part of AI. Hidden when AI is off.</p>{% endif %}</div>
+      <div class="sell-shot">{{ frame(f.shot, app.name ~ ": " ~ f.title) }}</div>
+    </section>
+    {%- endfor %}
+
+    <section class="cards reveal" aria-labelledby="more-h">
+      <h2 id="more-h">{% if top %}More to love{% else %}What it does{% endif %}</h2>
+      <div class="grid">
+        {%- for f in app.features if not f.shot or f is sameas top %}
+        <article class="card"><h3>{{ f.title|e }}</h3><p>{{ f.text|e }}</p>{% if f.ai %}<span class="soon">Part of AI</span>{% endif %}</article>
+        {%- endfor %}
+      </div>
+      {%- if app.more or app.more_ai %}
+      <ul class="chips">
+        {%- for c in app.more %}<li>{{ c|e }}</li>{% endfor %}
+        {%- for c in app.more_ai %}<li class="ai">{{ c|e }} <small>AI</small></li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </section>
+
+    <section class="privacy-strip" aria-labelledby="priv-h">
+      <h2 id="priv-h">Your privacy</h2>
+      <p>{{ app.privacy|e }}</p>
+      <ul class="chips">
+        <li>Network: {% if app.perms.network is none %}servers you connect to{% elif app.perms.network %}yes{% else %}no{% endif %}</li>
+        <li>Files: {{ app.perms.files|e }}</li>
+        <li>Devices: {{ app.perms.devices|e }}</li>
+      </ul>
+    </section>
+
+    {%- if app.related %}
+    <section class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h">Goes well with</h2>
+      <ul class="tilegrid">
+        {%- for r in app.related %}
+        {%- if r == "orby" %}
+        <li><a href="/ai/orby/"><img src="{{ app_icon('orby') }}" width="56" height="56" alt="">Orby</a></li>
+        {%- elif r in by_id %}
+        <li><a href="/apps/{{ r }}/"><img src="{{ app_icon(r) }}" width="56" height="56" alt="">{{ by_id[r].name|e }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </section>
     {%- endif %}
-    {%- if app.shot %}
-    <figure class="stage">{{ shot(app.shot, lazy=false) }}
-      {%- if app.credit %}<figcaption>{{ app.credit }}</figcaption>{% endif %}</figure>
-    {%- endif %}
-    <h2>What it does</h2>
-    <ul class="feat">{% for f in app.features %}<li>{{ f }}</li>{% endfor %}</ul>
-    {%- if app.get("shot2") %}
-    <figure class="stage">{{ shot(app.get("shot2")) }}</figure>
-    {%- endif %}
-    <h2>How it treats your privacy</h2>
-    <p>{{ app.privacy }}</p>
-    <table class="perms">
-      <caption class="sr">What {{ app.name }} is allowed to access</caption>
-      <tr><th scope="row">Network</th><td>{% if app.perms.network is none %}Only for servers you connect to{% elif app.perms.network %}Yes{% else %}No{% endif %}</td></tr>
-      <tr><th scope="row">Files</th><td>{{ app.perms.files }}</td></tr>
-      <tr><th scope="row">Devices</th><td>{{ app.perms.devices }}</td></tr>
-    </table>
-    {%- if not app.shot %}<p class="fine">A screenshot of {{ app.name }} will be added soon.</p>{% endif %}
-    <nav class="pn" aria-label="Other apps"><a href="/apps/{{ prev.id }}/">&larr; {{ prev.name }}</a><a href="/apps/{{ next.id }}/">{{ next.name }} &rarr;</a></nav>
+    {{ download_band() }}
   </main>
 {% endblock %}
-{% block scripts %}{% if app.get("optional") %}<script src="/assets/open-in-software.js?v={{ data.v }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if app.group != "included" %}<script src="/assets/open-in-software.js?v={{ data.v }}" defer></script>{% endif %}{% endblock %}

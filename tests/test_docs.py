@@ -1,5 +1,6 @@
-"""The generator's helpers for the developer documentation."""
+"""Addresses that moved, such as the developer documentation now on docs.orbylis.org."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -8,32 +9,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
 
-ORIGIN = "https://orbylis.org"
 
-
-class Guidelines(unittest.TestCase):
-    def setUp(self):
-        self.body = build.split(build.HIG.read_text())[1]
-        self.plain = build.plain_markdown(self.body, ORIGIN)
-
-    def test_every_section_and_rule_is_in_the_plain_version(self):
-        for line in self.body.splitlines():
-            if line.startswith(("## ", "### ", "- ", "| ")):
-                self.assertIn(line.replace("](/", f"]({ORIGIN}/"), self.plain)
-
-    def test_nothing_web_only_is_left(self):
-        for leftover in ("[TOC]", "web-only", "<p", "{{", "{%", "](/"):
-            self.assertNotIn(leftover, self.plain)
-        self.assertTrue(self.plain.startswith("# Orbylis Desktop Human Interface Guidelines\n"))
-
-
-class Examples(unittest.TestCase):
-    def test_every_included_file_exists(self):
-        import re
-        for page in (build.SRC / "pages").rglob("*.md"):
-            for name in re.findall(r'example\("([^"]+)"', page.read_text()):
-                self.assertTrue((ROOT / "examples" / name).is_file(), f"{page}: {name}")
-
-
-if __name__ == "__main__":
-    unittest.main()
+class Redirects(unittest.TestCase):
+    def test_a_moved_page_sends_the_reader_on_and_keeps_the_anchor(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = "https://docs.orbylis.org/hig/"
+            build.redirect_stub(Path(temp), "/developers/hig/", target, "https://orbylis.org")
+            page = (Path(temp) / "developers/hig/index.html").read_text()
+        self.assertIn(f'location.replace("{target}" + location.hash)', page)
+        self.assertIn(f'<link rel="canonical" href="{target}">', page)

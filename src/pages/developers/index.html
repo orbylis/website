@@ -1,0 +1,49 @@
+---
+title: 'Developers | Orbylis Desktop'
+description: 'Build anything on Orbylis Desktop, or build apps for it: Git, containers, language tools, virtual machines, an SDK and design guidelines.'
+---
+{% from "macros.html" import download_band %}
+  <main id="main" class="market developers">
+    <section class="splash">
+      <p class="kicker">For developers</p>
+      <h1>Your tools, ready on day one</h1>
+      <p class="lead">Build anything on Orbylis, or build apps for it. The system stays clean either way.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a> <a class="btn big ghost" href="https://docs.orbylis.org/">Read the docs</a></p>
+    </section>
+
+    <section class="cards" aria-labelledby="inc-h">
+      <h2 id="inc-h">Build on Orbylis</h2>
+      <div class="grid">
+        <article class="card"><h3>Git and GitHub</h3><p>Git and the GitHub CLI are there from the start. <code>orbylis-dev setup</code> sets your name, makes an SSH key, signs you in and turns on signed commits.</p></article>
+        <article class="card"><h3>Code and Terminal</h3><p>An editor with completion, error checking and a built-in terminal, and a terminal that keeps up.</p></article>
+        <article class="card"><h3>Containers</h3><p>Rootless Podman, which also answers to <code>docker</code>, and Toolbox for a whole development environment.</p><p><a class="more" href="https://docs.orbylis.org/containers/">Containers and local services &rarr;</a></p></article>
+        <article class="card"><h3>Virtual machines</h3><p>QEMU and KVM, ready to run.</p><p><a class="more" href="https://docs.orbylis.org/virtual-machines/">Virtual machines &rarr;</a></p></article>
+        <article class="card"><h3>Tools on first use</h3><p>Type <code>node</code>, <code>go</code> or <code>cargo</code> and Orbylis fetches it with <a href="https://mise.jdx.dev/">mise</a>, in the version your project asks for. It needs a connection, and works in a terminal.</p><p><a class="more" href="https://docs.orbylis.org/tools/">Tools and languages &rarr;</a></p></article>
+        <article class="card"><h3>A system that stays clean</h3><p>The root is read-only. What you install for a project lives in your home folder or a container, and you can throw it away.</p></article>
+      </div>
+      <details class="toollist">
+        <summary>Every command that installs on first use</summary>
+        <table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Commands</th></tr></thead>
+          <tbody>
+          {%- for t in data.devtools %}
+          <tr><th scope="row">{{ t.tool }}</th><td>{% for c in t.commands %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+          {%- endfor %}
+          </tbody>
+        </table>
+        <p><code>python</code> and <code>python3</code> are already included.</p>
+      </details>
+    </section>
+
+    <section class="cards" aria-labelledby="for-h">
+      <h2 id="for-h">Build for Orbylis</h2>
+      <div class="grid">
+        <article class="card"><h3>Building apps</h3><p>Native apps use GTK and Granite and ship as Flatpaks.</p><p><a class="more" href="https://docs.orbylis.org/apps/">Start building &rarr;</a></p></article>
+        <article class="card"><h3>Design guidelines</h3><p>How apps should look and behave, also as plain Markdown for AI tools.</p><p><a class="more" href="https://docs.orbylis.org/hig/">Read the guidelines &rarr;</a></p></article>
+        <article class="card"><h3>Publishing</h3><p>Get your app listed in Orbylis Software.</p><p><a class="more" href="https://docs.orbylis.org/apps/publish/">Get listed &rarr;</a></p></article>
+        <article class="card"><h3>Open all the way</h3><p>The system image is at <code>ghcr.io/orbylis/os-image</code>, and its source is on <a href="https://github.com/orbylis">GitHub</a>.</p><p><a class="more" href="/open-source/">Open source &rarr;</a></p></article>
+      </div>
+      <p class="fine">Optional apps include Claude and the Antigravity IDE. They are not sandboxed: they run commands on your computer as you.</p>
+    </section>
+    {{ download_band() }}
+  </main>

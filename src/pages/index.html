@@ -1,111 +1,68 @@
 ---
-title: 'Orbylis Desktop'
-description: 'A computer the whole family can rely on: hard to break, private, with family safety, gaming and developer tools. Open source, built on Fedora.'
+title: 'Orbylis Desktop: the computer you will love coming home to'
+description: 'A beautiful, private Linux desktop that is hard to break, with Orby the voice assistant, themes, great apps and AI you can switch off. Free and open source.'
 ---
-{% from "macros.html" import themed, feature %}
-  <main id="main">
-    <section class="home-hero">
-      <span class="pill">Version 27.0</span>
-      <h1>A computer the whole family can rely on</h1>
-      <p class="lead">Orbylis Desktop is hard to break, keeps to itself, and is ready to play and build.</p>
-      <p class="cta">
-        <a class="btn" href="/download/">Download</a>
-        <a class="btn ghost" href="#highlights">Take a look</a>
-      </p>
-      <p class="fine">Free and open source. <a href="/why/">Coming from Windows or another Linux?</a></p>
-      <figure class="hero-shot">
-        <picture>
-          <source srcset="/assets/shots/hero-menu-dark-1x.webp 1920w, /assets/shots/hero-menu-dark-2x.webp 3840w" sizes="(min-width: 1040px) 1040px, 100vw" media="(prefers-color-scheme: dark)">
-          <img src="/assets/shots/hero-menu-light-2x.webp"
-               srcset="/assets/shots/hero-menu-light-1x.webp 1920w, /assets/shots/hero-menu-light-2x.webp 3840w"
-               sizes="(min-width: 1040px) 1040px, 100vw"
-               width="1920" height="1080" fetchpriority="high"
-               alt="The Orbylis Desktop with the Applications menu open, showing Calculator, Calendar, Camera, Code, Developer Setup, Files, Keyring, Mail, Maps, Music, Photos and more, with a search field above them.">
-        </picture>
-      </figure>
+{% from "macros.html" import frame, band, download_band %}
+  <main id="main" class="market">
+    <section class="splash">
+      <h1>The computer you&rsquo;ll love coming home to</h1>
+      <p class="lead">Beautiful, private, hard to break, and as smart as you want it to be.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a> <a class="btn big ghost" href="#tour">Take the tour</a></p>
+      {{ frame("hero-menu", "The Orbylis Desktop with the Applications menu open and the dock below.", lazy=false) }}
     </section>
 
-    <div id="highlights" class="pillar home-pillars">
-{% call feature("Hard to break") %}
-<ul><li>The system updates in one piece, when you restart.</li><li>Something wrong? Roll back to the version before.</li><li>Apps run in their own sandbox.</li></ul>
-<p><a href="/security/">How the system is protected</a></p>
+    <div id="tour">
+{% call band("Meet Orby", "Just ask your computer", "orby-voice-speaking", "Orby\u2019s voice overlay answering: Done, timer set for 5 minutes.") %}
+<p>Press Super+Space and type, or say &ldquo;Hey Orby&rdquo; and talk. Ask for the weather, start your music, set a timer, find that file or draft a reply.</p>
+<p>It hears and speaks on your computer, and asks before it does anything you can&rsquo;t undo.</p>
+<p><a class="more" href="/ai/orby/">Meet Orby &rarr;</a></p>
 {% endcall %}
-{% call feature("Private", "privacy-permissions", "App permissions in System Settings.") %}
-<ul><li>No online account needed.</li><li>No ads.</li><li>You see and control what each app can reach.</li></ul>
-<p><a href="/privacy/">What talks to the network</a></p>
+
+{% call band("AI on your terms", "Don&rsquo;t want AI? One switch and it&rsquo;s gone", "ai-switch", "AI Settings with the single switch turned off.", flip=true, tint=true) %}
+<p>Rather not? One switch turns it off: the AI buttons, panels and shortcuts disappear.</p>
+<p>Turn it on and it runs on your own computer, on a stronger one of yours, or with your own cloud account. You choose.</p>
+<p><a class="more" href="/ai/">How AI works here &rarr;</a></p>
 {% endcall %}
-{% call feature("Safe for children", "family-limits", "Screen Time and Limits showing daily time and allowed hours for a child’s account.") %}
-<ul><li>Daily time and hours, different at weekends.</li><li>Website and app limits.</li><li>Change them from your own computer.</li></ul>
-<p><a href="/family/">Family safety</a></p>
+
+      <section class="centered reveal">
+        <p class="kicker">Make it yours</p>
+        <h2>Three looks. All of them gorgeous.</h2>
+        <p class="lead">Each theme brings its own day and night wallpaper. Add panel plugins and it&rsquo;s a desktop nobody else has.</p>
+        <div class="trio">
+          <div>{{ frame("theme-watson", "The Watson theme.") }}<h3>Watson</h3><p>Calm, clean and familiar.</p></div>
+          <div>{{ frame("theme-stained-glass", "The Stained Glass theme.") }}<h3>Stained Glass</h3><p>Translucent and blurred, tinted with your colour.</p></div>
+          <div>{{ frame("theme-tokyo", "The Tokyo theme.") }}<h3>Tokyo</h3><p>Sharp corners and Tokyo Night colours.</p></div>
+        </div>
+        <p><a class="more" href="/desktop/">Explore the desktop &rarr;</a></p>
+      </section>
+
+      <section class="sell tint reveal">
+        <div class="sell-text">
+          <p class="kicker">Your apps, included</p>
+          <h2>Everything you need on day one</h2>
+          <p>Mail, Calendar, Photos, Files, Music, a fast browser and more. Office apps, creative tools and games are a click away.</p>
+          <p><a class="more" href="/apps/">See every app &rarr;</a></p>
+        </div>
+        <ul class="icons">
+          {%- for app in data.apps if app.id in ["mail", "calendar", "photos", "files", "music", "videos", "web", "maps", "camera", "code", "terminal", "quill"] %}
+          <li><a href="/apps/{{ app.id }}/"><img src="/assets/icons/{{ app.id }}.svg" width="48" height="48" alt="">{{ app.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </section>
+
+{% call band("Better together", "Your other computers, one click away", "porthole-desktop", "Porthole showing another computer\u2019s desktop in a window.") %}
+<p>Pair your computers with a six-digit number. Then open one from another, send files across, or borrow the big one&rsquo;s AI from your laptop.</p>
+<p class="fine">Works over your own Tailscale network.</p>
+<p><a class="more" href="/devices/">Connect your devices &rarr;</a></p>
 {% endcall %}
-{% call feature("Ready to play", "gaming-menu-card", "The Games category of the Applications menu, listing Lutris, Nexus Launcher and Steam.") %}
-<ul><li>Steam, Lutris and Nexus Launcher in Software.</li><li>NVIDIA driver built in.</li><li>Controllers and RGB lighting in Settings.</li></ul>
-<p><a href="/gaming/">Gaming on Orbylis</a></p>
-{% endcall %}
-{% call feature("Ready to build") %}
-<ul><li>Containers and virtual machines included.</li><li>Many tools install the first time you use them.</li><li>An SDK and guides for your own apps.</li></ul>
-<p><a href="/developers/">Orbylis for developers</a></p>
-{% endcall %}
+
+      <div class="tiles reveal">
+        <article><h3>Weather built in</h3><p>The forecast in your panel and, in the US, live radar and severe-weather alerts.</p><p><a class="more" href="/desktop/">See it &rarr;</a></p></article>
+        <article><h3>Ready to play</h3><p>Steam and Lutris, NVIDIA built in, controllers, RGB lighting and VR headsets.</p><p><a class="more" href="/gaming/">Gaming &rarr;</a></p></article>
+        <article><h3>Safe for the family</h3><p>Screen time, safe browsing and approvals, managed from your own computer.</p><p><a class="more" href="/family/">Family &rarr;</a></p></article>
+        <article><h3>Hard to break</h3><p>The system updates in one piece. If something&rsquo;s wrong, roll back.</p><p><a class="more" href="/security/">Security &rarr;</a></p></article>
+      </div>
     </div>
 
-    {% include "carousel.html" %}
-
-    <section aria-labelledby="also">
-      <h2 id="also">Also inside</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Your files and devices</h3>
-          <p>Google Drive and OneDrive in Files, and your other computers through Tailscale or Headscale if you turn it on.</p>
-          {{ themed("home-connected", "Files with cloud drives and other devices listed in the sidebar.") }}
-        </article>
-        <article class="card">
-          <h3>PIN and saved passwords</h3>
-          <p>Sign in with a PIN. Saved passwords are locked to your computer’s security chip where it has one.</p>
-          {{ themed("home-keyring", "The Keyring app listing saved passwords.") }}
-        </article>
-        <article class="card">
-          <h3>Home Screen</h3>
-          <p>Prefer your apps on the desktop? Arrange them there, with folders.</p>
-          {{ themed("home-screen", "Apps laid out on the desktop in Home Screen mode.") }}
-        </article>
-        <article class="card">
-          <h3>Set up in minutes</h3>
-          <p>Create your account on first start, take a short tour, and you are on your desktop.</p>
-          {{ themed("home-welcome", "The welcome tour that opens after you first sign in.") }}
-        </article>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="oss">
-      <div>
-        <h2 id="oss">Open source</h2>
-        <p class="band-title">Built in the open.</p>
-        <p>Everything that makes up Orbylis Desktop is developed in public, so you can read it, build it and improve it.</p>
-        <p class="cta"><a class="btn" href="https://github.com/orbylis">View on GitHub</a>
-          <a class="btn ghost" href="https://github.com/orbylis/docs">Read our decisions</a></p>
-      </div>
-      <ul class="facts">
-        <li><strong>Source on GitHub.</strong> Every component lives under <a href="https://github.com/orbylis">github.com/orbylis</a>.</li>
-        <li><strong>Public, signed builds.</strong> The system image is built in public CI and signed with Sigstore.</li>
-        <li><strong>Decisions in writing.</strong> Design decisions are recorded where anyone can read them.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="join">
-      <h2 id="join">Learn, ask, join in</h2>
-      <div class="grid">
-        <article class="card">
-          <h3><a href="/basics/">Basics Guide</a></h3>
-          <p>Learn the desktop: the dock, multitasking, settings, and installing apps.</p>
-        </article>
-        <article class="card">
-          <h3><a href="/help/">Get Help</a></h3>
-          <p>Answers, troubleshooting steps, and where to ask when something is not working.</p>
-        </article>
-        <article class="card">
-          <h3><a href="/get-involved/">Get Involved</a></h3>
-          <p>Report bugs, test builds, and contribute code and design.</p>
-        </article>
-      </div>
-    </section>
+    {{ download_band() }}
   </main>

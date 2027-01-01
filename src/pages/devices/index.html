@@ -1,0 +1,40 @@
+---
+title: 'Your devices | Orbylis Desktop'
+description: 'Pair your computers with a six-digit number, open one from another, send files and reach your cloud drives.'
+---
+{% from "macros.html" import frame, band, download_band %}
+  <main id="main" class="market devicespage">
+    <section class="splash">
+      <p class="kicker">Better together</p>
+      <h1>All your computers, one click apart</h1>
+      <p class="lead">Pair them once. Then open, share and borrow between them.</p>
+      <p class="cta"><a class="btn big" href="/download/">Download free</a></p>
+    </section>
+{% call band("Porthole", "Your other computer, right here", "porthole-desktop", "Porthole showing another computer\u2019s desktop in a window.", tint=true) %}
+<p>Porthole, from Software, opens computers over RDP and VNC, with sound and clipboard. Between Orbylis computers it streams smooth hardware video, HDR included when your screen is in HDR.</p>
+<p><a class="more" href="/apps/porthole/">Porthole &rarr;</a></p>
+{% endcall %}
+    <section class="cards reveal" aria-labelledby="pair-h">
+      <h2 id="pair-h">Pair once, with a six-digit number</h2>
+      <div class="grid">
+        <article class="card"><h3>Pair a computer</h3><p>Open Paired Computers in System Settings. One computer shows a number; you type it on the other with your password.</p></article>
+        <article class="card"><h3>Open Desktop</h3><p>One button shows the other computer&rsquo;s desktop. You decide, for each pairing, whether that is allowed.</p></article>
+        <article class="card"><h3>SSH, set up for you</h3><p>Keys are exchanged and it works both ways with no password. Unpair removes them.</p></article>
+        <article class="card"><h3>Borrow its muscle</h3><p>Use the AI models on your big computer from your laptop, once you switch that on.</p></article>
+        <article class="card"><h3>Remote Control</h3><p>Off until you turn it on in Sharing settings. Then reach this computer from Porthole on another of yours.</p></article>
+        <article class="card"><h3>Agents, only if you allow</h3><p>A coding agent can drive a remote computer only after you turn that on, with a Stop button in sight.</p></article>
+      </div>
+    </section>
+{% call band("Your files, everywhere", "Clouds and computers in one place", "files-connected", "Files with cloud drives and other devices in the sidebar.", flip=true) %}
+<p>Google Drive and OneDrive appear in Files and in every open and save window.</p>
+<p>Send files to your other devices, or share a folder with them.</p>
+{% endcall %}
+    <section class="cards reveal" aria-labelledby="net-h">
+      <h2 id="net-h">Over your own network</h2>
+      <div class="grid">
+        <article class="card"><h3>Tailscale, built in</h3><p>Off until you choose it. Pairing, sending files and Remote Control run over it, so they need a Tailscale account on your computers.</p></article>
+        <article class="card"><h3>Exit nodes</h3><p>Route through another of your devices from Quick Settings.</p></article>
+      </div>
+    </section>
+    {{ download_band() }}
+  </main>

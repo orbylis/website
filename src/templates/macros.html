@@ -5,14 +5,6 @@
 </div>
 {%- endmacro %}
 
-{#- s.w and s.h are the pixels of the 2x file, so the image is shown at half that size or less. #}
-{% macro shot(s, lazy=true) -%}
-<img src="/assets/shots/{{ s.id }}-dark-2x.webp"
-     srcset="/assets/shots/{{ s.id }}-dark-1x.webp {{ s.w // 2 }}w, /assets/shots/{{ s.id }}-dark-2x.webp {{ s.w }}w"
-     sizes="(min-width: 1040px) {{ [s.w // 2, 1040]|min }}px, 100vw" width="{{ s.w // 2 }}" height="{{ s.h // 2 }}"{% if lazy %} loading="lazy"{% endif %}
-     alt="{{ s.alt }}">
-{%- endmacro %}
-
 {#- A light/dark screenshot for a card or the middle of a page. w and h are the display size. #}
 {% macro themed(id, alt, w=464, h=290, lazy=true) -%}
 <picture class="inset">
@@ -34,7 +26,38 @@
 </section>
 {%- endmacro %}
 
-{#- The one line a marketing page carries about its limits. #}
-{% macro limits(anchor) -%}
-<p class="limits-link"><a href="/help/limitations/#{{ anchor }}">See what this doesn&rsquo;t cover</a></p>
+{#- A screenshot in a frame, if it has been taken. In a preview build a missing one is marked instead. #}
+{% macro frame(id, alt, lazy=true, cls="") -%}
+{%- set s = shot_info(id) -%}
+{%- if s -%}
+{%- set first = "light" if "light" in s.themes else "dark" -%}
+<picture class="frame {{ cls }}" style="max-width:{{ s.w }}px">
+  {%- if "light" in s.themes and "dark" in s.themes %}
+  <source srcset="/assets/shots/{{ id }}-dark-1x.webp {{ s.w }}w, /assets/shots/{{ id }}-dark-2x.webp {{ s.w * 2 }}w" sizes="(min-width: 1200px) {{ [s.w, 1200]|min }}px, 100vw" media="(prefers-color-scheme: dark)">
+  {%- endif %}
+  <img src="/assets/shots/{{ id }}-{{ first }}-1x.webp" srcset="/assets/shots/{{ id }}-{{ first }}-1x.webp {{ s.w }}w, /assets/shots/{{ id }}-{{ first }}-2x.webp {{ s.w * 2 }}w" sizes="(min-width: 1200px) {{ [s.w, 1200]|min }}px, 100vw" width="{{ s.w }}" height="{{ s.h }}"{% if lazy %} loading="lazy"{% else %} fetchpriority="high"{% endif %} alt="{{ alt }}">
+</picture>
+{%- elif preview -%}
+<div class="frame todo {{ cls }}"><span>Screenshot to come</span>{{ alt }}</div>
+{%- endif -%}
+{%- endmacro %}
+
+{#- A full-width selling band: words on one side, a screenshot on the other. flip puts the screenshot first. #}
+{% macro band(kicker, title, shot, alt, flip=false, tint=false) -%}
+<section class="sell{% if flip %} flip{% endif %}{% if tint %} tint{% endif %}{% if not (shot_info(shot) or preview) %} solo{% endif %} reveal">
+  <div class="sell-text">
+    <p class="kicker">{{ kicker }}</p>
+    <h2>{{ title }}</h2>
+    {{ caller() }}
+  </div>
+  <div class="sell-shot">{{ frame(shot, alt) }}</div>
+</section>
+{%- endmacro %}
+
+{% macro download_band(title="Free, open source, yours") -%}
+<section class="closer reveal">
+  <h2>{{ title }}</h2>
+  <p>No account needed and no ads. One optional paid extra: cloud backup for your passwords.</p>
+  <p class="cta"><a class="btn big" href="/download/">Download Orbylis</a> <a class="btn big ghost" href="/why/">Why switch</a></p>
+</section>
 {%- endmacro %}

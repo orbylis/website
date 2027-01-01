@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; SPDX-FileCopyrightText: 2026 Orbylis Desktop. From generate.py -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="body" cx="0.5" cy="0.12" r="0.95">
+      <stop offset="0" stop-color="#8cd5ff"/>
+      <stop offset="0.26" stop-color="#64baff"/>
+      <stop offset="0.66" stop-color="#3689e6"/>
+      <stop offset="1" stop-color="#0d52bf"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.12" stop-color="#fff" stop-opacity="0.24"/>
+      <stop offset="0.9" stop-color="#fff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="0">
+      <stop offset="0" stop-color="#89ffdd"/>
+      <stop offset="0.55" stop-color="#cd9ef7"/>
+      <stop offset="1" stop-color="#fe9ab8"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-opacity="0"/>
+      <stop offset="0.5" stop-opacity="0.6"/>
+      <stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="left" gradientUnits="objectBoundingBox" cx="1" cy="0.5" r="1">
+      <stop offset="0" stop-opacity="0.6"/><stop offset="0.5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="right" gradientUnits="objectBoundingBox" cx="0" cy="0.5" r="1">
+      <stop offset="0" stop-opacity="0.6"/><stop offset="0.5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g opacity="0.6">
+    <rect x="30.199999999999996" y="113" width="67.60000000000002" height="10" fill="url(#floor)"/>
+    <rect x="25.199999999999996" y="113" width="5.0" height="10" fill="url(#left)"/>
+    <rect x="97.80000000000001" y="113" width="5.0" height="10" fill="url(#right)"/>
+  </g>
+  <path d="M4 65A60 20 0 0 1 124 65" transform="rotate(-18 64 65)" fill="none" stroke-linecap="round" stroke="#7239b3" stroke-opacity="0.6" stroke-width="6.5" style="stroke-linecap:butt"/>
+  <path d="M4 65A60 20 0 0 1 124 65" transform="rotate(-18 64 65)" fill="none" stroke-linecap="round" stroke="url(#ring)" stroke-width="4.5"/>
+  <circle cx="64" cy="65" r="52" fill="url(#body)"/>
+  <circle cx="64" cy="65" r="52" fill="none" stroke="#002e99" stroke-opacity="0.6" stroke-width="1"/>
+  <circle cx="64" cy="65" r="51" fill="none" stroke="url(#edge)" stroke-width="1"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#000" stroke-opacity="0.07" stroke-width="9" transform="translate(0 1)"><path d="M40 61v8"/><path d="M52 52v26"/><path d="M64 43v44"/><path d="M76 52v26"/><path d="M88 61v8"/></g>
+    <g stroke="#000" stroke-opacity="0.15" stroke-width="7" transform="translate(0 1)"><path d="M40 61v8"/><path d="M52 52v26"/><path d="M64 43v44"/><path d="M76 52v26"/><path d="M88 61v8"/></g>
+    <g stroke="#fff" stroke-width="7"><path d="M40 61v8"/><path d="M52 52v26"/><path d="M64 43v44"/><path d="M76 52v26"/><path d="M88 61v8"/></g>
+  </g>
+  <path d="M124 65A60 20 0 0 1 4 65" transform="rotate(-18 64 65)" fill="none" stroke-linecap="round" stroke="#7239b3" stroke-opacity="0.6" stroke-width="6.5"/>
+  <path d="M124 65A60 20 0 0 1 4 65" transform="rotate(-18 64 65)" fill="none" stroke-linecap="round" stroke="url(#ring)" stroke-width="4.5"/>
+  <circle cx="107" cy="63" r="7.5" fill="#fafafa" stroke="#7239b3" stroke-opacity="0.6"/>
+</svg>

@@ -7,7 +7,7 @@ h1: 'Play, on a system that stays working'
 lead: 'Your launchers in Software, the drivers already in place, and a way back if an update goes wrong.'
 shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, listing Lutris, Nexus Launcher and Steam.'}
 ---
-{% from "macros.html" import feature, limits %}
+{% from "macros.html" import feature %}
 {% call feature("Steam") %}
 <p>Install Steam from Software. It includes MangoHud, gamescope, vkBasalt and OBS game capture, and Proton-GE is an optional add-on.</p>
 <p><a href="/apps/catalog/com.valvesoftware.Steam/">Steam in the App Catalog</a></p>
@@ -33,6 +33,9 @@ shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, 
 <p>NVIDIA's driver is built in for NVIDIA hardware, and Mesa with OpenGL and Vulkan covers AMD and Intel. On laptops with two graphics chips, Steam and Lutris use the faster one by default.</p>
 <p>A driver arrives as part of a system update, so if one causes trouble you can <a href="/security/">roll it back</a>.</p>
 {% endcall %}
+{% call feature("One Proton for your launchers") %}
+<p>Steam, Lutris and openbnet can share one copy of GE-Proton. It comes with Lutris and openbnet; Steam users add it in Software.</p>
+{% endcall %}
 {% call feature("A kernel ready for games") %}
 <p>Orbylis Desktop runs Fedora's up-to-date kernel, which already has what games on Linux lean on:</p>
 <ul>
@@ -52,5 +55,4 @@ shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, 
 {% call feature("RGB lighting", "gaming-lighting", "The Lighting settings choosing a keyboard colour and effect.") %}
 <p>Set colours and effects from System Settings, including effects that follow your music. Which devices work depends on your hardware.</p>
 {% endcall %}
-{{ limits("gaming") }}
 <p class="fine">Steam is a trademark of Valve Corporation. Epic Games and the Epic Games Launcher are trademarks of Epic Games, Inc. Microsoft, Xbox and Game Pass are trademarks of Microsoft. Orbylis Desktop is not affiliated with these companies or with the Lutris project.</p>
