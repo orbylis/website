@@ -1,6 +1,7 @@
 name: Update downloads
 
-# Sent by orbylis/installer after it published a release (event `installer-release`).
+# Started by orbylis/installer (workflow_dispatch) after it published a release. repository_dispatch is what it sent
+# before: remove it once it has moved.
 # client_payload: version, image, image_digest, base_url, files[{name,url,sha256}], bundle (signature bundles published)
 on:
   repository_dispatch:
@@ -22,8 +23,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-24.04
+    environment: publish
     steps:
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.ORBYLIS_DEPLOY_KEY }}
 
       - name: Write downloads.json
         env:
@@ -46,7 +50,7 @@ jobs:
           git config user.email "noreply@orbylis.org"
           git add downloads.json
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-          git commit -m "Downloads: $(jq -r .version downloads.json)"
+          git commit -m "Downloads: $(jq -r .version downloads.json)" -m "[skip ci]"
           git push
 
       # A push made with the workflow token doesn't trigger other workflows, so start the deploy explicitly
@@ -54,4 +58,4 @@ jobs:
       - name: Deploy the site
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+        run: gh workflow run pages.yml --ref "$GITHUB_REF_NAME"
