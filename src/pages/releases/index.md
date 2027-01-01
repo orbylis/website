@@ -28,3 +28,15 @@ All releases and their notes are on [GitHub](https://github.com/orbylis/installe
 No release has been published yet.
 
 {%- endif %}
+
+{%- if data.support %}
+
+## How long releases get updates
+
+| Release | Security updates until |
+|---|---|
+{%- for r in data.support | reverse %}
+| {{ r.version }} | {% if r.eol %}{{ r.eol }}{% elif r.follows_fedora %}the end of life of Fedora {{ r.fedora }}{% else %}60 days after the next release is branched{% endif %} |
+{%- endfor %}
+
+{%- endif %}
