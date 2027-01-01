@@ -70,6 +70,9 @@ def load_data():
     d["downloads"] = None  # no downloads.json until a release is published
     if (ROOT / "downloads.json").exists():
         d["downloads"] = json.loads((ROOT / "downloads.json").read_text())
+    # Release branches and their end of life, fetched from orbylis/.github by the workflow
+    support = ROOT / ".cache" / "releases.json"
+    d["support"] = json.loads(support.read_text())["releases"] if support.exists() else []
     return d
 
 

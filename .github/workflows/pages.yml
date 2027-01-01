@@ -1,8 +1,10 @@
 name: Deploy site
 
+# The site shows the latest stable release: it is deployed from the newest orbylis/release/* branch, and from main only
+# while there is none.
 on:
   push:
-    branches: [main]
+    branches: [main, "orbylis/release/**"]
   workflow_dispatch:
   pull_request:
   # The App Catalog is built from the Flatpak index: orbylis/flatpak-remote says when it changes,
@@ -22,8 +24,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      live: ${{ steps.live.outputs.live }}
     steps:
       - uses: actions/checkout@v4
+      - name: Whether this branch is the one the site is deployed from
+        id: live
+        run: |
+          branch=$(git ls-remote --heads origin 'refs/heads/orbylis/release/*' | sed 's#.*refs/heads/##' | sort -V | tail -1)
+          branch=${branch:-main}
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "live=$([ "$GITHUB_REF_NAME" = "$branch" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      # When security updates stop, for the releases page. Without it the page just leaves the table out.
+      - run: mkdir -p .cache && curl -fsSL --retry 3 -o .cache/releases.json https://raw.githubusercontent.com/orbylis/.github/main/ci/releases.json || rm -f .cache/releases.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -41,12 +54,27 @@ jobs:
       - name: Check internal links
         run: python scripts/check.py
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.live.outputs.live == 'true'
         with:
           path: _site
 
+  # The daily run happens on main only: start the live branch's own build, so that its catalog stays current
+  daily:
+    if: github.event_name == 'schedule' && needs.build.outputs.live == 'false'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=$(git ls-remote --heads "https://github.com/$GITHUB_REPOSITORY" 'refs/heads/orbylis/release/*' | sed 's#.*refs/heads/##' | sort -V | tail -1)
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f "ref=$branch"
+
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && needs.build.outputs.live == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
