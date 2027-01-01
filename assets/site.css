@@ -226,6 +226,10 @@ section[aria-labelledby=also]{margin-top:72px}
 .splash .lead{margin-inline:auto;font-size:1.3125rem;max-width:40rem}
 .splash .cta,.closer .cta{justify-content:center}
 .splash .frame{margin-top:48px}
+.orby-hero{max-width:30rem;margin:0 auto 32px;padding:8px 20px 24px;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--accent) 55%,transparent)}
+.orby-hero img{display:block;width:100%;height:auto;max-width:26rem;margin:0 auto}
+.orby-hero .state{margin:0;color:var(--accent);font-weight:600}
+.orby-hero .heard{margin:4px 0 0;color:var(--muted)}
 /* A colour band that reaches both edges of the window without widening the page */
 .tint,.closer{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
 :root{--band:#ECEBFA}
@@ -290,6 +294,8 @@ footer{justify-content:flex-start}
 .cards,.privacy-strip,.related{padding-block:72px 0}
 .cards>h2,.related h2,.privacy-strip h2,.apps section>h2{text-align:center;font-size:clamp(1.5rem,3vw,2.125rem)}
 .cards .grid{margin-top:24px}
+/* Cards end their own band, so leave room before a tinted one or the footer */
+:is(.cards,.privacy-strip,.related):is(:has(+ .tint),:has(+ .closer),:last-child){padding-bottom:72px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:28px 0 0}
 .chips li,.chips button{border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:6px 14px;font:inherit;font-size:.875rem;color:var(--fg)}
 .chips li small{color:var(--accent);font-weight:700}
@@ -339,5 +345,4 @@ main>.dl h1{text-align:center}
 .dl .lead,.dl>.note:first-of-type{text-align:center;margin-inline:auto}
 .developers .toollist{max-width:52rem;margin:32px auto 0}
 .developers .toollist table{display:block;overflow-x:auto;text-align:left}
-.developers>.cards:last-of-type{padding-bottom:72px}
 .cards>.fine{text-align:center}
