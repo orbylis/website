@@ -10,7 +10,7 @@
     vm.py key combo [combo...]  QEMU key names joined by "+", e.g. meta_l+t ret tab
     vm.py type "text"           type ASCII text
 
-ISO=<installer.iso> with its own VMDIR, SSH_PORT and UNIT boots the installer onto an empty disk instead.
+GL=<render node> gives the guest 3D graphics. ISO=<installer.iso> with its own VMDIR, SSH_PORT and UNIT boots the installer onto an empty disk instead.
 
 The display is 3840x2160. Set the guest to 200% scaling so captures are true 2x images.
 """
@@ -31,6 +31,7 @@ ISO = os.environ.get("ISO")
 MEMORY = os.environ.get("MEMORY", "8G")
 EXTRA = os.environ.get("QEMU_EXTRA", "").split()  # such as -vnc, for a second VM to connect to
 FIRMWARE = "/usr/share/edk2/ovmf"
+GL = os.environ.get("GL")  # a render node, such as /dev/dri/renderD128, for blur and other 3D effects
 SHIFTED = {"_": "minus", ":": "semicolon", "|": "backslash", '"': "apostrophe", "*": "8", "$": "4", "~": "grave_accent",
            ">": "dot", "&": "7", "(": "9", ")": "0", "<": "comma", "{": "bracket_left", "}": "bracket_right",
            "@": "2", "#": "3", "%": "5", "+": "equal", "?": "slash", "!": "1", "^": "6"}
@@ -117,8 +118,8 @@ def start():
                "-device", "tpm-tis,tpmdev=tpm0",
                "-netdev", f"user,id=n0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22", "-device", "virtio-net-pci,netdev=n0",
                "-device", "qemu-xhci", "-device", "usb-tablet",
-               "-device", f"virtio-vga,xres={WIDTH},yres={HEIGHT},max_outputs=1",
-               "-display", "none", "-serial", f"file:{VMDIR}/serial.log", "-qmp", f"unix:{VMDIR}/qmp.sock,server,nowait"]
+               "-device", f"{'virtio-vga-gl' if GL else 'virtio-vga'},xres={WIDTH},yres={HEIGHT},max_outputs=1",
+               "-display", f"egl-headless,rendernode={GL}" if GL else "none", "-serial", f"file:{VMDIR}/serial.log", "-qmp", f"unix:{VMDIR}/qmp.sock,server,nowait"]
     command += EXTRA
     if ISO:
         command += ["-cdrom", ISO, "-boot", "d"]

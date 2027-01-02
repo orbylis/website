@@ -36,7 +36,7 @@ shots:
   # Not retaken in the 2026-12-07 round (they need the downloaded sample media in SOURCES.md)
   # The 2027 redesign, from release 2027.01.01-6487. Anywhere a place shows, it is Atlanta, GA.
   theme-watson:          {page: /, themes: [light, dark]}
-  theme-stained-glass:   {page: /, themes: [light, dark], note: "blur does not render without a GPU"}
+  theme-stained-glass:   {page: /, themes: [light, dark], note: "Web and Files, release 2027.01.02-1187, VM with GL (GL=/dev/dri/renderD128), captured with the Screenshot app"}
   theme-tokyo:           {page: /, themes: [light, dark]}
   ai-switch:             {page: /, themes: [light, dark], note: "the switch off"}
   ai-settings:           {page: /ai/, themes: [light, dark]}

@@ -8,7 +8,7 @@ The VM has no window and never touches the host desktop.
 2. `vm.py ssh sh < fixtures/hidpi.sh`, reboot the guest, and create the account from `fixtures/persona.env`.
 3. Load sample content as needed: `fixtures/sample-files.sh`, `calendar.py`, `keyring.sh`, `newsletter.md`,
    `online-accounts.conf` and `tailnet.sh` (fake cloud drives and a fake Tailscale network).
-4. Capture with `vm.py shot`, then `process.py` crops and writes 1x/2x WebP into `assets/shots/`.
+4. Capture with `vm.py shot`, then `process.py` crops and writes 1x/2x WebP into `assets/shots/`. For shots that need blur, start with `GL=<render node>`; `vm.py shot` cannot read a 3D display, so capture with the Screenshot app in the guest.
 5. Switch light and dark with the Dark Mode button in Quick Settings, not with `gsettings`.
 
 For the installer: `ISO=<release.iso> VMDIR=~/vms/installer SSH_PORT=2299 UNIT=orbylis-installer-vm vm.py start`.
